@@ -17,7 +17,7 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 | Seguimiento | Kanban de 8 estados (arrastrar o selector). En la ficha: responsable, tareas, comentarios, decisiones, historial. |
 | Alertas | Alertas de cada investigación + calculadas (cierres a 14 días, inicia en 7 días, prioritaria sin gestionar). Estados nueva/leída/en seguimiento/resuelta. |
 | Informes | Agenda semanal, calendario mensual, oportunidades, gestión. Copiar, descargar .md o borrador en Outlook. |
-| Buyer personas | Criterios exploratorios **por validar** (no hay personas oficiales). Afinidad por tipo de evento editable; al cambiarla cambian los puntajes. |
+| Buyer personas | Técnico Regular: 4 perfiles de la encuesta Cesde (oct. 2026) + padre/acudiente decisor, con mensaje clave y pregunta guía. Grupos Empresariales y Colegios: criterios exploratorios **por validar**. Afinidad por tipo de evento editable; al cambiarla cambian los puntajes. |
 | Fuentes | Directorio editable con fecha de consulta, resultado, disponibilidad y observaciones. |
 | Configuración | Pesos de la calificación, municipios, equipo, estado real de automatización e integraciones, importar/exportar JSON, exportar .ics. |
 | Asistente | Preguntas sobre los datos del radar (Claude con herramientas de consulta; sin Claude, reglas fijas). |
@@ -38,4 +38,4 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 
 ## Insumos que faltan de Cesde
 
-Buyer personas oficiales (Técnico Regular, Grupos Empresariales, padres), estudios de público, objetivos comerciales del periodo, portafolio vigente, manual de identidad (colores de marca), municipios prioritarios confirmados.
+Buyer persona de Grupos Empresariales, perfil de estudiantes potenciales (la encuesta de oct. 2026 es de estudiantes ya matriculados), objetivos comerciales del periodo, portafolio vigente, manual de identidad (colores de marca), municipios prioritarios confirmados.
