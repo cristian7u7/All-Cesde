@@ -24,7 +24,7 @@ const NORMA={anuncio:'Anuncio de gobierno',proyecto:'Proyecto o proceso en trám
 const CONF={alta:'Alta',media:'Media',baja:'Baja'};
 const CRIT=[['impacto','Impacto potencial en Cesde'],['competitiva','Relevancia competitiva'],['comercial','Impacto comercial'],['urgencia','Urgencia de respuesta'],['pertinencia','Pertinencia educativa'],['novedad','Novedad de la información']];
 const LV=[['critica','Crítica'],['alta','Alta'],['media','Media'],['baja','Baja'],['informativa','Informativa']];
-const NAV=[['portada','Portada'],['competencia','Competencia'],['mercado','Mercado educativo'],['tendencias','Tendencias'],['estudiantes','Estudiantes'],['empleabilidad','Empleabilidad'],['reformas','Reformas'],['marketing','Marketing'],['innovacion','Innovación'],['oportunidades','Oportunidades'],['alertas','Alertas'],['archivo','Archivo'],['datos','Datos'],['asistente','Asistente'],['config','Configuración']];
+const TOOLS=[['alertas','Alertas','Centro de notificaciones, estados e historial'],['archivo','Archivo','Búsqueda, filtros, ediciones anteriores y exportación'],['datos','Datos','Tablero con indicadores calculados en vivo'],['fuentes','Fuentes','Directorio editable de fuentes consultadas'],['asistente','Asistente','Preguntas sobre los registros del periódico'],['investigar','Investigar ahora','Estado de la automatización, prompt e importación'],['config','Configuración','Insumos institucionales, pesos y alertas']];
 const DEF_CFG={weights:{impacto:30,competitiva:25,comercial:15,urgencia:15,pertinencia:10,novedad:5},thresholds:{critica:90,alta:75,media:60,baja:40},
  alertas:{umbral:75,naturalezas:Object.keys(NAT),categorias:Object.keys(CATS)},brand:{primario:'#db2771'},
  programas:[],personas:[],objetivos:[],territorios:['Medellín','Antioquia','Colombia','Internacional'],temas:[],schedule:{}};
@@ -90,7 +90,26 @@ function renderHeader(){
 const edName=e=>`Edición ${({diaria:'diaria',semanal:'semanal',mensual:'mensual'})[e.tipo]||e.tipo} Nº ${e.numero??'—'}`;
 const byEd=list=>[...list].sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))||(({diaria:0,semanal:1,mensual:2})[a.tipo]-({diaria:0,semanal:1,mensual:2})[b.tipo]));
 function curEdition(){const eds=byEd(D('editions'));return eds.find(e=>e.id===S.edition)||eds.find(e=>e.tipo==='diaria')||eds[0]||null;}
-function renderNav(route){$('#nav').innerHTML=NAV.map(([k,n])=>`<a href="#${k}" ${route===k||(route.startsWith('competidor-')&&k==='competencia')?'aria-current="page"':''}>${n}</a>`).join('');}
+const dotc=k=>CATS[k]?.bg==='#fde6e0'?'#ff5d31':CATS[k]?.bg;
+const secList=k=>k==='oportunidades'?D('news').filter(n=>n.categoria===k||n.naturaleza==='oportunidad'):k==='tendencias'?D('news').filter(n=>n.categoria===k||n.naturaleza==='tendencia'):D('news').filter(n=>n.categoria===k);
+const isGen=r=>r==='general'||r==='portada';
+function curName(r){if(r.startsWith('competidor-'))return 'Competencia';if(r.startsWith('nota-')){const n=newsById(r.slice(5));return n?CATS[n.categoria]?.n||'':'';}return CATS[r]?.n||(TOOLS.find(t=>t[0]===r)||[])[1]||'';}
+function renderNav(r){
+ const cur=isGen(r)?'':curName(r);
+ $('#nav').innerHTML=`<a href="#general" class="gen" ${isGen(r)?'aria-current="page"':''}>General</a>
+ <button type="button" class="menub" id="menubtn" aria-expanded="${S.menu?'true':'false'}" aria-controls="secmenu" ${cur?'data-cur="1"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Secciones</span>${cur?`<b>${esc(cur)}</b>`:''}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+ <span class="navinfo">${isGen(r)?'Todo el periódico en una sola página':cur?'Estás en '+esc(cur):''}</span>`;
+ const m=$('#secmenu');m.hidden=!S.menu;
+ if(!S.menu){m.innerHTML='';return;}
+ const al=alerts().filter(a=>!a.read&&a.estado!=='resuelta').length;
+ m.innerHTML=`<div class="wrap mgrid"><div><h3>Secciones del periódico</h3><div class="mlist">
+  <a href="#general" class="mi" ${isGen(r)?'aria-current="page"':''}><i style="background:var(--ink)"></i><span><b>General</b><small>Portada de la edición y todas las secciones juntas</small></span><span class="num">${D('news').length}</span></a>
+  ${Object.entries(CATS).map(([k,c])=>`<a href="#${k}" class="mi" ${r===k||(k==='competencia'&&r.startsWith('competidor-'))?'aria-current="page"':''}><i style="background:${dotc(k)}"></i><span><b>${esc(c.n)}</b><small>${esc(c.d)}</small></span><span class="num">${secList(k).length}</span></a>`).join('')}
+ </div></div><div><h3>Herramientas</h3><div class="mlist">
+  ${TOOLS.map(([k,n,d])=>`<a href="#${k}" class="mi" ${r===k?'aria-current="page"':''}><i style="background:var(--hair)"></i><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span class="num">${k==='alertas'&&al?al+' sin leer':''}</span></a>`).join('')}
+ </div></div></div>`;
+}
+function setMenu(open){S.menu=open;renderNav(route());if(open){const a=$('#secmenu .mi[aria-current]')||$('#secmenu .mi');a&&a.focus();}}
 
 /* ---------- views ---------- */
 const V={};
@@ -128,14 +147,20 @@ V.portada=()=>{
  <section class="opps"><div class="sechead" style="border-color:#fff"><h2>Oportunidades para Cesde</h2><a class="ib" href="#oportunidades">Ver todas</a></div>
   <div class="lst">${op.slice(0,6).map(n=>`<div class="it"><a href="#nota-${esc(n.id)}"><b>${esc(arr(n.oportunidades)[0]||n.titular)}</b></a><small>${esc(n.titular)} · ${esc(n.fuente||'')}</small></div>`).join('')}</div></section>`;
 };
+V.general=()=>{const top=V.portada();return D('news').length?top+allSections():top;};
+function allSections(){
+ const keys=Object.keys(CATS);const strict=k=>sorted(D('news').filter(n=>n.categoria===k));
+ const card=n=>`<article>${poster(n,'xs')}<div class="tags" style="margin-top:10px">${lvl(n)}${rev(n)}</div>${hl(n,'h3c')}<p class="dek clamp">${esc(n.resumen)}</p><div class="byline"><span>${esc(n.fuente||'')}</span><span>${fd(n.fechaPublicacion)}</span></div></article>`;
+ return `<section class="band" aria-label="Todas las secciones"><div class="sechead"><h2>Todas las secciones</h2><span class="status">${D('news').length} noticias, cada una en su sección</span></div>
+ <div class="jump">${keys.map(k=>`<button type="button" class="tag" style="--c:${dotc(k)}" data-jump="${k}">${esc(CATS[k].n)} <span class="status">${strict(k).length}</span></button>`).join('')}</div>
+ ${keys.map(k=>{const l=strict(k);return `<section class="secblock" id="s-${k}"><div class="sbh"><span class="sq" style="background:${dotc(k)}"></span><h3>${esc(CATS[k].n)}</h3><span class="status">${l.length} ${l.length===1?'noticia':'noticias'}</span><a href="#${k}">${secList(k).length>l.length?`Abrir sección (${secList(k).length} con relacionadas)`:'Abrir sección'}</a></div>${l.length?`<div class="secgrid">${l.map(card).join('')}</div>`:'<p class="status">Sin hallazgos todavía en esta sección.</p>'}</section>`;}).join('')}</section>`;
+}
 function empty(t){return `<p class="empty">${esc(t)}</p>`;}
 function listRows(list,emptyMsg='No hay noticias que coincidan.'){
  if(!list.length)return empty(emptyMsg);
  return `<div class="rows">${list.map(n=>`<article>${poster(n,'xs')}<div>${tagsRow(n)}${hl(n)}<p class="dek" style="font-size:15px;margin:0">${esc(n.resumen)}</p></div><div class="side"><span>${esc(n.fuente||'')}</span><span>Publicado ${fd(n.fechaPublicacion)}</span><span>${esc(NAT[n.naturaleza]||'')}</span>${isFav(n)?'<span>Favorito</span>':''}</div></article>`).join('')}</div>`;}
 function sectionView(k){
- const c=CATS[k];let list=D('news').filter(n=>n.categoria===k);
- if(k==='oportunidades')list=D('news').filter(n=>n.categoria===k||n.naturaleza==='oportunidad');
- if(k==='tendencias')list=D('news').filter(n=>n.categoria===k||n.naturaleza==='tendencia');
+ const c=CATS[k];const list=secList(k);
  const f=S.f[k]||{nat:'',lv:''};
  const fl=sorted(list.filter(n=>(!f.nat||n.naturaleza===f.nat)&&(!f.lv||level(score(n))===f.lv)));
  let extra='';
@@ -425,7 +450,7 @@ async function ask(q){
  S.busy=false;render();}
 
 /* ---------- router ---------- */
-function route(){return (location.hash||'#portada').slice(1)||'portada';}
+function route(){return (location.hash||'#general').slice(1)||'general';}
 function render(){
  const r=route();renderNav(r);renderHeader();
  let h;
@@ -439,7 +464,7 @@ function render(){
  $('#foot').textContent=`${D('news').length} noticias · ${D('competitors').length} competidores · ${D('sources').length} fuentes en el directorio. Portafolio, sedes y paleta tomados de cesde.edu.co.`;
 }
 let lastRoute='';
-window.addEventListener('hashchange',()=>{const r=route();render();if(r!==lastRoute){window.scrollTo({top:r==='portada'?0:$('nav.sec').offsetTop,behavior:'instant'});}lastRoute=r;closePop();});
+window.addEventListener('hashchange',()=>{const r=route();render();if(r!==lastRoute){window.scrollTo({top:isGen(r)?0:$('nav.sec').offsetTop,behavior:'instant'});}lastRoute=r;closePop();if(S.menu){S.menu=false;renderNav(r);}});
 
 /* ---------- capabilities ---------- */
 const use=n=>window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);
@@ -511,12 +536,15 @@ $('#bell').addEventListener('click',e=>{e.stopPropagation();if($('#popwrap').inn
  const al=alerts().filter(a=>a.estado!=='resuelta').slice(0,8);
  $('#popwrap').innerHTML=`<div class="pop" role="dialog" aria-label="Centro de notificaciones"><div class="sechead" style="margin-bottom:6px"><b>Notificaciones</b><a href="#alertas">Centro de alertas</a></div>${al.map(a=>`<a class="row" href="#nota-${esc(a.n.id)}" data-ra="${esc(a.id)}">${a.read?'':'<b style="color:var(--brand)">● </b>'}${lvl(a.n)} ${esc(a.n.titular)}<br><span class="status">${esc(a.n.institucion||'')} · ${fd(a.n.fechaPublicacion)}</span></a>`).join('')||'<p class="status">Sin alertas pendientes.</p>'}</div>`;
  $('#bell').setAttribute('aria-expanded','true');});
-document.addEventListener('click',e=>{if(!e.target.closest('.pop')&&!e.target.closest('#bell'))closePop();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
+document.addEventListener('click',e=>{if(!e.target.closest('.pop')&&!e.target.closest('#bell'))closePop();
+ if(e.target.closest('#menubtn')){setMenu(!S.menu);return;}
+ if(S.menu&&!e.target.closest('nav.sec'))setMenu(false);
+ const j=e.target.closest('[data-jump]');if(j){const t=$('#s-'+j.dataset.jump);t&&t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();if(S.menu){setMenu(false);$('#menubtn')?.focus();}}});
 
 /* ---------- events ---------- */
 $('#qform').addEventListener('submit',e=>{e.preventDefault();S.f.ar={...(S.f.ar||{}),q:$('#q').value};location.hash='archivo';render();});
-$('#edsel').addEventListener('change',e=>{S.edition=e.target.value;if(route()!=='portada')location.hash='portada';else render();});
+$('#edsel').addEventListener('change',e=>{S.edition=e.target.value;if(!isGen(route()))location.hash='general';else render();});
 $('#refresh').addEventListener('click',async()=>{
  if(!S.db){await loadSnapshot(S.mode);toast('Edición empaquetada recargada');return;}
  try{const [n,r]=await Promise.all([S.db.collection('news').get(),S.db.collection('runs').get()]);S.d.news=n.docs.map(d=>({...d.data(),id:d.data().id||d.id}));S.d.runs=r.docs.map(d=>d.data());if(S.d.news.length)S.mode='db';render();toast(`Actualizado: ${S.d.news.length} noticias`);}catch{toast('No se pudo actualizar; se mantienen los datos en vivo');}});
@@ -526,7 +554,7 @@ document.addEventListener('change',async e=>{const t=e.target;
  else if(t.id==='ctipo'){S.f.comp={...(S.f.comp||{}),tipo:t.value};render();}
  else if(t.dataset.cmp){const f=S.f.comp||{};let c=arr(f.cmp);c=t.checked?[...c,t.dataset.cmp].slice(-3):c.filter(x=>x!==t.dataset.cmp);S.f.comp={...f,cmp:c};render();}
  else if(t.id==='evo'){S.f.evo=t.value;drawEvo();}
- else if(t.id==='ed-date'){const e2=byEd(D('editions')).find(x=>x.fecha<=t.value);if(e2){S.edition=e2.id;location.hash='portada';}else toast('No hay ediciones en o antes de esa fecha');}
+ else if(t.id==='ed-date'){const e2=byEd(D('editions')).find(x=>x.fecha<=t.value);if(e2){S.edition=e2.id;location.hash='general';}else toast('No hay ediciones en o antes de esa fecha');}
  else if(t.dataset.srcAct){const id=t.dataset.srcAct;await guard(w('sources/'+id,()=>S.db.doc('sources/'+id).update({activa:t.checked})),t.checked?'Fuente activada':'Fuente desactivada');}
  else if(t.id==='impfile'&&t.files[0]){t.files[0].text().then(x=>{$('#impjson').value=x;});}
  else if(t.dataset.w!==undefined){const s=$$('[data-w]').reduce((a,i)=>a+(+i.value||0),0);$('#wsum').textContent=`Suma de pesos: ${s}%${s!==100?' (se normaliza al calcular)':''}`;}
@@ -556,12 +584,12 @@ document.addEventListener('submit',async e=>{const t=e.target;
 document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
  if(d.ra){if(!S.prefs.readAlerts.includes(d.ra)){S.prefs.readAlerts=[...S.prefs.readAlerts,d.ra];savePrefs();}}
  if(d.fav){const id=d.fav;S.prefs.fav=isFav({id})?S.prefs.fav.filter(x=>x!==id):[...S.prefs.fav,id];savePrefs();render();toast(isFav({id})?'Guardada en favoritos':'Quitada de favoritos');}
- else if(d.unread){S.prefs.read=S.prefs.read.filter(x=>x!==d.unread);savePrefs();toast('Marcada como no leída');location.hash='portada';}
+ else if(d.unread){S.prefs.read=S.prefs.read.filter(x=>x!==d.unread);savePrefs();toast('Marcada como no leída');location.hash='general';}
  else if(d.exportOne){exportData('full',[newsById(d.exportOne)].filter(Boolean));}
  else if(d.export){exportData(d.export,filtered(S.f.ar||{}));}
  else if(d.ast){const ok=await guard(w('alerts/'+d.ast,()=>S.db.doc('alerts/'+d.ast).set({estado:d.v,at:nowIso(),por:S.uid||''})),'Estado actualizado');if(ok&&!S.prefs.readAlerts.includes(d.ast)){S.prefs.readAlerts=[...S.prefs.readAlerts,d.ast];savePrefs();}}
  else if(t.id==='readall'){S.prefs.readAlerts=[...new Set([...S.prefs.readAlerts,...alerts().map(a=>a.id)])];savePrefs();render();}
- else if(d.openEd){S.edition=d.openEd;location.hash='portada';}
+ else if(d.openEd){S.edition=d.openEd;location.hash='general';}
  else if(d.goarch){try{S.f.ar=JSON.parse(d.goarch);}catch{S.f.ar={};}location.hash='archivo';render();}
  else if(t.id==='ar-clear'){S.f.ar={};render();}
  else if(t.id==='addcomp'){$('#compform').innerHTML=compForm();$('#cf-n').focus();}
