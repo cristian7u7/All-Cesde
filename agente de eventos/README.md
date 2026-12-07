@@ -1,3 +1,41 @@
-# Agente de eventos
+# CESDE EVENT RADAR
 
-Proyecto del agente de eventos.
+Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde.
+
+- **Artefacto publicado:** https://claude.ai/artifact/YQH9HfT4eMUMy1dkbHeEFM (privado hasta que lo compartas desde el menú Compartir).
+- **Código:** `app/index.html`, `app/app.js`, `app/data/base.json` (investigación inicial del 7 dic 2026, ventana al 7 mar 2027).
+
+## Guía rápida
+
+| Sección | Para qué |
+|---|---|
+| Inicio | Radar de 90 días por línea, «¿Dónde debería estar Cesde?», indicadores (clic = filtro), destacados, próximos días y alertas. |
+| Calendario | Mes, semana o agenda. Filtros Todos / Técnico Regular / Grupos Empresariales / Padres / Colegios / Prioritarios. Clic en un evento = ficha lateral. |
+| Explorar eventos | Búsqueda, filtros combinables, filtros guardados, orden, favoritos, descartar, comparar hasta 3. |
+| Técnico Regular, Grupos Empresariales, Padres, Colegios | Vista por línea con su buyer persona y mejores oportunidades. |
+| Oportunidades | Ranking con recomendación completa y «lo que podríamos estar dejando pasar». |
+| Seguimiento | Kanban de 8 estados (arrastrar o selector). En la ficha: responsable, tareas, comentarios, decisiones, historial. |
+| Alertas | Alertas de cada investigación + calculadas (cierres a 14 días, inicia en 7 días, prioritaria sin gestionar). Estados nueva/leída/en seguimiento/resuelta. |
+| Informes | Agenda semanal, calendario mensual, oportunidades, gestión. Copiar, descargar .md o borrador en Outlook. |
+| Buyer personas | Criterios exploratorios **por validar** (no hay personas oficiales). Afinidad por tipo de evento editable; al cambiarla cambian los puntajes. |
+| Fuentes | Directorio editable con fecha de consulta, resultado, disponibilidad y observaciones. |
+| Configuración | Pesos de la calificación, municipios, equipo, estado real de automatización e integraciones, importar/exportar JSON, exportar .ics. |
+| Asistente | Preguntas sobre los datos del radar (Claude con herramientas de consulta; sin Claude, reglas fijas). |
+
+**Calificación (0–100):** afinidad 35, captación 20, relevancia estratégica 15, audiencia 10, viabilidad 10, geográfica 5, temporal 5 (editables). 90+ crítica, 75–89 alta, 60–74 media, 40–59 baja, <40 no prioritario. Si falta más del 25 % del peso el evento queda en «Datos insuficientes»: no se inventa puntaje.
+
+## Estado real de automatización e integraciones
+
+| Componente | Estado |
+|---|---|
+| Base compartida del equipo | Activa. La primera vez que el dueño abre el artefacto se carga sola la investigación inicial. |
+| Investigación diaria | Tarea programada creada: todos los días 6:53 a. m. hora Colombia, aviso al teléfono. Los lunes agrega agenda semanal; el primer día hábil del mes, calendario mensual. |
+| Escritura automática en el radar | **No garantizada.** La tarea corre en una sesión nueva sin conectores; si no puede escribir en la base, entrega un JSON que se pega en «Investigar eventos → Importar JSON» (deduplica, detecta cambios y crea alertas). |
+| Botón «Investigar eventos» | Lanza la tarea programada si tienes el conector Claude Code Remote; si no, da el prompt para pedirlo en el chat e importar el resultado. |
+| Outlook (Microsoft 365) | Crear evento en tu calendario (como provisional) y borradores de correo. No envía correos solo. |
+| Exportar .ics | Disponible (Outlook / Google Calendar). |
+| Teams, SharePoint, recordatorios por correo | No implementados. |
+
+## Insumos que faltan de Cesde
+
+Buyer personas oficiales (Técnico Regular, Grupos Empresariales, padres), estudios de público, objetivos comerciales del periodo, portafolio vigente, manual de identidad (colores de marca), municipios prioritarios confirmados.

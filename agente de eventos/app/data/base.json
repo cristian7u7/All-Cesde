@@ -1,0 +1,1848 @@
+{
+ "meta": {
+  "version": 1,
+  "researchDate": "2026-12-07",
+  "window": {
+   "from": "2026-12-07",
+   "to": "2027-03-07"
+  },
+  "note": "Investigación inicial hecha el 7 de diciembre de 2026 con búsqueda web y lectura de páginas oficiales. Solo se incluyen eventos con fuente; lo que no tiene anuncio oficial queda como 'potencial'."
+ },
+ "config": {
+  "weights": {
+   "afinidad": 35,
+   "captacion": 20,
+   "estrategica": 15,
+   "audiencia": 10,
+   "viabilidad": 10,
+   "geografica": 5,
+   "temporal": 5
+  },
+  "municipios": [
+   "Medellín",
+   "Bello",
+   "Envigado",
+   "Itagüí",
+   "Sabaneta",
+   "La Estrella",
+   "Caldas",
+   "Copacabana",
+   "Girardota",
+   "Barbosa"
+  ],
+  "team": [
+   "Mercadeo",
+   "Comercial Técnico Regular",
+   "Grupos Empresariales y Alianzas",
+   "Relacionamiento con colegios"
+  ],
+  "savedFilters": [],
+  "triggerId": "trig_01EhwYYx1tEq1tDzxf5gy2bx",
+  "inputs": [
+   {
+    "id": "bp-tr",
+    "label": "Buyer persona de Técnico Regular",
+    "status": "pendiente"
+   },
+   {
+    "id": "bp-ge",
+    "label": "Buyer persona de Grupos Empresariales",
+    "status": "pendiente"
+   },
+   {
+    "id": "pf",
+    "label": "Perfil de padres de familia",
+    "status": "pendiente"
+   },
+   {
+    "id": "est",
+    "label": "Perfil de estudiantes potenciales",
+    "status": "pendiente"
+   },
+   {
+    "id": "obj",
+    "label": "Objetivos comerciales y de mercadeo 2027",
+    "status": "pendiente"
+   },
+   {
+    "id": "port",
+    "label": "Portafolio actualizado de programas 2027-1",
+    "status": "pendiente"
+   },
+   {
+    "id": "marca",
+    "label": "Manual de identidad visual",
+    "status": "pendiente"
+   },
+   {
+    "id": "muni",
+    "label": "Municipios prioritarios",
+    "status": "pendiente"
+   }
+  ],
+  "automation": {
+   "schedule": "Todos los días 6:53 a. m. (hora Colombia). Los lunes agrega la agenda semanal; el primer día hábil del mes, el calendario mensual.",
+   "created": "2026-12-07"
+  }
+ },
+ "personas": [
+  {
+   "id": "tr",
+   "line": "tr",
+   "name": "Aspirante a Técnico Regular",
+   "provisional": true,
+   "edad": "Por validar. Hipótesis: bachilleres recientes y jóvenes adultos; Cesde pide como mínimo noveno grado aprobado.",
+   "ubicacion": "Medellín y Valle de Aburrá (sedes Medellín y Bello).",
+   "intereses": "Formación corta con salida laboral; inglés para el trabajo e IA (según oferta publicada por Cesde).",
+   "motivaciones": "Conseguir empleo pronto; aprender haciendo con retos reales.",
+   "necesidades": "Orientación sobre qué técnico estudiar, costos y financiación (crédito Comfama, cesantías).",
+   "aspiraciones": "Empleo formal y crecimiento profesional.",
+   "barreras": "Costo, tiempo disponible, desconocimiento de la formación técnica frente a la universitaria.",
+   "comportamientos": "Por validar con datos de Cesde.",
+   "canales": "Por validar (hipótesis: redes sociales, WhatsApp, ferias presenciales).",
+   "academicos": "Áreas de Cesde: Tecnología y Administración, Industrias Creativas, Salud y Cuidado, Gastronomía, Turismo y Hospitalidad.",
+   "laborales": "Primer empleo formal.",
+   "espacios": "Por validar (hipótesis: colegios, ferias educativas, eventos juveniles de ciudad).",
+   "aff": {
+    "feria-educativa": 95,
+    "feria-colegios": 90,
+    "convocatoria": 80,
+    "tecnologia-emprendimiento": 60,
+    "padres-familia": 60,
+    "ciudad-cultura": 45,
+    "empleo": 40,
+    "empresarial-sector": 35,
+    "interno": 0
+   }
+  },
+  {
+   "id": "ge",
+   "line": "ge",
+   "name": "Joven para Grupos Empresariales",
+   "provisional": true,
+   "edad": "Por validar. Requisito publicado: ser bachiller.",
+   "ubicacion": "Medellín, Bello y Rionegro (grupos activos publicados).",
+   "intereses": "Estudiar y trabajar a la vez con contrato de aprendizaje.",
+   "motivaciones": "Recibir apoyo económico (la página habla de hasta un salario mínimo con prestaciones) mientras estudia.",
+   "necesidades": "Disponibilidad de tiempo completo; financiar el programa (dos pagos del 50 %).",
+   "aspiraciones": "Quedarse vinculado a la empresa patrocinadora.",
+   "barreras": "No haber firmado antes contrato de aprendizaje SENA; capacidad de pago; procesos de selección de la empresa.",
+   "comportamientos": "Por validar.",
+   "canales": "Por validar (hipótesis: ferias y festivales de empleo, agencias de empleo).",
+   "academicos": "Grupos activos: Asistente Administrativo, Logística de Centros de Distribución, Alimentos y Bebidas, Asesor Comercial, Desarrollo de Software, Talento Humano, Electromecánica.",
+   "laborales": "Contrato de aprendizaje y primer empleo.",
+   "espacios": "Por validar (hipótesis: Festival de Oportunidades, Empleo Fest, ferias de cajas de compensación).",
+   "aff": {
+    "empleo": 95,
+    "convocatoria": 70,
+    "feria-educativa": 70,
+    "empresarial-sector": 60,
+    "tecnologia-emprendimiento": 55,
+    "feria-colegios": 50,
+    "ciudad-cultura": 35,
+    "padres-familia": 30,
+    "interno": 0
+   }
+  },
+  {
+   "id": "ge-emp",
+   "line": "ge",
+   "name": "Empresa aliada (talento humano)",
+   "provisional": true,
+   "edad": "No aplica.",
+   "ubicacion": "Medellín, Valle de Aburrá y Oriente.",
+   "intereses": "Formar aprendices a la medida; cumplir cuota de aprendices.",
+   "motivaciones": "Talento técnico listo para el puesto.",
+   "necesidades": "Por validar con el equipo de Grupos Empresariales.",
+   "aspiraciones": "Por validar.",
+   "barreras": "Por validar.",
+   "comportamientos": "Por validar.",
+   "canales": "Por validar (hipótesis: gremios, ferias sectoriales, ecosistema de innovación).",
+   "academicos": "No aplica.",
+   "laborales": "Vacantes técnicas y operativas.",
+   "espacios": "Por validar (hipótesis: ferias sectoriales, Ruta N, Cámara de Comercio).",
+   "aff": {
+    "empresarial-sector": 90,
+    "empleo": 85,
+    "tecnologia-emprendimiento": 80,
+    "feria-educativa": 30,
+    "convocatoria": 30,
+    "ciudad-cultura": 25,
+    "feria-colegios": 10,
+    "padres-familia": 5,
+    "interno": 0
+   }
+  },
+  {
+   "id": "pf",
+   "line": "pf",
+   "name": "Padres y acudientes",
+   "provisional": true,
+   "edad": "Por validar.",
+   "ubicacion": "Valle de Aburrá.",
+   "intereses": "Que sus hijos estudien algo con salida laboral y costo manejable.",
+   "motivaciones": "Por validar.",
+   "necesidades": "Información clara de costos, financiación y empleabilidad.",
+   "aspiraciones": "Por validar.",
+   "barreras": "Por validar.",
+   "comportamientos": "Por validar.",
+   "canales": "Por validar (hipótesis: reuniones y escuelas de padres en colegios, WhatsApp).",
+   "academicos": "No aplica.",
+   "laborales": "No aplica.",
+   "espacios": "Por validar (hipótesis: asambleas de padres, días de la familia).",
+   "aff": {
+    "padres-familia": 95,
+    "feria-colegios": 85,
+    "feria-educativa": 75,
+    "convocatoria": 70,
+    "ciudad-cultura": 50,
+    "empleo": 35,
+    "tecnologia-emprendimiento": 25,
+    "empresarial-sector": 10,
+    "interno": 0
+   }
+  },
+  {
+   "id": "co",
+   "line": "co",
+   "name": "Colegios (rectoría y orientación escolar)",
+   "provisional": true,
+   "edad": "No aplica.",
+   "ubicacion": "Colegios oficiales y privados del Valle de Aburrá.",
+   "intereses": "Opciones de continuidad para estudiantes de 10.º y 11.º.",
+   "motivaciones": "Por validar.",
+   "necesidades": "Por validar.",
+   "aspiraciones": "Por validar.",
+   "barreras": "Calendario escolar y permisos de la Secretaría de Educación.",
+   "comportamientos": "Por validar.",
+   "canales": "Por validar (hipótesis: orientadores escolares, Secretarías de Educación).",
+   "academicos": "No aplica.",
+   "laborales": "No aplica.",
+   "espacios": "Por validar (hipótesis: ferias universitarias de colegio, jornadas vocacionales).",
+   "aff": {
+    "feria-colegios": 95,
+    "feria-educativa": 85,
+    "padres-familia": 80,
+    "convocatoria": 60,
+    "tecnologia-emprendimiento": 45,
+    "ciudad-cultura": 35,
+    "empleo": 20,
+    "empresarial-sector": 15,
+    "interno": 0
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "ruta-n-open-house-dic-2026",
+   "kind": "evento",
+   "name": "Open House Ruta N",
+   "desc": "Espacio de Ruta N para compartir conocimiento y conocer cómo se impulsa la ciencia, la tecnología y el emprendimiento en Medellín.",
+   "cat": "tecnologia-emprendimiento",
+   "lines": [
+    "ge",
+    "ci"
+   ],
+   "org": "Ruta N",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "time": "8:30 a. m. – 10:30 a. m.",
+   "muni": "Medellín",
+   "place": "Auditorio Ruta N, Complejo Ruta N, Calle 67 N.º 52-20, Torre A, piso 2",
+   "mode": "Presencial",
+   "link": "https://rutanmedellin.org/eventos/open-house-diciembre",
+   "regLink": "https://share.hsforms.com/190zQktF7RD6Y2ZvJvQbQsg3a3g2",
+   "cost": null,
+   "deadline": null,
+   "audience": "Ecosistema de ciencia, tecnología e innovación (el organizador no especifica público).",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 25,
+    "estrategica": 65,
+    "audiencia": 50,
+    "viabilidad": 85
+   },
+   "why": "Conecta con empresas de tecnología que podrían patrocinar aprendices de Desarrollo de Software y Soporte de Sistemas. Registro gratuito y corto.",
+   "benefits": [
+    "Contactos con empresas tecnológicas para Grupos Empresariales",
+    "Visibilidad de Cesde en el ecosistema de innovación"
+   ],
+   "barriers": [
+    "No es un espacio de captación de estudiantes",
+    "Público no especificado"
+   ],
+   "reco": {
+    "type": "empresarial",
+    "why": "Abrir conversaciones con empresas tech que necesitan aprendices técnicos.",
+    "public": "Empresas y emprendedores del ecosistema Ruta N.",
+    "objective": "Relacionamiento empresarial para Grupos Empresariales.",
+    "resources": "1 o 2 personas de Grupos Empresariales y Alianzas; piezas digitales de la oferta para empresas.",
+    "before": [
+     "Inscribirse en el formulario oficial",
+     "Preparar una ficha de una página sobre aprendices Cesde"
+    ],
+    "measure": "Empresas contactadas y reuniones agendadas en enero."
+   },
+   "next": [
+    "Inscribir asistentes",
+    "Definir mensaje para empresas"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Ruta N (página oficial del evento)",
+    "sourceUrl": "https://rutanmedellin.org/eventos/open-house-diciembre",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "confirmado",
+    "confidence": "alta"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "navidad-centro-2026",
+   "kind": "evento",
+   "name": "La Navidad nos une: programación navideña del Centro",
+   "desc": "Programación navideña de la Alcaldía de Medellín en el Centro de la ciudad.",
+   "cat": "ciudad-cultura",
+   "lines": [
+    "ci",
+    "pf"
+   ],
+   "org": "Alcaldía de Medellín",
+   "start": "2026-12-01",
+   "end": "2026-12-16",
+   "time": null,
+   "muni": "Medellín",
+   "place": "Centro de Medellín (detalle por actividad en la fuente)",
+   "mode": "Presencial",
+   "link": "https://www.medellin.gov.co/es/eventos/la-navidad-nos-une-medellin-nos-inspira-conoce-la-programacion-navidena-del-centro/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Público general y familias.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 30,
+    "estrategica": 45,
+    "audiencia": 40,
+    "viabilidad": null
+   },
+   "why": "La sede Medellín de Cesde (Calle 49 #41-9) está en el centro: es visibilidad de barrio, no captación directa. No se conoce cómo participar como institución.",
+   "benefits": [
+    "Visibilidad cerca de la sede Medellín",
+    "Contacto con familias"
+   ],
+   "barriers": [
+    "Termina el 16 de diciembre",
+    "Sin mecanismo publicado para participar como institución"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Solo si hay forma rápida de participar cerca de la sede.",
+    "public": "Familias y transeúntes del centro.",
+    "objective": "Posicionamiento local.",
+    "resources": "Equipo de mercadeo; material de matrículas 2027-1.",
+    "before": [
+     "Preguntar a la Alcaldía si hay cupos para aliados"
+    ],
+    "measure": "Datos de contacto captados con consentimiento."
+   },
+   "next": [
+    "Evaluar si vale la pena con menos de 10 días"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Alcaldía de Medellín, calendario de eventos",
+    "sourceUrl": "https://www.medellin.gov.co/es/eventos/la-navidad-nos-une-medellin-nos-inspira-conoce-la-programacion-navidena-del-centro/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "confirmado",
+    "confidence": "alta"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "navidad-de-la-gente-2026",
+   "kind": "evento",
+   "name": "Vivamos en Medellín, la Navidad de la Gente",
+   "desc": "Temporada navideña de la Alcaldía de Medellín.",
+   "cat": "ciudad-cultura",
+   "lines": [
+    "ci",
+    "pf"
+   ],
+   "org": "Alcaldía de Medellín",
+   "start": "2026-11-26",
+   "end": "2027-01-11",
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://www.medellin.gov.co/es/eventos/vivamos-en-medellin-la-navidad-de-la-gente/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 25,
+    "estrategica": 40,
+    "audiencia": null,
+    "viabilidad": null
+   },
+   "why": "Temporada masiva de ciudad; sin datos de público ni de participación institucional.",
+   "benefits": [
+    "Visibilidad de ciudad"
+   ],
+   "barriers": [
+    "Sin información de cómo participar",
+    "Afinidad baja con captación"
+   ],
+   "reco": {
+    "type": "monitorear",
+    "why": "No hay datos suficientes para recomendar participación.",
+    "public": "Público general.",
+    "objective": "Posicionamiento.",
+    "resources": "Ninguno por ahora.",
+    "before": [
+     "Revisar la programación en la fuente"
+    ],
+    "measure": "No aplica."
+   },
+   "next": [
+    "Monitorear"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Alcaldía de Medellín, calendario de eventos",
+    "sourceUrl": "https://www.medellin.gov.co/es/eventos/vivamos-en-medellin-la-navidad-de-la-gente/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "confirmado",
+    "confidence": "media"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "cesde-tarifas-2026-cierre",
+   "kind": "hito",
+   "name": "Cierre de tarifas 2026 de técnicos laborales (Cesde)",
+   "desc": "Cesde publica que las tarifas 2026 de programas técnicos laborales aplican hasta el 31 de diciembre, antes de su actualización en 2027.",
+   "cat": "interno",
+   "lines": [
+    "tr",
+    "pf"
+   ],
+   "org": "Cesde",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": null,
+   "muni": "Medellín",
+   "place": "Todas las sedes",
+   "mode": "Interno",
+   "link": "https://www.cesde.edu.co/matriculas-general/",
+   "regLink": null,
+   "cost": null,
+   "deadline": "2026-12-31",
+   "audience": "Aspirantes a matrícula 2027-1 y sus familias.",
+   "attendance": null,
+   "contact": "WhatsApp 320 737 22 75 · (604) 229 11 00 (publicado por Cesde)",
+   "scores": {},
+   "why": "Argumento comercial para cualquier evento de diciembre: matricularse antes del 31 conserva la tarifa 2026.",
+   "benefits": [
+    "Urgencia real para mensajes de matrícula"
+   ],
+   "barriers": [],
+   "reco": {
+    "type": "comercial",
+    "why": "Usar en todas las piezas de eventos de diciembre.",
+    "public": "Aspirantes y padres.",
+    "objective": "Matrículas 2027-1.",
+    "resources": "Piezas de mercadeo.",
+    "before": [
+     "Alinear mensaje con el equipo comercial"
+    ],
+    "measure": "Matrículas cerradas antes del 31 de diciembre."
+   },
+   "next": [
+    "Incluir el mensaje en activaciones de diciembre"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "cesde.edu.co/matriculas-general",
+    "sourceUrl": "https://www.cesde.edu.co/matriculas-general/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "confirmado",
+    "confidence": "alta"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "sapiencia-legalizacion-2027-1",
+   "kind": "hito",
+   "name": "Fondos Sapiencia 2027-1: legalización de créditos condonables",
+   "desc": "La convocatoria de pregrado 2027-1 (832 cupos) cerró inscripciones el 19 de noviembre. La legalización de créditos va del 1 de diciembre de 2026 al 12 de febrero de 2027 o hasta agotar recursos.",
+   "cat": "convocatoria",
+   "lines": [
+    "tr",
+    "pf"
+   ],
+   "org": "Sapiencia (Alcaldía de Medellín)",
+   "start": "2026-12-01",
+   "end": "2027-02-12",
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Virtual",
+   "link": "https://sapiencia.gov.co",
+   "regLink": null,
+   "cost": null,
+   "deadline": "2027-02-12",
+   "audience": "Aspirantes a educación superior de Medellín.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 60,
+    "estrategica": 60,
+    "audiencia": 60,
+    "viabilidad": 70
+   },
+   "why": "Quienes no quedaron con crédito Sapiencia siguen buscando opciones para 2027-1: Cesde puede mostrarse como alternativa técnica con financiación Comfama. Prensa local reportó que otras instituciones ya ofrecen descuentos a ese público.",
+   "benefits": [
+    "Público con intención de estudiar en 2027-1"
+   ],
+   "barriers": [
+    "No es un evento presencial",
+    "El crédito es para pregrado, no para técnicos laborales"
+   ],
+   "reco": {
+    "type": "comercial",
+    "why": "Campaña dirigida a aspirantes no favorecidos.",
+    "public": "Bachilleres de Medellín y sus familias.",
+    "objective": "Matrículas 2027-1.",
+    "resources": "Pauta digital y equipo comercial.",
+    "before": [
+     "Definir oferta de financiación",
+     "Validar mensaje con Comfama"
+    ],
+    "measure": "Leads y matrículas atribuidas."
+   },
+   "next": [
+    "Diseñar campaña de alternativa técnica"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Telemedellín y Minuto30 (noticias sobre Sapiencia)",
+    "sourceUrl": "https://telemedellin.tv/sapiencia-credito-condonable-universidad-medellin/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "confirmado",
+    "confidence": "media"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "regreso-clases-medellin-2027",
+   "kind": "hito",
+   "name": "Regreso a clases en colegios oficiales de Medellín",
+   "desc": "El Tiempo reporta el 18 de enero de 2027 como inicio de clases en Medellín. No se localizó la resolución de la Secretaría de Educación.",
+   "cat": "feria-colegios",
+   "lines": [
+    "co",
+    "pf",
+    "tr"
+   ],
+   "org": "Secretaría de Educación de Medellín",
+   "start": "2027-01-18",
+   "end": "2027-01-18",
+   "time": null,
+   "muni": "Medellín",
+   "place": "Colegios oficiales",
+   "mode": "Presencial",
+   "link": null,
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Estudiantes, padres y orientadores escolares.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 50,
+    "estrategica": 80,
+    "audiencia": 80,
+    "viabilidad": 60
+   },
+   "why": "Abre la ventana para agendar orientación vocacional con 10.º y 11.º y llegar a las primeras reuniones de padres del año.",
+   "benefits": [
+    "Agenda con colegios para todo el primer semestre",
+    "Acceso a padres en asambleas"
+   ],
+   "barriers": [
+    "Fecha sin resolución oficial",
+    "Cada colegio define su agenda"
+   ],
+   "reco": {
+    "type": "institucional",
+    "why": "Quien llega primero a los colegios gana la agenda del semestre.",
+    "public": "Orientadores, rectores, estudiantes de 10.º y 11.º y sus padres.",
+    "objective": "Relacionamiento con colegios y captación temprana.",
+    "resources": "Equipo de relacionamiento con colegios; charla vocacional estándar.",
+    "before": [
+     "Lista de colegios prioritarios por municipio",
+     "Carta de presentación y oferta de charla"
+    ],
+    "measure": "Visitas agendadas y estudiantes alcanzados."
+   },
+   "next": [
+    "Confirmar fecha con la Secretaría",
+    "Preparar ronda de llamadas a colegios"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "El Tiempo (sin resolución oficial localizada)",
+    "sourceUrl": "https://www.eltiempo.com/colombia/cuando-terminan-las-clases-en-los-colegios-publicos-de-colombia-estas-son-las-fechas-de-las-vacaciones-de-fin-de-ano-3600140",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "por-confirmar",
+    "confidence": "media"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "colombiatex-2027",
+   "kind": "evento",
+   "name": "Colombiatex de las Américas 2027",
+   "desc": "Feria de textiles, insumos y confección. La edición 2026 fue del 27 al 29 de enero en Plaza Mayor.",
+   "cat": "empresarial-sector",
+   "lines": [
+    "ge",
+    "tr"
+   ],
+   "org": "Inexmoda",
+   "start": "2027-01-19",
+   "end": "2027-01-21",
+   "time": null,
+   "muni": "Medellín",
+   "place": "Plaza Mayor Medellín, Calle 41 N.º 55-80",
+   "mode": "Presencial",
+   "link": "https://colombiatex.inexmoda.org.co",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Industria textil y de confección: expositores y compradores.",
+   "attendance": "Edición 2026: 30.000 asistentes (Portafolio).",
+   "contact": null,
+   "scores": {
+    "captacion": 35,
+    "estrategica": 70,
+    "audiencia": 75,
+    "viabilidad": 45
+   },
+   "why": "Reúne empresas de confección que contratan perfiles técnicos y se conecta con Diseño de Modas. Las fechas 2027 solo aparecen en agregadores.",
+   "benefits": [
+    "Contactos con empresas del sector moda y confección",
+    "Visibilidad para Diseño de Modas"
+   ],
+   "barriers": [
+    "Fechas sin confirmación del organizador",
+    "Costo de stand no publicado"
+   ],
+   "reco": {
+    "type": "empresarial",
+    "why": "Ir como visitantes con agenda de reuniones antes de pensar en stand.",
+    "public": "Empresas de confección y moda.",
+    "objective": "Alianzas para aprendices y prácticas.",
+    "resources": "Equipo de Grupos Empresariales y Escuela de Industrias Creativas.",
+    "before": [
+     "Confirmar fechas con Inexmoda",
+     "Listar 20 empresas objetivo expositoras"
+    ],
+    "measure": "Reuniones con empresas y acuerdos de aprendices."
+   },
+   "next": [
+    "Confirmar fechas",
+    "Pedir información de acreditación"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Showsbee y Neventum (agregadores); el organizador no confirmó en la búsqueda",
+    "sourceUrl": "https://www.showsbee.com/fairs/100679-Colombiatex-2027.html",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "por-confirmar",
+    "confidence": "media"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "hay-festival-forum-medellin-2027",
+   "kind": "evento",
+   "name": "Hay Festival Forum Medellín 2027",
+   "desc": "Decimocuarta edición, con 13 actividades y el anuncio de la lista Medellín 39, en la antesala de Medellín Capital Mundial del Libro 2027.",
+   "cat": "ciudad-cultura",
+   "lines": [
+    "ci",
+    "tr"
+   ],
+   "org": "Hay Festival",
+   "start": "2027-01-26",
+   "end": "2027-01-27",
+   "time": null,
+   "muni": "Medellín",
+   "place": "Biblioteca Pública Piloto, Plazoleta SURA Monumento a la Vida y Teatro SURA",
+   "mode": "Presencial",
+   "link": "https://www.hayfestival.com/medellin/inicio",
+   "regLink": null,
+   "cost": "Por confirmar (ediciones anteriores fueron de entrada libre)",
+   "deadline": null,
+   "audience": "Público lector y cultural de Medellín.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 30,
+    "estrategica": 55,
+    "audiencia": 55,
+    "viabilidad": 60
+   },
+   "why": "Posicionamiento en la agenda cultural de la ciudad y conexión con Industrias Creativas; poca captación directa.",
+   "benefits": [
+    "Marca asociada a la agenda cultural",
+    "Contenido para redes"
+   ],
+   "barriers": [
+    "Sin espacio comercial conocido",
+    "Público no centrado en formación técnica"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Cobertura de contenido con estudiantes de Industrias Creativas.",
+    "public": "Jóvenes y público cultural.",
+    "objective": "Posicionamiento.",
+    "resources": "Estudiantes de Producción Audiovisual y Publicación de Contenidos Digitales.",
+    "before": [
+     "Revisar programación oficial",
+     "Plan de contenidos"
+    ],
+    "measure": "Alcance en redes."
+   },
+   "next": [
+    "Revisar programación"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Hay Festival (sitio oficial) y Diario del Sur",
+    "sourceUrl": "https://www.hayfestival.com/medellin/inicio",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "confirmado",
+    "confidence": "alta"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "freedom-festival-2027",
+   "kind": "evento",
+   "name": "Freedom Festival 2027",
+   "desc": "Festival de música en Plaza Mayor.",
+   "cat": "ciudad-cultura",
+   "lines": [
+    "ci"
+   ],
+   "org": null,
+   "start": "2027-02-05",
+   "end": "2027-02-07",
+   "time": null,
+   "muni": "Medellín",
+   "place": "Plaza Mayor Medellín",
+   "mode": "Presencial",
+   "link": null,
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "afinidad": 20,
+    "captacion": 15,
+    "estrategica": 20,
+    "audiencia": 40,
+    "viabilidad": 20
+   },
+   "why": "Evento masivo sin evidencia de público afín ni mecanismo de participación institucional. Se incluye para dejar constancia de que se evaluó.",
+   "benefits": [],
+   "barriers": [
+    "Sin afinidad demostrada",
+    "Fuente solo de agregadores"
+   ],
+   "reco": {
+    "type": "no-priorizar",
+    "why": "Grande no es lo mismo que pertinente.",
+    "public": "Asistentes a festival de música.",
+    "objective": "Ninguno claro.",
+    "resources": "Ninguno.",
+    "before": [],
+    "measure": "No aplica."
+   },
+   "next": [],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Rave-dates y Trip.com (agregadores)",
+    "sourceUrl": "https://www.rave-dates.com/event-details/freedom-festival-2027",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "por-confirmar",
+    "confidence": "baja"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "expofitness-2027",
+   "kind": "evento",
+   "name": "ExpoFitness Lifestyle 2027",
+   "desc": "Feria de fitness y estilo de vida en Plaza Mayor. Ticket Express indica 20 y 21 de febrero; nferias indica del 19 al 21.",
+   "cat": "ciudad-cultura",
+   "lines": [
+    "ci",
+    "tr"
+   ],
+   "org": null,
+   "start": "2027-02-19",
+   "end": "2027-02-21",
+   "time": "Desde las 9:00 a. m. (Ticket Express)",
+   "muni": "Medellín",
+   "place": "Plaza Mayor Medellín",
+   "mode": "Presencial",
+   "link": "https://ticketexpress.com.co/location/plaza-mayor-medellin-convenciones-y-exposiciones/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 25,
+    "estrategica": 25,
+    "audiencia": 35,
+    "viabilidad": 30
+   },
+   "why": "Público joven posible, pero sin relación clara con los programas de Cesde.",
+   "benefits": [],
+   "barriers": [
+    "Fechas en conflicto entre fuentes",
+    "Baja relación con la oferta académica"
+   ],
+   "reco": {
+    "type": "no-priorizar",
+    "why": "Baja pertinencia.",
+    "public": "Público fitness.",
+    "objective": "Ninguno claro.",
+    "resources": "Ninguno.",
+    "before": [],
+    "measure": "No aplica."
+   },
+   "next": [],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Ticket Express y nferias (agregadores, fechas en conflicto)",
+    "sourceUrl": "https://ticketexpress.com.co/location/plaza-mayor-medellin-convenciones-y-exposiciones/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "por-confirmar",
+    "confidence": "baja"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "medellin-capital-mundial-libro-2027",
+   "kind": "evento",
+   "name": "Inicio de Medellín Capital Mundial del Libro 2027",
+   "desc": "La UNESCO designó a Medellín Capital Mundial del Libro 2027. El año de celebraciones empieza el 23 de abril de 2027. Fuera de la ventana de 90 días: se deja en el radar por su peso de ciudad.",
+   "cat": "ciudad-cultura",
+   "lines": [
+    "ci"
+   ],
+   "org": "Alcaldía de Medellín y UNESCO",
+   "start": "2027-04-23",
+   "end": "2027-04-23",
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://www.medellin.gov.co/es/medellin-capital-mundial-del-libro-2027/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Ciudad.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 30,
+    "estrategica": 70,
+    "audiencia": null,
+    "viabilidad": null
+   },
+   "why": "Año de ciudad con mucha agenda; puede abrir convocatorias de aliados. Aún sin programación publicada.",
+   "benefits": [
+    "Posicionamiento en el gran tema de ciudad de 2027"
+   ],
+   "barriers": [
+    "Sin programación ni mecanismo de participación"
+   ],
+   "reco": {
+    "type": "monitorear",
+    "why": "Estar atentos a convocatorias de aliados.",
+    "public": "Ciudad.",
+    "objective": "Posicionamiento.",
+    "resources": "Ninguno por ahora.",
+    "before": [
+     "Monitorear Secretaría de Cultura Ciudadana"
+    ],
+    "measure": "No aplica."
+   },
+   "next": [
+    "Monitorear"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Alcaldía de Medellín",
+    "sourceUrl": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/medellin-capital-mundial-del-libro-2027/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "confirmado",
+    "confidence": "alta"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "ferias-siguiente-nivel-2027",
+   "kind": "potencial",
+   "name": "Ferias Siguiente Nivel 2027",
+   "desc": "Estrategia de orientación de Sapiencia y la Alcaldía para bachilleres. El ciclo 2026 hizo 17 ferias, llegó a más de 17.200 estudiantes y tuvo más de 35 instituciones. No hay anuncio del ciclo 2027.",
+   "cat": "feria-educativa",
+   "lines": [
+    "tr",
+    "co",
+    "pf"
+   ],
+   "org": "Sapiencia y Alcaldía de Medellín",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://www.medellin.edu.co/mas-de-17-200-bachilleres-de-medellin-se-conectaron-con-cientos-de-oportunidades-en-las-ferias-siguiente-nivel/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Estudiantes de grado 11 de colegios de Medellín.",
+   "attendance": "Ciclo 2026: más de 17.200 bachilleres en 17 ferias (Alcaldía).",
+   "contact": null,
+   "scores": {
+    "captacion": 85,
+    "estrategica": 85,
+    "audiencia": 85,
+    "viabilidad": 60
+   },
+   "why": "Es el espacio con más bachilleres reunidos y orientados a decidir qué estudiar. Si Cesde no gestiona su cupo con anticipación, lo pierde.",
+   "benefits": [
+    "Contacto directo con miles de estudiantes de 11.º",
+    "Relación con Sapiencia"
+   ],
+   "barriers": [
+    "Sin fechas 2027",
+    "Cupos de instituciones limitados"
+   ],
+   "reco": {
+    "type": "stand",
+    "why": "Mayor concentración de público objetivo de Técnico Regular.",
+    "public": "Estudiantes de 11.º, orientadores y padres.",
+    "objective": "Captación 2027-2 y posicionamiento.",
+    "resources": "Stand, equipo comercial, test vocacional.",
+    "before": [
+     "Contactar a Sapiencia en enero",
+     "Preparar material por escuela"
+    ],
+    "measure": "Leads por feria y matrículas atribuidas."
+   },
+   "next": [
+    "Contactar a Sapiencia para conocer el ciclo 2027"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Alcaldía de Medellín (medellin.edu.co) y Sapiencia",
+    "sourceUrl": "https://www.medellin.edu.co/mas-de-17-200-bachilleres-de-medellin-se-conectaron-con-cientos-de-oportunidades-en-las-ferias-siguiente-nivel/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "potencial",
+    "confidence": "media"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "festival-oportunidades-2027",
+   "kind": "potencial",
+   "name": "Festival de Oportunidades 2027",
+   "desc": "Ferias de empleo y formación para jóvenes de la Alcaldía (Medellín Joven). Desde 2024 se han hecho 17 ediciones con más de 20.000 participantes; la última fue el 4 de noviembre de 2026. Sin calendario 2027.",
+   "cat": "empleo",
+   "lines": [
+    "ge",
+    "tr"
+   ],
+   "org": "Alcaldía de Medellín (Medellín Joven)",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://www.medellin.gov.co/es/eventos/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Jóvenes que buscan primer empleo.",
+   "attendance": "Más de 20.000 participantes desde 2024 (prensa local).",
+   "contact": null,
+   "scores": {
+    "captacion": 70,
+    "estrategica": 75,
+    "audiencia": 70,
+    "viabilidad": 65
+   },
+   "why": "Encaja con Grupos Empresariales: jóvenes que quieren trabajar y estudiar. Se repite varias veces al año.",
+   "benefits": [
+    "Público ideal para Grupos Empresariales",
+    "Varias ediciones al año"
+   ],
+   "barriers": [
+    "Sin fechas 2027"
+   ],
+   "reco": {
+    "type": "stand",
+    "why": "Ofrecer 'estudia y trabaja' a jóvenes que buscan empleo.",
+    "public": "Jóvenes de 18 a 28 años en busca de empleo.",
+    "objective": "Inscritos a Grupos Empresariales.",
+    "resources": "Stand y equipo de Grupos Empresariales.",
+    "before": [
+     "Pedir a Medellín Joven el calendario 2027"
+    ],
+    "measure": "Inscritos por edición."
+   },
+   "next": [
+    "Solicitar calendario 2027 a Medellín Joven"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Alcaldía de Medellín y Telemedellín",
+    "sourceUrl": "https://telemedellin.tv/busca-empleo-festival-oportunidades-miercoles-4/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "potencial",
+    "confidence": "media"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "empleo-fest-2027",
+   "kind": "potencial",
+   "name": "Empleo Fest 2027",
+   "desc": "La edición 2026 fue el 12 de noviembre en Plaza Mayor, con más de 200 empresas y más de 12.000 asistentes. Sin anuncio 2027.",
+   "cat": "empleo",
+   "lines": [
+    "ge"
+   ],
+   "org": "Alcaldía de Medellín",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": "Plaza Mayor (edición 2026)",
+   "mode": "Presencial",
+   "link": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/mas-de-80-000-puestos-de-trabajo-en-medellin-se-ofreceran-en-empleo-fest-2026/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Personas que buscan empleo y empresas que contratan.",
+   "attendance": "Edición 2026: más de 12.000 asistentes (Uniclaretiana).",
+   "contact": null,
+   "scores": {
+    "captacion": 65,
+    "estrategica": 80,
+    "audiencia": 80,
+    "viabilidad": 50
+   },
+   "why": "Reúne en un día a cientos de empresas y miles de buscadores de empleo: doble oportunidad para Grupos Empresariales.",
+   "benefits": [
+    "Empresas y jóvenes en el mismo lugar"
+   ],
+   "barriers": [
+    "Sin fecha 2027",
+    "Probable competencia por espacio"
+   ],
+   "reco": {
+    "type": "empresarial",
+    "why": "Captar jóvenes y empresas a la vez.",
+    "public": "Buscadores de empleo y empresas.",
+    "objective": "Grupos Empresariales.",
+    "resources": "Stand y equipo de alianzas.",
+    "before": [
+     "Monitorear anuncio 2027"
+    ],
+    "measure": "Inscritos y empresas contactadas."
+   },
+   "next": [
+    "Monitorear anuncio"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Alcaldía de Medellín y medios locales",
+    "sourceUrl": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/mas-de-80-000-puestos-de-trabajo-en-medellin-se-ofreceran-en-empleo-fest-2026/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "potencial",
+    "confidence": "media"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "comfenalco-ferias-empleo-2027",
+   "kind": "potencial",
+   "name": "Ferias de empleo de Comfenalco Antioquia",
+   "desc": "En 2026 hubo ferias en agosto (Florida Parque Comercial, más de 600 vacantes) y a fin de año (Punto Clave, más de 800 vacantes). Sin fechas 2027.",
+   "cat": "empleo",
+   "lines": [
+    "ge"
+   ],
+   "org": "Comfenalco Antioquia",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://elextramedios.com/2026/10/23/comfenalco-antioquia-abre-las-puertas-a-mas-de-800-oportunidades-laborales-para-el-fin-de-ano/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Bachilleres, técnicos y profesionales que buscan empleo.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 55,
+    "estrategica": 55,
+    "audiencia": 60,
+    "viabilidad": null
+   },
+   "why": "Público de bachilleres en busca de empleo: afín a Grupos Empresariales. Comfenalco es otra caja de compensación (Cesde es filial de Comfama), así que la viabilidad está por definir.",
+   "benefits": [
+    "Público afín"
+   ],
+   "barriers": [
+    "Relación institucional por evaluar"
+   ],
+   "reco": {
+    "type": "monitorear",
+    "why": "Evaluar si es viable participar.",
+    "public": "Buscadores de empleo.",
+    "objective": "Grupos Empresariales.",
+    "resources": "Por definir.",
+    "before": [
+     "Consultar con dirección comercial"
+    ],
+    "measure": "No aplica."
+   },
+   "next": [
+    "Decidir si se gestiona"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "El Extra Medios y Nación Paisa",
+    "sourceUrl": "https://elextramedios.com/2026/10/23/comfenalco-antioquia-abre-las-puertas-a-mas-de-800-oportunidades-laborales-para-el-fin-de-ano/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "potencial",
+    "confidence": "media"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "ferias-universitarias-colegios-2027",
+   "kind": "potencial",
+   "name": "Ferias universitarias en colegios privados",
+   "desc": "Colegios privados organizan ferias de educación superior para 10.º y 11.º (por ejemplo, CEFA reunió 45 instituciones en septiembre de 2025). Fechas 2027 por gestionar colegio a colegio.",
+   "cat": "feria-colegios",
+   "lines": [
+    "co",
+    "tr",
+    "pf"
+   ],
+   "org": "Colegios privados (varios)",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://conexionacademica.com/feria-universitaria-de-cefa/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Estudiantes de 10.º y 11.º y sus familias.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 80,
+    "estrategica": 65,
+    "audiencia": 75,
+    "viabilidad": null
+   },
+   "why": "Público exacto de Técnico Regular, con padres presentes. Requiere relación directa con cada colegio.",
+   "benefits": [
+    "Público exacto",
+    "Padres presentes"
+   ],
+   "barriers": [
+    "Hay que gestionar colegio por colegio"
+   ],
+   "reco": {
+    "type": "orientacion",
+    "why": "Charla vocacional y stand en ferias de colegio.",
+    "public": "Estudiantes de 10.º y 11.º.",
+    "objective": "Captación temprana.",
+    "resources": "Equipo de colegios y charla vocacional.",
+    "before": [
+     "Base de colegios con feria propia",
+     "Contacto con orientadores en enero"
+    ],
+    "measure": "Ferias confirmadas y leads."
+   },
+   "next": [
+    "Construir base de colegios con feria"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Conexión Académica (feria CEFA 2025)",
+    "sourceUrl": "https://conexionacademica.com/feria-universitaria-de-cefa/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "potencial",
+    "confidence": "baja"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "centro-educa-2027",
+   "kind": "potencial",
+   "name": "Feria Centro Educa",
+   "desc": "Feria gratuita de oportunidades de estudio y financiación en el Centro Comercial Camino Real, con talleres vocacionales. La edición más reciente fue en junio.",
+   "cat": "feria-educativa",
+   "lines": [
+    "tr",
+    "pf"
+   ],
+   "org": null,
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": "Centro Comercial Camino Real",
+   "mode": "Presencial",
+   "link": "https://h13n.com/regresa-centro-educa-feria-oportunidades-de-estudio-y-financiacion-en-el-corazon-de-medellin/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Personas buscando opciones de estudio y financiación.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 70,
+    "estrategica": 60,
+    "audiencia": 60,
+    "viabilidad": null
+   },
+   "why": "Feria educativa en el centro, cerca de la sede Medellín.",
+   "benefits": [
+    "Público con intención de estudiar",
+    "Cerca de la sede"
+   ],
+   "barriers": [
+    "Organizador y fechas por confirmar"
+   ],
+   "reco": {
+    "type": "stand",
+    "why": "Feria educativa en el centro.",
+    "public": "Aspirantes y familias.",
+    "objective": "Captación.",
+    "resources": "Stand pequeño.",
+    "before": [
+     "Identificar organizador"
+    ],
+    "measure": "Leads."
+   },
+   "next": [
+    "Identificar organizador"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "h13n",
+    "sourceUrl": "https://h13n.com/regresa-centro-educa-feria-oportunidades-de-estudio-y-financiacion-en-el-corazon-de-medellin/",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "potencial",
+    "confidence": "baja"
+   },
+   "fav": false,
+   "discarded": false
+  },
+  {
+   "id": "medellin-music-week-2027",
+   "kind": "potencial",
+   "name": "Medellín Music Week 2027",
+   "desc": "Congreso y feria de la industria musical. La edición 2026 fue del 16 al 22 de febrero con unas 300 empresas. Sin anuncio 2027.",
+   "cat": "empresarial-sector",
+   "lines": [
+    "tr",
+    "ge"
+   ],
+   "org": null,
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://www.valoraanalitik.com/?p=554194",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Industria musical.",
+   "attendance": "Edición 2026: unas 300 empresas (Valora Analitik).",
+   "contact": null,
+   "scores": {
+    "captacion": 40,
+    "estrategica": 55,
+    "audiencia": 50,
+    "viabilidad": null
+   },
+   "why": "Se cruza con Producción Audiovisual y Eventos y Espectáculos. Si se repite en febrero, cae dentro de la ventana.",
+   "benefits": [
+    "Visibilidad de Industrias Creativas"
+   ],
+   "barriers": [
+    "Sin anuncio 2027"
+   ],
+   "reco": {
+    "type": "monitorear",
+    "why": "Esperar anuncio.",
+    "public": "Industria musical.",
+    "objective": "Posicionamiento de Industrias Creativas.",
+    "resources": "Por definir.",
+    "before": [
+     "Monitorear anuncio"
+    ],
+    "measure": "No aplica."
+   },
+   "next": [
+    "Monitorear"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "verify": {
+    "source": "Valora Analitik (edición 2026)",
+    "sourceUrl": "https://www.valoraanalitik.com/?p=554194",
+    "published": null,
+    "detected": "2026-12-07",
+    "verified": "2026-12-07",
+    "status": "potencial",
+    "confidence": "baja"
+   },
+   "fav": false,
+   "discarded": false
+  }
+ ],
+ "alerts": [
+  {
+   "id": "a-tarifas-2026",
+   "key": "a-tarifas-2026",
+   "type": "cierre",
+   "title": "Tarifas 2026 vigentes hasta el 31 de diciembre",
+   "what": "Cesde publica que las tarifas 2026 de técnicos laborales aplican hasta el 31 de diciembre.",
+   "why": "Es el argumento de urgencia para todas las activaciones de diciembre.",
+   "line": "tr",
+   "action": "Incluir el mensaje en piezas y eventos de diciembre.",
+   "urgency": "alta",
+   "eventId": "cesde-tarifas-2026-cierre",
+   "sourceUrl": "https://www.cesde.edu.co/matriculas-general/",
+   "date": "2026-12-07",
+   "status": "nueva"
+  },
+  {
+   "id": "a-ruta-n",
+   "key": "a-ruta-n",
+   "type": "nueva",
+   "title": "Nueva oportunidad: Open House Ruta N el 17 de diciembre",
+   "what": "Ruta N abrió inscripciones para su Open House de diciembre.",
+   "why": "Relacionamiento con empresas de tecnología para Grupos Empresariales.",
+   "line": "ge",
+   "action": "Inscribir a 1 o 2 personas de Alianzas.",
+   "urgency": "media",
+   "eventId": "ruta-n-open-house-dic-2026",
+   "sourceUrl": "https://rutanmedellin.org/eventos/open-house-diciembre",
+   "date": "2026-12-07",
+   "status": "nueva"
+  },
+  {
+   "id": "a-siguiente-nivel",
+   "key": "a-siguiente-nivel",
+   "type": "sin-gestion",
+   "title": "Ferias Siguiente Nivel 2027 sin anuncio: gestionar cupo",
+   "what": "El ciclo 2026 llegó a más de 17.200 bachilleres; el de 2027 no está anunciado.",
+   "why": "Es la oportunidad de mayor afinidad para Técnico Regular y se pierde si no se gestiona con tiempo.",
+   "line": "tr",
+   "action": "Contactar a Sapiencia en enero.",
+   "urgency": "alta",
+   "eventId": "ferias-siguiente-nivel-2027",
+   "sourceUrl": "https://www.medellin.edu.co/mas-de-17-200-bachilleres-de-medellin-se-conectaron-con-cientos-de-oportunidades-en-las-ferias-siguiente-nivel/",
+   "date": "2026-12-07",
+   "status": "nueva"
+  },
+  {
+   "id": "a-regreso-clases",
+   "key": "a-regreso-clases",
+   "type": "colegios",
+   "title": "Regreso a clases el 18 de enero (por confirmar)",
+   "what": "Prensa reporta el 18 de enero como inicio de clases en Medellín; la resolución no se localizó.",
+   "why": "Abre la agenda de visitas a colegios y reuniones de padres.",
+   "line": "co",
+   "action": "Preparar ronda de contacto con colegios para la semana del 18 de enero.",
+   "urgency": "media",
+   "eventId": "regreso-clases-medellin-2027",
+   "sourceUrl": "https://www.eltiempo.com/colombia/cuando-terminan-las-clases-en-los-colegios-publicos-de-colombia-estas-son-las-fechas-de-las-vacaciones-de-fin-de-ano-3600140",
+   "date": "2026-12-07",
+   "status": "nueva"
+  },
+  {
+   "id": "a-colombiatex",
+   "key": "a-colombiatex",
+   "type": "verificar",
+   "title": "Colombiatex 2027: fechas solo en agregadores",
+   "what": "19 al 21 de enero según agregadores; Inexmoda no lo confirmó en la búsqueda.",
+   "why": "Antes de comprometer recursos hay que confirmar con el organizador.",
+   "line": "ge",
+   "action": "Confirmar fechas con Inexmoda.",
+   "urgency": "media",
+   "eventId": "colombiatex-2027",
+   "sourceUrl": "https://www.showsbee.com/fairs/100679-Colombiatex-2027.html",
+   "date": "2026-12-07",
+   "status": "nueva"
+  },
+  {
+   "id": "a-expofitness",
+   "key": "a-expofitness",
+   "type": "cambio-fecha",
+   "title": "ExpoFitness: fechas distintas según la fuente",
+   "what": "Ticket Express dice 20 y 21 de febrero; nferias dice 19 al 21.",
+   "why": "Dato inconsistente; baja prioridad.",
+   "line": "ci",
+   "action": "Ninguna por ahora.",
+   "urgency": "baja",
+   "eventId": "expofitness-2027",
+   "sourceUrl": "https://ticketexpress.com.co/location/plaza-mayor-medellin-convenciones-y-exposiciones/",
+   "date": "2026-12-07",
+   "status": "nueva"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s-alcaldia-med",
+   "name": "Alcaldía de Medellín: calendario de eventos",
+   "type": "Alcaldía",
+   "url": "https://www.medellin.gov.co/es/eventos/",
+   "lastCheck": "2026-12-07",
+   "result": "4 eventos en la ventana (Navidad, rendición de cuentas). Ninguno de empleo o educación. Página leída de forma parcial.",
+   "availability": "parcial",
+   "notes": "Revisar categorías Empleo y Educación una por una."
+  },
+  {
+   "id": "s-ruta-n",
+   "name": "Ruta N: eventos",
+   "type": "Ecosistema",
+   "url": "https://rutanmedellin.org",
+   "lastCheck": "2026-12-07",
+   "result": "Open House el 17 de diciembre.",
+   "availability": "disponible",
+   "notes": ""
+  },
+  {
+   "id": "s-sapiencia",
+   "name": "Sapiencia",
+   "type": "Alcaldía",
+   "url": "https://sapiencia.gov.co",
+   "lastCheck": "2026-12-07",
+   "result": "Convocatoria 2027-1 cerrada el 19 de noviembre; legalización hasta el 12 de febrero. Ferias Siguiente Nivel 2027 sin anuncio.",
+   "availability": "disponible",
+   "notes": "Consultado vía prensa; revisar el sitio directamente."
+  },
+  {
+   "id": "s-medellin-joven",
+   "name": "Medellín Joven: Festival de Oportunidades",
+   "type": "Secretaría de Juventud",
+   "url": "https://www.medellinjoven.com",
+   "lastCheck": "2026-12-07",
+   "result": "Sin calendario 2027.",
+   "availability": "no consultada directamente",
+   "notes": "Información vía prensa."
+  },
+  {
+   "id": "s-comfama",
+   "name": "Comfama: agenda",
+   "type": "Caja de compensación",
+   "url": "https://www.comfama.com/agenda/eventos/festivales-y-ferias/",
+   "lastCheck": "2026-12-07",
+   "result": "Sin ferias de empleo para diciembre o enero en el Valle de Aburrá. Mercado Regalos con Propósito ya pasó (5 y 6 de diciembre).",
+   "availability": "parcial",
+   "notes": "Cesde es filial de Comfama: pedir agenda interna."
+  },
+  {
+   "id": "s-comfenalco",
+   "name": "Comfenalco Antioquia: Agencia de Empleo",
+   "type": "Caja de compensación",
+   "url": "https://www.comfenalcoantioquia.com.co",
+   "lastCheck": "2026-12-07",
+   "result": "Ferias en agosto y fin de año 2026; sin fechas 2027.",
+   "availability": "no consultada directamente",
+   "notes": "Información vía prensa."
+  },
+  {
+   "id": "s-plaza-mayor",
+   "name": "Plaza Mayor Medellín",
+   "type": "Recinto",
+   "url": "https://plazamayor.com.co",
+   "lastCheck": "2026-12-07",
+   "result": "La agenda oficial no muestra eventos; las fechas vienen de agregadores (Colombiatex, Freedom, ExpoFitness).",
+   "availability": "parcial",
+   "notes": "Llamar al recinto para confirmar agenda."
+  },
+  {
+   "id": "s-hay",
+   "name": "Hay Festival Medellín",
+   "type": "Cultura",
+   "url": "https://www.hayfestival.com/medellin/inicio",
+   "lastCheck": "2026-12-07",
+   "result": "Confirmado 26 y 27 de enero de 2027.",
+   "availability": "disponible",
+   "notes": ""
+  },
+  {
+   "id": "s-inexmoda",
+   "name": "Inexmoda: Colombiatex",
+   "type": "Gremio",
+   "url": "https://colombiatex.inexmoda.org.co",
+   "lastCheck": "2026-12-07",
+   "result": "Fechas 2027 solo en agregadores.",
+   "availability": "no consultada directamente",
+   "notes": ""
+  },
+  {
+   "id": "s-sem",
+   "name": "Secretaría de Educación de Medellín",
+   "type": "Secretaría de Educación",
+   "url": "https://www.medellin.edu.co",
+   "lastCheck": "2026-12-07",
+   "result": "No se localizó la resolución del calendario 2027; prensa reporta el 18 de enero.",
+   "availability": "parcial",
+   "notes": ""
+  },
+  {
+   "id": "s-cesde",
+   "name": "Cesde (sitio oficial)",
+   "type": "Institucional",
+   "url": "https://www.cesde.edu.co",
+   "lastCheck": "2026-12-07",
+   "result": "Programas, Grupos Empresariales, sedes y tarifas 2026 vigentes hasta el 31 de diciembre.",
+   "availability": "disponible",
+   "notes": ""
+  },
+  {
+   "id": "s-municipios",
+   "name": "Alcaldías de Bello, Envigado, Itagüí, Sabaneta, La Estrella, Caldas, Copacabana, Girardota y Barbosa",
+   "type": "Alcaldía",
+   "url": null,
+   "lastCheck": "2026-12-07",
+   "result": "La búsqueda general no encontró ferias de empleo o educación para enero y febrero de 2027.",
+   "availability": "no consultada directamente",
+   "notes": "Revisar la agenda de cada alcaldía."
+  },
+  {
+   "id": "s-gobernacion",
+   "name": "Gobernación de Antioquia",
+   "type": "Gobernación",
+   "url": "https://antioquia.gov.co",
+   "lastCheck": null,
+   "result": "",
+   "availability": "no consultada",
+   "notes": ""
+  },
+  {
+   "id": "s-ccma",
+   "name": "Cámara de Comercio de Medellín para Antioquia",
+   "type": "Cámara de Comercio",
+   "url": "https://www.camaramedellin.com.co",
+   "lastCheck": null,
+   "result": "",
+   "availability": "no consultada",
+   "notes": ""
+  },
+  {
+   "id": "s-spe",
+   "name": "Servicio Público de Empleo",
+   "type": "Empleo",
+   "url": "https://www.serviciodeempleo.gov.co",
+   "lastCheck": null,
+   "result": "",
+   "availability": "no consultada",
+   "notes": ""
+  },
+  {
+   "id": "s-sena",
+   "name": "SENA Antioquia",
+   "type": "Formación",
+   "url": "https://www.sena.edu.co",
+   "lastCheck": null,
+   "result": "",
+   "availability": "no consultada",
+   "notes": ""
+  },
+  {
+   "id": "s-eventbrite",
+   "name": "Eventbrite Medellín",
+   "type": "Plataforma",
+   "url": "https://www.eventbrite.co/d/colombia--medell%C3%ADn/events/",
+   "lastCheck": null,
+   "result": "",
+   "availability": "no consultada",
+   "notes": ""
+  },
+  {
+   "id": "s-linkedin",
+   "name": "LinkedIn (eventos)",
+   "type": "Red social",
+   "url": "https://www.linkedin.com/events/",
+   "lastCheck": null,
+   "result": "",
+   "availability": "no consultada",
+   "notes": "Requiere sesión; no automatizable."
+  }
+ ],
+ "runs": [
+  {
+   "id": "run-2026-12-07",
+   "date": "2026-12-07",
+   "kind": "manual",
+   "by": "Claude (sesión de construcción)",
+   "summary": "Investigación inicial: 11 eventos o hitos con fecha y 7 oportunidades potenciales sin fecha. 13 fuentes consultadas y 5 pendientes.",
+   "found": 18,
+   "new": 18,
+   "changed": 0
+  }
+ ]
+}
