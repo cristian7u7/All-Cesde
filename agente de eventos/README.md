@@ -10,14 +10,14 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 | Sección | Para qué |
 |---|---|
 | Inicio | Radar de 90 días por línea, «¿Dónde debería estar Cesde?», indicadores (clic = filtro), destacados, próximos días y alertas. |
-| Calendario | Mes, semana o agenda. Filtros Todos / Técnico Regular / Grupos Empresariales / Padres / Colegios / Prioritarios. Clic en un evento = ficha lateral. |
+| Calendario | Mes, semana o agenda. Por defecto muestra solo lo **relevante para Cesde** (prioridad alta/crítica, admisiones de universidades públicas y fechas clave); botón «Todos» para ver el resto. Periodos largos van en una franja arriba (no llenan las celdas). Eventos recurrentes sin fecha 2027 (Campus U, Empleo Fest, Medayoung, Comic Con, Biz Fest, exámenes UNAL/UdeA) aparecen como «Esperados este mes». Filtro por línea. Clic = ficha lateral. |
 | Explorar eventos | Búsqueda, filtros combinables, filtros guardados, orden, favoritos, descartar, comparar hasta 3. |
 | Técnico Regular, Grupos Empresariales, Padres, Colegios | Vista por línea con su buyer persona y mejores oportunidades. |
 | Oportunidades | Ranking con recomendación completa y «lo que podríamos estar dejando pasar». |
 | Seguimiento | Kanban de 8 estados (arrastrar o selector). En la ficha: responsable, tareas, comentarios, decisiones, historial. |
 | Alertas | Alertas de cada investigación + calculadas (cierres a 14 días, inicia en 7 días, prioritaria sin gestionar). Estados nueva/leída/en seguimiento/resuelta. |
 | Informes | Agenda semanal, calendario mensual, oportunidades, gestión. Copiar, descargar .md o borrador en Outlook. |
-| Buyer personas | Técnico Regular: 4 perfiles de la encuesta Cesde (oct. 2026) + padre/acudiente decisor, con mensaje clave y pregunta guía. Grupos Empresariales y Colegios: criterios exploratorios **por validar**. Afinidad por tipo de evento editable; al cambiarla cambian los puntajes. |
+| Buyer personas | Técnico Regular: 4 perfiles de la encuesta Cesde (oct. 2026) + padre/acudiente decisor, con mensaje clave y pregunta guía. Grupos Empresariales: «Aprendiz que estudia y trabaja» y «Empresa que contrata aprendices», armados con lo que Cesde publica (sin encuesta) **por validar**. Colegios: criterios exploratorios **por validar**. Afinidad por tipo de evento editable; al cambiarla cambian los puntajes. |
 | Fuentes | Directorio editable con fecha de consulta, resultado, disponibilidad y observaciones. |
 | Configuración | Pesos de la calificación, municipios, equipo, estado real de automatización e integraciones, importar/exportar JSON, exportar .ics. |
 | Asistente | Preguntas sobre los datos del radar (Claude con herramientas de consulta; sin Claude, reglas fijas). |
@@ -38,4 +38,4 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 
 ## Insumos que faltan de Cesde
 
-Buyer persona de Grupos Empresariales, perfil de estudiantes potenciales (la encuesta de oct. 2026 es de estudiantes ya matriculados), objetivos comerciales del periodo, portafolio vigente, manual de identidad (colores de marca), municipios prioritarios confirmados.
+Validar el buyer persona de Grupos Empresariales (ya hay propuesta en el radar), perfil de estudiantes potenciales (la encuesta de oct. 2026 es de estudiantes ya matriculados), objetivos comerciales del periodo, portafolio vigente, manual de identidad (colores de marca), municipios prioritarios confirmados.

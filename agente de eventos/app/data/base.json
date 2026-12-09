@@ -46,7 +46,7 @@
    },
    {
     "id": "bp-ge",
-    "label": "Buyer persona de Grupos Empresariales",
+    "label": "Buyer persona de Grupos Empresariales (hay propuesta del radar; falta validar con el equipo)",
     "status": "pendiente"
    },
    {
@@ -115,7 +115,9 @@
     "empleo": 45,
     "padres-familia": 45,
     "empresarial-sector": 35,
-    "interno": 0
+    "interno": 0,
+    "admision": 90,
+    "juvenil": 80
    },
    "pregunta": "¿Qué te gustaría aprender y en qué área te imaginas creciendo?",
    "conectar": "Mostrar qué aprenderá y qué podrá hacer; explicar el enfoque práctico y las diferencias del programa; usar ejemplos de proyectos, clases y experiencias formativas.",
@@ -150,7 +152,9 @@
     "ciudad-cultura": 35,
     "feria-colegios": 25,
     "padres-familia": 20,
-    "interno": 0
+    "interno": 0,
+    "admision": 40,
+    "juvenil": 35
    },
    "pregunta": "¿Qué cambio te gustaría lograr en tu vida laboral?",
    "conectar": "Comunicar la aplicación laboral de lo que aprende; explicar opciones de práctica y conexión empresarial con datos verificables; dar información de horarios y compatibilidad con el trabajo.",
@@ -185,7 +189,9 @@
     "ciudad-cultura": 50,
     "tecnologia-emprendimiento": 45,
     "empresarial-sector": 30,
-    "interno": 0
+    "interno": 0,
+    "admision": 95,
+    "juvenil": 50
    },
    "pregunta": "¿Qué meta personal quieres alcanzar a través del estudio?",
    "conectar": "Reconocer el valor personal de volver a estudiar o avanzar; explicar rutas de continuidad y opciones futuras; orientar de forma sencilla sobre requisitos, tiempos y acompañamiento.",
@@ -220,7 +226,9 @@
     "ciudad-cultura": 45,
     "padres-familia": 20,
     "feria-colegios": 15,
-    "interno": 0
+    "interno": 0,
+    "admision": 30,
+    "juvenil": 55
    },
    "pregunta": "¿Qué proyecto o necesidad te gustaría resolver con lo que aprendas?",
    "conectar": "Mostrar ejercicios y herramientas aplicables a retos reales; destacar capacidades útiles para un emprendimiento; dar ejemplos de cómo se usan los aprendizajes en contextos concretos.",
@@ -229,7 +237,7 @@
   {
    "id": "ge",
    "line": "ge",
-   "name": "Joven para Grupos Empresariales",
+   "name": "Aprendiz que estudia y trabaja",
    "provisional": true,
    "edad": "Por validar. Requisito publicado: ser bachiller.",
    "ubicacion": "Medellín, Bello y Rionegro (grupos activos publicados).",
@@ -242,7 +250,7 @@
    "canales": "Por validar (hipótesis: ferias y festivales de empleo, agencias de empleo).",
    "academicos": "Grupos activos: Asistente Administrativo, Logística de Centros de Distribución, Alimentos y Bebidas, Asesor Comercial, Desarrollo de Software, Talento Humano, Electromecánica.",
    "laborales": "Contrato de aprendizaje y primer empleo.",
-   "espacios": "Por validar (hipótesis: Festival de Oportunidades, Empleo Fest, ferias de cajas de compensación).",
+   "espacios": "Ferias y festivales de empleo (Empleo Fest, Festival de Oportunidades, Comfenalco), Medayoung Fest, Biz Fest y agencias de empleo.",
    "aff": {
     "empleo": 95,
     "convocatoria": 70,
@@ -252,8 +260,14 @@
     "feria-colegios": 50,
     "ciudad-cultura": 35,
     "padres-familia": 30,
-    "interno": 0
-   }
+    "interno": 0,
+    "admision": 55,
+    "juvenil": 65
+   },
+   "mensaje": "Estudia un técnico mientras trabajas en una empresa con contrato de aprendizaje.",
+   "pregunta": "¿Te gustaría estudiar y ganar experiencia laboral al mismo tiempo?",
+   "conectar": "Explicar cómo funciona el contrato de aprendizaje y el apoyo económico que publica Cesde; mostrar los grupos activos y sus áreas; aclarar requisitos (ser bachiller, no haber firmado antes contrato de aprendizaje con el SENA, disponibilidad de tiempo completo) y cómo se paga el programa; no prometer vinculación posterior con la empresa.",
+   "datos": "Sin datos de encuesta: perfil armado con lo que Cesde publica sobre Grupos Empresariales. Pendiente validar con el equipo."
   },
   {
    "id": "ge-emp",
@@ -271,7 +285,7 @@
    "canales": "Por validar (hipótesis: gremios, ferias sectoriales, ecosistema de innovación).",
    "academicos": "No aplica.",
    "laborales": "Vacantes técnicas y operativas.",
-   "espacios": "Por validar (hipótesis: ferias sectoriales, Ruta N, Cámara de Comercio).",
+   "espacios": "Empleo Fest (empresas expositoras), ferias sectoriales, Cámara de Comercio, ANDI, Ruta N.",
    "aff": {
     "empresarial-sector": 90,
     "empleo": 85,
@@ -281,8 +295,14 @@
     "ciudad-cultura": 25,
     "feria-colegios": 10,
     "padres-familia": 5,
-    "interno": 0
-   }
+    "interno": 0,
+    "admision": 5,
+    "juvenil": 10
+   },
+   "mensaje": "Forme con Cesde el talento técnico que su empresa necesita y cumpla su cuota de aprendices.",
+   "pregunta": "¿Qué perfiles técnicos le cuesta más conseguir o retener?",
+   "conectar": "Mostrar programas con grupos activos y su pertinencia para el puesto; explicar el acompañamiento de Cesde en la gestión de contratos de aprendizaje; presentar casos de empresas aliadas con datos verificables.",
+   "datos": "Sin datos de encuesta: hipótesis del radar a partir de la oferta publicada por Cesde. Pendiente validar con Grupos Empresariales."
   },
   {
    "id": "pf",
@@ -310,7 +330,9 @@
     "empleo": 35,
     "tecnologia-emprendimiento": 25,
     "empresarial-sector": 10,
-    "interno": 0
+    "interno": 0,
+    "admision": 75,
+    "juvenil": 30
    },
    "basisLabel": "Perfil estratégico Cesde",
    "basis": "Presentación «Cinco perfiles estratégicos · Técnico Regular · CESDE» (perfiles orientadores, no segmentos estadísticos). Este perfil no trae datos de encuesta.",
@@ -344,7 +366,9 @@
     "ciudad-cultura": 35,
     "empleo": 20,
     "empresarial-sector": 15,
-    "interno": 0
+    "interno": 0,
+    "admision": 60,
+    "juvenil": 30
    }
   }
  ],
@@ -639,7 +663,8 @@
     "confidence": "alta"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "keyDate": true
   },
   {
    "id": "sapiencia-legalizacion-2027-1",
@@ -714,7 +739,8 @@
     "confidence": "media"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "keyDate": true
   },
   {
    "id": "regreso-clases-medellin-2027",
@@ -1313,7 +1339,8 @@
    "desc": "La edición 2026 fue el 12 de noviembre en Plaza Mayor, con más de 200 empresas y más de 12.000 asistentes. Sin anuncio 2027.",
    "cat": "empleo",
    "lines": [
-    "ge"
+    "ge",
+    "tr"
    ],
    "org": "Alcaldía de Medellín",
    "start": null,
@@ -1377,7 +1404,10 @@
     "confidence": "media"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "expectedMonth": "2027-11",
+   "expectedLabel": "septiembre a noviembre (ediciones: 29 sep y 12 nov 2026)",
+   "keyDate": true
   },
   {
    "id": "comfenalco-ferias-empleo-2027",
@@ -1673,6 +1703,775 @@
    },
    "fav": false,
    "discarded": false
+  },
+  {
+   "kind": "hito",
+   "desc": "Publicación de admitidos definitivos de programas profesionales 2027-1 en colmayor.edu.co, según la guía de inscripción. La prueba de conocimiento fue el 3 y 4 de diciembre.",
+   "org": "Institución Universitaria Colegio Mayor de Antioquia",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Virtual (publicación web)",
+   "link": "https://www.colmayor.edu.co/noticias-admisiones/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Aspirantes no admitidos a una universidad pública y sus familias.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 80,
+    "estrategica": 70,
+    "audiencia": 70,
+    "viabilidad": 75
+   },
+   "why": "Quien no queda en una pública sigue buscando dónde estudiar en 2027-1: es el momento de mostrar a Cesde como alternativa con beca o financiación Comfama.",
+   "benefits": [
+    "Público con intención de estudiar ya demostrada",
+    "Coincide con el cierre de tarifas 2026 de Cesde"
+   ],
+   "barriers": [
+    "La publicación es en línea: no hay lugar físico para volantear",
+    "La fecha sale de una guía de septiembre y puede cambiar"
+   ],
+   "reco": {
+    "type": "no-admitidos",
+    "why": "Captar aspirantes que no quedaron, con mensaje de continuidad (perfil Constructor de oportunidades).",
+    "public": "Bachilleres no admitidos y sus padres.",
+    "objective": "Leads para Técnico Regular 2027-1.",
+    "resources": "Pauta digital segmentada en Medellín, asesores por WhatsApp, pieza de becas Comfama.",
+    "before": [
+     "Confirmar la fecha en colmayor.edu.co",
+     "Tener lista la pauta para el 16 y 17 de diciembre"
+    ],
+    "measure": "Leads y matrículas atribuidas a la campaña."
+   },
+   "next": [
+    "Confirmar fecha",
+    "Preparar campaña para no admitidos"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "id": "colmayor-admitidos-2027-1",
+   "name": "Colmayor publica admitidos 2027-1",
+   "cat": "admision",
+   "lines": [
+    "tr",
+    "pf"
+   ],
+   "keyDate": true,
+   "verify": {
+    "source": "Guía de inscripción aspirante nuevo 2027-1 (profesionales), Colmayor",
+    "sourceUrl": "https://www.colmayor.edu.co/wp-content/uploads/2026/09/GUIA-DE-INSCRIPCIO%CC%81N-ASPIRANTE-NUEVO-2027-1-PROFESIONALES-1.pdf",
+    "published": "2026-09",
+    "detected": "2026-12-09",
+    "verified": "2026-12-09",
+    "status": "por-confirmar",
+    "confidence": "media"
+   }
+  },
+  {
+   "kind": "hito",
+   "desc": "Publicación del listado de admitidos 2027-1, según el calendario académico oficial. Inscripciones del 1 de septiembre al 6 de diciembre.",
+   "org": "Institución Universitaria Pascual Bravo",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Virtual (publicación web)",
+   "link": "https://pascualbravo.edu.co/academico/calendario-academico/calendario-academico-2026-2/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Aspirantes no admitidos y sus familias.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 80,
+    "estrategica": 70,
+    "audiencia": 70,
+    "viabilidad": 75
+   },
+   "why": "Pascual Bravo ofrece programas técnicos y tecnológicos con Matrícula Cero: quien no queda busca una opción similar y Cesde compite directo.",
+   "benefits": [
+    "Público muy cercano a la oferta técnica de Cesde"
+   ],
+   "barriers": [
+    "Publicación en línea"
+   ],
+   "reco": {
+    "type": "no-admitidos",
+    "why": "Ofrecer alternativa técnica inmediata a quien no fue admitido.",
+    "public": "Bachilleres no admitidos.",
+    "objective": "Leads para Técnico Regular 2027-1.",
+    "resources": "Pauta digital, asesores y mensaje de becas.",
+    "before": [
+     "Activar la misma campaña de Colmayor (16 dic) y extenderla al 18"
+    ],
+    "measure": "Leads y matrículas."
+   },
+   "next": [
+    "Preparar campaña para no admitidos"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "id": "pascual-bravo-admitidos-2027-1",
+   "name": "Pascual Bravo publica admitidos 2027-1",
+   "cat": "admision",
+   "lines": [
+    "tr",
+    "pf"
+   ],
+   "keyDate": true,
+   "verify": {
+    "source": "Calendario académico 2026-2, Pascual Bravo",
+    "sourceUrl": "https://pascualbravo.edu.co/academico/calendario-academico/calendario-academico-2026-2/",
+    "published": null,
+    "detected": "2026-12-09",
+    "verified": "2026-12-09",
+    "status": "confirmado",
+    "confidence": "alta"
+   }
+  },
+  {
+   "kind": "hito",
+   "desc": "La guía de matrícula del ITM menciona una publicación de resultados de admisión el 14 de enero de 2027, pero no queda claro si aplica a aspirantes nuevos. En el ITM solo hay examen para Artes y Humanidades; el resto se admite con el Saber 11. Inscripciones cerraron el 9 de diciembre.",
+   "org": "Instituto Tecnológico Metropolitano (ITM)",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Virtual (publicación web)",
+   "link": "https://www.itm.edu.co/estudiantes/consulta-de-resultados/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Aspirantes no admitidos.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 75,
+    "estrategica": 65,
+    "audiencia": 70,
+    "viabilidad": 75
+   },
+   "why": "Último resultado de admisión pública antes del inicio de clases 2027-1.",
+   "benefits": [],
+   "barriers": [
+    "Fecha sin confirmar para aspirantes nuevos"
+   ],
+   "reco": {
+    "type": "no-admitidos",
+    "why": "Última ventana para captar no admitidos antes de que empiecen clases.",
+    "public": "Bachilleres no admitidos.",
+    "objective": "Leads 2027-1.",
+    "resources": "Pauta digital.",
+    "before": [
+     "Confirmar en itm.edu.co la fecha para aspirantes nuevos"
+    ],
+    "measure": "Leads."
+   },
+   "next": [
+    "Confirmar fecha"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "id": "itm-resultados-admision-2027-1",
+   "name": "ITM publica resultados de admisión 2027-1",
+   "cat": "admision",
+   "lines": [
+    "tr",
+    "pf"
+   ],
+   "keyDate": true,
+   "verify": {
+    "source": "Guía de matrícula pregrado ITM",
+    "sourceUrl": "https://www.itm.edu.co/guias-de-matricula-estudiantes-pregrado/",
+    "published": null,
+    "detected": "2026-12-09",
+    "verified": "2026-12-09",
+    "status": "por-confirmar",
+    "confidence": "baja"
+   }
+  },
+  {
+   "kind": "potencial",
+   "desc": "La UNAL no ha publicado el calendario 2027-2. Sitios informativos dan como tentativo: inscripción del 15 de febrero al 17 de marzo y examen el domingo 25 de abril de 2027. El examen 2027-1 fue el 20 de septiembre de 2026, con cerca de 40.000 aspirantes y 5.612 cupos.",
+   "org": "Universidad Nacional de Colombia",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://admisiones.unal.edu.co",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Miles de aspirantes que presentan examen en sedes de Medellín.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 85,
+    "estrategica": 75,
+    "audiencia": 85,
+    "viabilidad": 70
+   },
+   "why": "Volanteo a la salida del examen: es el mayor punto de concentración de bachilleres buscando dónde estudiar. Solo una parte queda admitida.",
+   "benefits": [
+    "Concentración masiva de público objetivo en un solo día",
+    "Bajo costo (volantes y equipo)"
+   ],
+   "barriers": [
+    "Restricciones de acceso en los alrededores de las sedes",
+    "Fecha aún no oficial"
+   ],
+   "reco": {
+    "type": "volanteo",
+    "why": "Llegar a aspirantes el mismo día del examen con una opción B clara.",
+    "public": "Bachilleres y familias que acompañan.",
+    "objective": "Leads con código QR para Técnico Regular 2027-2.",
+    "resources": "Equipo de volanteo, volantes con QR, puntos de salida de las sedes de examen en Medellín.",
+    "before": [
+     "Confirmar fecha y sedes de examen en admisiones.unal.edu.co",
+     "Pedir permisos de espacio público si aplica",
+     "Diseñar volante con mensaje para el perfil Constructor de oportunidades"
+    ],
+    "measure": "Escaneos del QR y leads."
+   },
+   "next": [
+    "Vigilar la publicación del calendario 2027-2 (febrero)"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "id": "unal-examen-2027-2",
+   "name": "Examen de admisión Universidad Nacional 2027-2",
+   "cat": "admision",
+   "lines": [
+    "tr",
+    "pf"
+   ],
+   "expectedMonth": "2027-04",
+   "expectedLabel": "abril de 2027 (fecha tentativa no oficial: 25 abr)",
+   "keyDate": true,
+   "verify": {
+    "source": "Calendarios tentativos de sitios informativos; confirmar en admisiones.unal.edu.co",
+    "sourceUrl": "https://admisiones.unal.edu.co",
+    "published": null,
+    "detected": "2026-12-09",
+    "verified": "2026-12-09",
+    "status": "potencial",
+    "confidence": "baja"
+   }
+  },
+  {
+   "kind": "potencial",
+   "desc": "La UdeA no ha publicado la convocatoria 2027-2. En 2026-2 abrió admisiones a finales de febrero (5.102 cupos) y los resultados salieron antes de mediados de junio. Para 2027-1 el examen fue el 26 y 27 de octubre de 2026, con más de 35.000 aspirantes por 7.505 cupos.",
+   "org": "Universidad de Antioquia",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial o virtual",
+   "link": "https://www.udea.edu.co",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Más de 35.000 aspirantes por ciclo.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 85,
+    "estrategica": 75,
+    "audiencia": 85,
+    "viabilidad": 65
+   },
+   "why": "El examen con más aspirantes de Antioquia: volanteo a la salida y campaña para no admitidos cuando salgan resultados.",
+   "benefits": [
+    "Volumen de aspirantes",
+    "Dos momentos: examen y resultados"
+   ],
+   "barriers": [
+    "La UdeA ha cerrado la ciudad universitaria al público en días de examen",
+    "Parte del examen puede ser virtual"
+   ],
+   "reco": {
+    "type": "volanteo",
+    "why": "Mismo enfoque que UNAL: estar donde están los aspirantes.",
+    "public": "Bachilleres y familias.",
+    "objective": "Leads para 2027-2.",
+    "resources": "Equipo de volanteo y QR.",
+    "before": [
+     "Vigilar la convocatoria 2027-2 desde febrero",
+     "Identificar sedes y accesos permitidos"
+    ],
+    "measure": "Leads."
+   },
+   "next": [
+    "Vigilar convocatoria 2027-2"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "id": "udea-examen-2027-2",
+   "name": "Examen de admisión Universidad de Antioquia 2027-2",
+   "cat": "admision",
+   "lines": [
+    "tr",
+    "pf"
+   ],
+   "expectedMonth": "2027-05",
+   "expectedLabel": "abril o mayo de 2027 (según el ciclo 2026-2)",
+   "keyDate": true,
+   "verify": {
+    "source": "El Colombiano: apertura de admisiones UdeA 2026-2 (feb. 2026)",
+    "sourceUrl": "https://www.elcolombiano.com/antioquia/inscripciones-universidad-de-antioquia-programas-fechas-HP33962261",
+    "published": "2026-02-27",
+    "detected": "2026-12-09",
+    "verified": "2026-12-09",
+    "status": "potencial",
+    "confidence": "baja"
+   }
+  },
+  {
+   "kind": "potencial",
+   "desc": "Feria anual de universidades e instituciones en Mayorca Mega Plaza con más de 70 instituciones. Ediciones anteriores: 18–21 abr 2024, 15–18 may 2025 y 16–19 abr 2026. Una edición reportó cerca de 20.000 bachilleres y estudiantes de 10.º y 11.º. Sin anuncio para 2027.",
+   "org": "Feria Campus U",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Sabaneta",
+   "place": "Mayorca Mega Plaza",
+   "mode": "Presencial",
+   "link": "https://feriacampusu.com/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Bachilleres, estudiantes de 10.º y 11.º y sus familias.",
+   "attendance": "Cerca de 20.000 (dato de una edición anterior)",
+   "contact": null,
+   "scores": {
+    "captacion": 90,
+    "estrategica": 85,
+    "audiencia": 90,
+    "viabilidad": 70
+   },
+   "why": "Es la feria educativa de referencia del Valle de Aburrá: el público exacto de Técnico Regular comparando opciones.",
+   "benefits": [
+    "Público en momento de decisión",
+    "Visibilidad frente a la competencia"
+   ],
+   "barriers": [
+    "Cupo de stands limitado y costo por confirmar"
+   ],
+   "reco": {
+    "type": "stand",
+    "why": "Presencia obligada donde se compara oferta educativa.",
+    "public": "Bachilleres y padres.",
+    "objective": "Leads para Técnico Regular 2027-2.",
+    "resources": "Stand, asesores, material por área.",
+    "before": [
+     "Contactar a los organizadores en enero para reservar stand",
+     "Confirmar si Cesde participó en 2026"
+    ],
+    "measure": "Leads por día y matrículas atribuidas."
+   },
+   "next": [
+    "Contactar organizadores en enero"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "id": "campus-u-2027",
+   "name": "Feria universitaria Campus U 2027",
+   "cat": "feria-educativa",
+   "lines": [
+    "tr",
+    "co",
+    "pf"
+   ],
+   "expectedMonth": "2027-04",
+   "expectedLabel": "abril o mayo de 2027 (ediciones anteriores)",
+   "verify": {
+    "source": "Sitio oficial Feria Campus U y notas de universidades participantes",
+    "sourceUrl": "https://feriacampusu.com/",
+    "published": null,
+    "detected": "2026-12-09",
+    "verified": "2026-12-09",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "kind": "potencial",
+   "desc": "Festival de cultura pop, cómics, videojuegos y entretenimiento. La edición 2026 fue del 27 al 29 de noviembre en Plaza Mayor. Sin fechas oficiales 2027 (un directorio de ferias la estima en noviembre).",
+   "org": "Comic Con Colombia",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": "Plaza Mayor",
+   "mode": "Presencial",
+   "link": "https://medellin.comicconcolombia.com/",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Jóvenes y familias interesados en cultura pop, videojuegos, animación y diseño.",
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 65,
+    "estrategica": 65,
+    "audiencia": 80,
+    "viabilidad": 50
+   },
+   "why": "Público joven afín a Industrias Creativas y Tecnología (diseño, animación, desarrollo de videojuegos): ideal para el perfil Explorador vocacional.",
+   "benefits": [
+    "Activación de marca con público joven",
+    "Conexión con programas creativos y de tecnología"
+   ],
+   "barriers": [
+    "Costo de stand o patrocinio por confirmar",
+    "Público mixto, no todo en edad de estudiar"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Activación de marca enfocada en Industrias Creativas y tecnología.",
+    "public": "Jóvenes de 15 a 28 años.",
+    "objective": "Posicionamiento y leads de programas creativos.",
+    "resources": "Stand interactivo, demos de estudiantes.",
+    "before": [
+     "Preguntar a Comic Con Colombia por patrocinios 2027 con 6 meses de anticipación"
+    ],
+    "measure": "Interacciones y leads."
+   },
+   "next": [
+    "Contactar organizador a mitad de 2027"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "id": "comic-con-medellin-2027",
+   "name": "Comic Con Medellín 2027",
+   "cat": "juvenil",
+   "lines": [
+    "tr",
+    "ci"
+   ],
+   "expectedMonth": "2027-11",
+   "expectedLabel": "noviembre de 2027 (edición 2026: 27–29 nov)",
+   "verify": {
+    "source": "Comic Con Colombia y BluRadio (edición 2026)",
+    "sourceUrl": "https://medellin.comicconcolombia.com/es/fan-zone/",
+    "published": null,
+    "detected": "2026-12-09",
+    "verified": "2026-12-09",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "kind": "potencial",
+   "desc": "Festival principal de la Semana de la Juventud. Edición 2026: 29 de agosto en Parque Norte, más de 65.000 jóvenes, música, emprendimientos juveniles, talleres y servicios institucionales. Sin anuncio 2027.",
+   "org": "Alcaldía de Medellín",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": "Parque Norte (edición 2026)",
+   "mode": "Presencial",
+   "link": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/medayoung-fest-recibira-a-mas-de-65-000-jovenes-con-musica-atracciones-y-una-gran-jornada-de-solidaridad",
+   "regLink": null,
+   "cost": "Entrada libre con registro (edición 2026)",
+   "deadline": null,
+   "audience": "Jóvenes de 14 a 28 años.",
+   "attendance": "Más de 65.000 (edición 2026, según la Alcaldía)",
+   "contact": null,
+   "scores": {
+    "captacion": 75,
+    "estrategica": 80,
+    "audiencia": 90,
+    "viabilidad": 55
+   },
+   "why": "La mayor concentración de jóvenes de la ciudad en un día, con espacio para servicios institucionales: encaja con Técnico Regular y con el modelo estudia y trabaja de Grupos Empresariales.",
+   "benefits": [
+    "Escala masiva",
+    "Aliado natural: Alcaldía y Comfama"
+   ],
+   "barriers": [
+    "Participación depende de la Alcaldía",
+    "Ambiente de concierto: conversión baja por contacto"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Activación con captura de datos y oferta de becas.",
+    "public": "Jóvenes de 14 a 28.",
+    "objective": "Leads y posicionamiento joven.",
+    "resources": "Stand en zona de servicios, activación, asesores.",
+    "before": [
+     "Pedir a la Secretaría de la Juventud el espacio para instituciones en mayo o junio"
+    ],
+    "measure": "Leads y alcance."
+   },
+   "next": [
+    "Contactar a la Secretaría de la Juventud a mitad de año"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "id": "medayoung-fest-2027",
+   "name": "Medayoung Fest 2027 (Semana de la Juventud)",
+   "cat": "juvenil",
+   "lines": [
+    "tr",
+    "ge",
+    "ci"
+   ],
+   "expectedMonth": "2027-08",
+   "expectedLabel": "agosto de 2027 (edición 2026: 29 ago)",
+   "verify": {
+    "source": "Alcaldía de Medellín (edición 2026)",
+    "sourceUrl": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/medayoung-fest-recibira-a-mas-de-65-000-jovenes-con-musica-atracciones-y-una-gran-jornada-de-solidaridad",
+    "published": null,
+    "detected": "2026-12-09",
+    "verified": "2026-12-09",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "kind": "potencial",
+   "desc": "Festival de emprendimiento juvenil con becas, empleos y mentorías. Edición 2026: 29 de abril en La Macarena, más de 12.000 jóvenes, con capital semilla para ideas de negocio. Sin anuncio 2027.",
+   "org": "Biz Fest",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": "Centro de Espectáculos La Macarena (edición 2026)",
+   "mode": "Presencial",
+   "link": "https://thebizfest.com.co/biz-fest-medellin-city-en/",
+   "regLink": null,
+   "cost": "Gratuito con registro (edición 2026)",
+   "deadline": null,
+   "audience": "Jóvenes y estudiantes del Valle de Aburrá.",
+   "attendance": "Más de 12.000 (edición 2026)",
+   "contact": null,
+   "scores": {
+    "captacion": 70,
+    "estrategica": 75,
+    "audiencia": 85,
+    "viabilidad": 60
+   },
+   "why": "Público joven con interés en emprender: encaja con el perfil Emprendedor práctico y con la oferta de becas.",
+   "benefits": [
+    "Público joven y masivo",
+    "El evento ya incluye becas y empleo"
+   ],
+   "barriers": [
+    "Condiciones para aliados por confirmar"
+   ],
+   "reco": {
+    "type": "stand",
+    "why": "Mostrar programas con herramientas para emprender.",
+    "public": "Jóvenes emprendedores.",
+    "objective": "Leads del perfil Emprendedor práctico.",
+    "resources": "Stand y casos de egresados emprendedores.",
+    "before": [
+     "Contactar organizadores en enero o febrero"
+    ],
+    "measure": "Leads."
+   },
+   "next": [
+    "Contactar organizadores"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "id": "biz-fest-medellin-2027",
+   "name": "Biz Fest Medellín 2027",
+   "cat": "tecnologia-emprendimiento",
+   "lines": [
+    "tr",
+    "ge"
+   ],
+   "expectedMonth": "2027-04",
+   "expectedLabel": "abril de 2027 (edición 2026: 29 abr)",
+   "verify": {
+    "source": "Valora Analitik e Infolocal Comfenalco (edición 2026)",
+    "sourceUrl": "https://www.valoraanalitik.com/regresa-biz-fest-jovenes/",
+    "published": null,
+    "detected": "2026-12-09",
+    "verified": "2026-12-09",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "kind": "potencial",
+   "desc": "Competencia por fases en matemáticas, lenguaje, ciencias naturales y sociales para colegios oficiales, de cobertura y privados. Una edición inició el 30 de mayo con 82.000 estudiantes inscritos. Semifinalistas y ganadores reciben becas y apoyos para educación superior. Sin calendario 2027.",
+   "org": "Secretaría de Educación de Medellín",
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://sem.medellin.edu.co/olimpiadas/las-olimpiadas",
+   "regLink": null,
+   "cost": null,
+   "deadline": null,
+   "audience": "Estudiantes de colegios de Medellín, docentes y familias.",
+   "attendance": "82.000 inscritos (una edición anterior)",
+   "contact": null,
+   "scores": {
+    "captacion": 55,
+    "estrategica": 80,
+    "audiencia": 75,
+    "viabilidad": 45
+   },
+   "why": "Relación con la Secretaría de Educación y visibilidad ante miles de estudiantes y colegios; posible aliado para becas.",
+   "benefits": [
+    "Relacionamiento institucional",
+    "Llegada a colegios"
+   ],
+   "barriers": [
+    "Es un programa público: participar requiere alianza formal"
+   ],
+   "reco": {
+    "type": "alianza",
+    "why": "Proponer a Cesde como aliado de incentivos o espacios formativos.",
+    "public": "Estudiantes, colegios y familias.",
+    "objective": "Alianza con la Secretaría de Educación.",
+    "resources": "Equipo de relacionamiento con colegios.",
+    "before": [
+     "Contactar a la Secretaría de Educación en el primer trimestre"
+    ],
+    "measure": "Alianza firmada y colegios contactados."
+   },
+   "next": [
+    "Contactar Secretaría de Educación"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "id": "olimpiadas-conocimiento-2027",
+   "name": "Olimpiadas del Conocimiento 2027",
+   "cat": "feria-colegios",
+   "lines": [
+    "co",
+    "tr",
+    "pf"
+   ],
+   "expectedMonth": "2027-05",
+   "expectedLabel": "mayo de 2027 (inicio de una edición anterior: 30 may)",
+   "verify": {
+    "source": "Secretaría de Educación de Medellín",
+    "sourceUrl": "https://sem.medellin.edu.co/olimpiadas/las-olimpiadas",
+    "published": null,
+    "detected": "2026-12-09",
+    "verified": "2026-12-09",
+    "status": "potencial",
+    "confidence": "media"
+   }
   }
  ],
  "alerts": [

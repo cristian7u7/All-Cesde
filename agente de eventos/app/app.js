@@ -39,14 +39,14 @@ function range(e) {
 const LINES = { tr: 'Técnico Regular', ge: 'Grupos Empresariales', pf: 'Padres de familia', co: 'Colegios', ci: 'Ciudad y posicionamiento' };
 const LSHORT = { tr: 'Técnico', ge: 'Empresariales', pf: 'Padres', co: 'Colegios', ci: 'Ciudad' };
 const LHEX = { tr: '#ff2d78', ge: '#19c9a6', pf: '#ffb21e', co: '#4da3ff', ci: '#c4e34a' };
-const CATS = { 'feria-educativa': 'Feria educativa', 'feria-colegios': 'Colegios', 'empleo': 'Empleo', 'padres-familia': 'Padres y familia', 'ciudad-cultura': 'Ciudad y cultura', 'empresarial-sector': 'Sector empresarial', 'tecnologia-emprendimiento': 'Tecnología y emprendimiento', 'convocatoria': 'Convocatoria', 'interno': 'Hito interno Cesde' };
+const CATS = { 'feria-educativa': 'Feria educativa', 'feria-colegios': 'Colegios', 'empleo': 'Empleo', 'padres-familia': 'Padres y familia', 'ciudad-cultura': 'Ciudad y cultura', 'empresarial-sector': 'Sector empresarial', 'tecnologia-emprendimiento': 'Tecnología y emprendimiento', 'convocatoria': 'Convocatoria', 'admision': 'Admisiones U. públicas', 'juvenil': 'Festival juvenil y cultura pop', 'interno': 'Hito interno Cesde' };
 const STAGES = [['identificado', 'Identificado'], ['evaluacion', 'En evaluación'], ['aprobado', 'Aprobado'], ['contactado', 'Contactado'], ['gestion', 'En gestión'], ['confirmado', 'Participación confirmada'], ['ejecutado', 'Ejecutado'], ['descartado', 'Descartado']];
 const STAGE = Object.fromEntries(STAGES);
 const CRIT = [['afinidad', 'Afinidad con buyer persona'], ['captacion', 'Potencial de captación'], ['estrategica', 'Relevancia estratégica'], ['audiencia', 'Calidad y alcance de la audiencia'], ['viabilidad', 'Viabilidad de participación'], ['geografica', 'Pertinencia geográfica'], ['temporal', 'Oportunidad temporal']];
 const CRITN = Object.fromEntries(CRIT);
 const MANUAL = ['captacion', 'estrategica', 'audiencia', 'viabilidad'];
 const DEFW = { afinidad: 35, captacion: 20, estrategica: 15, audiencia: 10, viabilidad: 10, geografica: 5, temporal: 5 };
-const RECO = { stand: 'Participar con stand', activacion: 'Activación de marca', orientacion: 'Orientación vocacional', institucional: 'Acercamiento institucional', alianza: 'Generar alianza', comercial: 'Asistir con equipo comercial', padres: 'Asistir con enfoque en padres', empresarial: 'Asistir con enfoque empresarial', monitorear: 'Monitorear', 'no-priorizar': 'No priorizar' };
+const RECO = { stand: 'Participar con stand', activacion: 'Activación de marca', orientacion: 'Orientación vocacional', institucional: 'Acercamiento institucional', alianza: 'Generar alianza', comercial: 'Asistir con equipo comercial', padres: 'Asistir con enfoque en padres', empresarial: 'Asistir con enfoque empresarial', volanteo: 'Volanteo en el lugar', estrategica: 'Gestión estratégica', captacion: 'Captación directa', 'no-admitidos': 'Campaña para no admitidos', monitorear: 'Monitorear', 'no-priorizar': 'No priorizar' };
 const VSTAT = { confirmado: 'Confirmado', 'por-confirmar': 'Por confirmar', potencial: 'Potencial sin anuncio' };
 const KIND = { evento: 'Evento', hito: 'Hito', potencial: 'Potencial' };
 const PRIO = { crit: 'Prioridad crítica', alta: 'Prioridad alta', media: 'Prioridad media', baja: 'Prioridad baja', no: 'No prioritario', pc: 'Datos insuficientes', hito: 'Hito sin calificar' };
@@ -339,7 +339,7 @@ function cover(e) {
   const l0 = (e.lines || [])[0] || 'ci', c = LHEX[l0] || '#ff2d78', c2 = LHEX[(e.lines || [])[1]] || '#3a3449';
   let h = hash(e.id); const R = () => (h = h * 16807 % 2147483647) / 2147483647;
   const gid = 'cg' + hash(e.id + 'g');
-  const m = { 'feria-educativa': 'rings', 'feria-colegios': 'grid', empleo: 'bars', 'ciudad-cultura': 'waves', 'empresarial-sector': 'stripes', 'tecnologia-emprendimiento': 'nodes', convocatoria: 'rings', interno: 'stripes', 'padres-familia': 'dots' }[e.cat] || 'rings';
+  const m = { 'feria-educativa': 'rings', 'feria-colegios': 'grid', empleo: 'bars', 'ciudad-cultura': 'waves', 'empresarial-sector': 'stripes', 'tecnologia-emprendimiento': 'nodes', convocatoria: 'rings', interno: 'stripes', 'padres-familia': 'dots', admision: 'grid', juvenil: 'nodes' }[e.cat] || 'rings';
   let g = '';
   if (m === 'rings') { const x = 200 + R() * 100, y = 20 + R() * 60; for (let i = 1; i <= 7; i++) g += `<circle cx="${x}" cy="${y}" r="${i * 18}" fill="none" stroke="${i % 3 ? c : c2}" stroke-opacity="${0.55 - i * 0.06}" stroke-width="${i % 2 ? 2 : 6}"/>`; }
   if (m === 'grid') { for (let y = 10; y < 132; y += 16) for (let x = 140; x < 330; x += 16) { const on = R() > 0.72; g += `<rect x="${x}" y="${y}" width="9" height="9" rx="2" fill="${on ? c : '#fff'}" fill-opacity="${on ? 0.8 : 0.07}"/>`; } }
@@ -351,7 +351,7 @@ function cover(e) {
   return `<svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".38"/><stop offset=".65" stop-color="#16131d" stop-opacity="0"/></linearGradient><linearGradient id="${gid}b" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#0e0c13" stop-opacity="0"/><stop offset="1" stop-color="#0e0c13" stop-opacity=".9"/></linearGradient></defs><rect width="320" height="132" fill="#1a1622"/><rect width="320" height="132" fill="url(#${gid})"/>${g}<rect width="320" height="132" fill="url(#${gid}b)"/></svg>`;
 }
 function dateBig(e) {
-  if (!e.start) return 'Sin fecha';
+  if (!e.start) return e.expectedMonth ? `≈ ${MES[+e.expectedMonth.slice(5, 7) - 1]} ${e.expectedMonth.slice(0, 4)}` : 'Sin fecha';
   const a = pd(e.start), b = pd(e.end) || a;
   if (+a === +b) return `${a.getDate()} ${MES[a.getMonth()]}`;
   return a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MES[a.getMonth()]}` : `${a.getDate()} ${MES[a.getMonth()]} – ${b.getDate()} ${MES[b.getMonth()]}`;
@@ -471,49 +471,75 @@ VIEWS.inicio = () => {
 </section>`;
 };
 
+const KEYDATE = e => !!e.keyDate || e.cat === 'admision';
+const relevant = e => !e.discarded && e.reco?.type !== 'no-priorizar' && (['crit', 'alta'].includes(sc(e).prio) || KEYDATE(e));
+const spanDays = e => e.start ? days(pd(e.start), pd(e.end) || pd(e.start)) + 1 : 0;
+const isLong = e => spanDays(e) > 4;
+const expLabel = e => e.expectedLabel || (e.expectedMonth ? `${MESL[+e.expectedMonth.slice(5, 7) - 1]} ${e.expectedMonth.slice(0, 4)}` : '');
 VIEWS.calendario = () => {
-  const c = S.ui.cal; if (!c.ref) c.ref = today();
+  const c = S.ui.cal; if (!c.ref) c.ref = today(); if (c.rel === undefined) c.rel = true;
   const t = today(), q = norm(S.ui.f.q);
-  let list = active().filter(e => e.start);
-  if (c.line === 'prio') list = list.filter(e => ['crit', 'alta'].includes(sc(e).prio));
-  else if (c.line !== 'all') list = list.filter(e => (e.lines || []).includes(c.line));
-  if (q) list = list.filter(e => norm(e.name + ' ' + e.org + ' ' + e.muni).includes(q));
-  if (S.ui.f.conf) list = list.filter(e => e.verify?.status === S.ui.f.conf);
-  const onDay = d => list.filter(e => { const s = pd(e.start), en = pd(e.end) || s; return s <= d && d <= en; }).sort((a, b) => (+pd(b.start) === +d) - (+pd(a.start) === +d) || rankVal(b) - rankVal(a));
-  const dlOn = d => list.filter(e => e.deadline && +pd(e.deadline) === +d && +pd(e.start) !== +d);
-  const chip = (e, d) => { const s0 = +pd(e.start) === +d, sp = sc(e); return `<button class="ev lc-${(e.lines || [])[0] || 'ci'} ${s0 ? '' : 'cont'} ${['crit', 'alta'].includes(sp.prio) ? 'hi' : ''}" data-act="open" data-id="${esc(e.id)}" title="${esc(e.name)}">${s0 ? '' : '↳ '}${esc(e.name)}</button>`; };
-  const dchip = e => `<button class="ev dl lc-${(e.lines || [])[0] || 'ci'}" data-act="open" data-id="${esc(e.id)}" title="Cierre de inscripción">Cierre: ${esc(e.name)}</button>`;
-  let title = '', body = '';
+  const pass = e => {
+    if (c.rel && !relevant(e)) return false;
+    if (c.line !== 'all' && !(e.lines || []).includes(c.line)) return false;
+    if (q && !norm(e.name + ' ' + e.org + ' ' + e.muni).includes(q)) return false;
+    if (S.ui.f.conf && e.verify?.status !== S.ui.f.conf) return false;
+    return true;
+  };
+  const all = active().filter(pass);
+  const list = all.filter(e => e.start);
+  const shortL = list.filter(e => !isLong(e)), longL = list.filter(isLong);
+  const totalAll = active().filter(e => e.start || e.expectedMonth).length, shown = list.length + all.filter(e => !e.start && e.expectedMonth).length;
+  const lc = e => (e.lines || [])[0] || 'ci';
+  const hi = e => ['crit', 'alta'].includes(sc(e).prio) ? 'hi' : '';
+  const onDay = d => shortL.filter(e => { const s0 = pd(e.start), en = pd(e.end) || s0; return s0 <= d && d <= en; }).sort((a, b) => rankVal(b) - rankVal(a));
+  const marks = d => longL.filter(e => +pd(e.start) === +d || +(pd(e.end) || pd(e.start)) === +d);
+  const dlOn = d => all.filter(e => e.deadline && +pd(e.deadline) === +d && (!e.start || +pd(e.start) !== +d));
+  const chip = (e, d) => { const s0 = +pd(e.start) === +d; return `<button class="ev lc-${lc(e)} ${s0 ? '' : 'cont'} ${hi(e)}" data-act="open" data-id="${esc(e.id)}" title="${esc(e.name)}">${s0 ? '' : '↳ '}${esc(e.name)}</button>`; };
+  const mchip = (e, d) => `<button class="ev cont lc-${lc(e)}" data-act="open" data-id="${esc(e.id)}" title="${esc(e.name)}">${+pd(e.start) === +d ? 'Inicia' : 'Termina'}: ${esc(e.name)}</button>`;
+  const dchip = e => `<button class="ev dl lc-${lc(e)}" data-act="open" data-id="${esc(e.id)}" title="Cierre de inscripción">Cierre: ${esc(e.name)}</button>`;
+  const cellItems = d => [...dlOn(d).map(dchip), ...onDay(d).map(e => chip(e, d)), ...marks(d).map(e => mchip(e, d))];
+  const band = (title, items, note) => items.length ? `<div class="band"><h3>${esc(title)}${note ? ` <span class="dim">${esc(note)}</span>` : ''}</h3><div class="bitems">${items.join('')}</div></div>` : '';
+  const bitem = (e, sub) => `<button class="bi lc-${lc(e)} ${hi(e)}" data-act="open" data-id="${esc(e.id)}"><b>${esc(e.name)}</b><span>${esc(sub)}</span>${prioChip(sc(e), e)}</button>`;
+  const periodsIn = (a0, a1) => longL.filter(e => pd(e.start) <= a1 && (pd(e.end) || pd(e.start)) >= a0).sort((x, y) => pd(x.start) - pd(y.start)).map(e => bitem(e, range(e)));
+  const expectedIn = ym => all.filter(e => !e.start && e.expectedMonth === ym).sort((x, y) => rankVal(y) - rankVal(x)).map(e => bitem(e, `Fecha por confirmar · ${e.expectedLabel || 'según ediciones anteriores'}`));
+  const ymOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  let title = '', body = '', bands = '';
   if (c.v === 'month') {
     const m0 = new Date(c.ref.getFullYear(), c.ref.getMonth(), 1), m1 = new Date(c.ref.getFullYear(), c.ref.getMonth() + 1, 0);
     title = `${MESL[m0.getMonth()][0].toUpperCase() + MESL[m0.getMonth()].slice(1)} ${m0.getFullYear()}`;
+    bands = band('Periodos y temporadas del mes', periodsIn(m0, m1), 'solo se marcan el día que inician y el que terminan') + band('Esperados este mes', expectedIn(ymOf(m0)), 'sin fecha confirmada');
     let d = monday(m0); const cells = [];
     while (d <= m1 || cells.length % 7) {
-      const evs = onDay(d), dls = dlOn(d), all = [...dls.map(dchip), ...evs.map(e => chip(e, d))];
-      cells.push(`<div class="day ${d.getMonth() !== m0.getMonth() ? 'out' : ''} ${+d === +t ? 'today' : ''}"><span class="dn">${d.getDate()}</span>${all.slice(0, 3).join('')}${all.length > 3 ? `<button class="more" data-act="calday" data-d="${iso(d)}">+${all.length - 3} más</button>` : ''}</div>`);
+      const it = cellItems(d);
+      cells.push(`<div class="day ${d.getMonth() !== m0.getMonth() ? 'out' : ''} ${+d === +t ? 'today' : ''}"><span class="dn">${d.getDate()}</span>${it.slice(0, 3).join('')}${it.length > 3 ? `<button class="more" data-act="calday" data-d="${iso(d)}">+${it.length - 3} más</button>` : ''}</div>`);
       d = addD(d, 1);
     }
     body = `<div class="scroll"><div class="month" style="min-width:560px">${DOW.map(x => `<div class="dh">${x}</div>`).join('')}${cells.join('')}</div></div>`;
   } else if (c.v === 'week') {
     const w0 = monday(c.ref), w6 = addD(w0, 6);
     title = `Semana del ${w0.getDate()} ${MES[w0.getMonth()]} al ${w6.getDate()} ${MES[w6.getMonth()]}`;
-    body = `<div class="week">${Array.from({ length: 7 }, (_, i) => { const d = addD(w0, i), evs = onDay(d), dls = dlOn(d); return `<div class="wcol ${+d === +t ? 'today' : ''}"><h3>${DOW[i]} ${d.getDate()}</h3>${dls.map(dchip).join('')}${evs.map(e => chip(e, d)).join('') || (dls.length ? '' : '<span class="dim" style="font-size:13px">Sin eventos</span>')}</div>`; }).join('')}</div>`;
+    bands = band('Periodos en curso esta semana', periodsIn(w0, w6));
+    body = `<div class="week">${Array.from({ length: 7 }, (_, i) => { const d = addD(w0, i), it = cellItems(d); return `<div class="wcol ${+d === +t ? 'today' : ''}"><h3>${DOW[i]} ${d.getDate()}</h3>${it.join('') || '<span class="dim" style="font-size:13px">Sin eventos</span>'}</div>`; }).join('')}</div>`;
   } else {
     const from = c.ref < t ? c.ref : t, to = addD(from, 90);
     title = `Agenda: ${fds(iso(from))} – ${fd(iso(to))}`;
-    const ongoing = list.filter(e => pd(e.start) < from && (pd(e.end) || pd(e.start)) >= from);
+    bands = band('Periodos en curso', periodsIn(from, from));
     const groups = {};
     for (const e of list) { const s0 = pd(e.start); if (s0 >= from && s0 <= to) (groups[e.start] = groups[e.start] || []).push(e); }
-    for (const e of list) if (e.deadline && pd(e.deadline) >= from && pd(e.deadline) <= to && e.deadline !== e.start) (groups[e.deadline] = groups[e.deadline] || []).push({ ...e, _dl: true });
-    const item = e => `<button class="ai lc-${(e.lines || [])[0] || 'ci'}" data-act="open" data-id="${esc(e.id)}"><span class="t">${e._dl ? 'Cierre: ' : ''}${esc(e.name)}</span><span class="mute nw">${esc(e.muni || '')}</span>${prioChip(sc(e), e)}<span class="chip">${esc(VSTAT[e.verify?.status] || '')}</span></button>`;
+    for (const e of all) if (e.deadline && pd(e.deadline) >= from && pd(e.deadline) <= to && e.deadline !== e.start) (groups[e.deadline] = groups[e.deadline] || []).push({ ...e, _dl: true });
+    const item = e => `<button class="ai lc-${lc(e)}" data-act="open" data-id="${esc(e.id)}"><span class="t">${e._dl ? 'Cierre: ' : ''}${esc(e.name)}</span><span class="mute nw">${esc(e.muni || '')}</span>${prioChip(sc(e), e)}<span class="chip">${esc(VSTAT[e.verify?.status] || '')}</span></button>`;
     const keys = Object.keys(groups).sort();
-    body = `<div class="agenda">${ongoing.length ? `<div class="ag"><div class="d">En curso<small>desde antes</small></div><div class="items">${ongoing.map(item).join('')}</div></div>` : ''}${keys.map(k => { const d = pd(k); return `<div class="ag"><div class="d">${d.getDate()} ${MES[d.getMonth()]}<small>${DOW[(d.getDay() + 6) % 7]} · ${d.getFullYear()}</small></div><div class="items">${groups[k].map(item).join('')}</div></div>`; }).join('') || empty('Sin eventos en este periodo', 'Cambia los filtros o investiga nuevos eventos.')}</div>`;
+    const exp = {};
+    for (const e of all) if (!e.start && e.expectedMonth) (exp[e.expectedMonth] = exp[e.expectedMonth] || []).push(e);
+    const expKeys = Object.keys(exp).sort();
+    body = `<div class="agenda">${keys.map(k => { const d = pd(k); return `<div class="ag"><div class="d">${d.getDate()} ${MES[d.getMonth()]}<small>${DOW[(d.getDay() + 6) % 7]} · ${d.getFullYear()}</small></div><div class="items">${groups[k].map(item).join('')}</div></div>`; }).join('') || empty('Sin eventos en este periodo', 'Cambia los filtros o investiga nuevos eventos.')}${expKeys.length ? `<h2 style="margin:22px 0 10px;font-size:20px">Esperados, sin fecha confirmada</h2>${expKeys.map(k => `<div class="ag"><div class="d">${esc(MESL[+k.slice(5, 7) - 1])}<small>${k.slice(0, 4)} · estimado</small></div><div class="items">${exp[k].map(item).join('')}</div></div>`).join('')}` : ''}</div>`;
   }
   const seg = (opts, cur, act) => `<div class="seg">${opts.map(([k, l, col]) => `<button class="${cur === k ? 'on' : ''}" data-act="${act}" data-k="${k}">${col ? `<i style="background:${col}"></i>` : ''}${esc(l)}</button>`).join('')}</div>`;
-  return `<div class="head"><div><h1>Calendario</h1><p>Eventos con fecha, cierres de inscripción (borde punteado) y eventos de varios días (↳ indica continuación). Las oportunidades sin fecha están en Oportunidades.</p></div></div>
+  return `<div class="head"><div><h1>Calendario</h1><p>${c.rel ? `Mostrando solo lo más relevante para Cesde (${shown} de ${totalAll}): prioridad alta o crítica, fechas de admisión de universidades públicas y fechas clave.` : `Mostrando todos los eventos (${shown}).`} Los periodos largos van en la franja de arriba y los eventos sin fecha confirmada aparecen en el mes esperado.</p></div></div>
 <div class="calbar"><button class="btn sm" data-act="calnav" data-k="-1" aria-label="Anterior">‹</button><button class="btn sm" data-act="calnav" data-k="0">Hoy</button><button class="btn sm" data-act="calnav" data-k="1" aria-label="Siguiente">›</button><h2>${esc(title)}</h2><span style="flex:1"></span>${seg([['month', 'Mes'], ['week', 'Semana'], ['agenda', 'Agenda']], c.v, 'calv')}</div>
-<div class="calbar">${seg([['all', 'Todos'], ['tr', 'Técnico Regular', LHEX.tr], ['ge', 'Grupos Empresariales', LHEX.ge], ['pf', 'Padres', LHEX.pf], ['co', 'Colegios', LHEX.co], ['prio', 'Prioritarios']], c.line, 'calline')}<select data-f="conf" aria-label="Confirmación" style="background:var(--s1);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px"><option value="">Toda confirmación</option>${Object.entries(VSTAT).map(([k, v]) => `<option value="${k}" ${S.ui.f.conf === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
-${body}`;
+<div class="calbar">${seg([['1', 'Relevantes para Cesde'], ['0', 'Todos']], c.rel ? '1' : '0', 'calrel')}${seg([['all', 'Todas las líneas'], ['tr', 'Técnico Regular', LHEX.tr], ['ge', 'Grupos Empresariales', LHEX.ge], ['pf', 'Padres', LHEX.pf], ['co', 'Colegios', LHEX.co]], c.line, 'calline')}<select data-f="conf" aria-label="Confirmación" style="background:var(--s1);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px"><option value="">Toda confirmación</option>${Object.entries(VSTAT).map(([k, v]) => `<option value="${k}" ${S.ui.f.conf === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
+${bands}${body}`;
 };
 
 function opts(map, cur, all) { return `<option value="">${esc(all)}</option>` + Object.entries(map).map(([k, v]) => `<option value="${esc(k)}" ${String(cur) === String(k) ? 'selected' : ''}>${esc(v)}</option>`).join(''); }
@@ -707,7 +733,7 @@ function renderDrawer() {
   let body = '';
   if (tab === 'resumen') {
     body = `<p>${esc(e.desc || '')}</p>
-<div class="blk"><h3>Información general</h3><dl class="kv"><dt>Categoría</dt><dd>${val(CATS[e.cat])}</dd><dt>Organizador</dt><dd>${val(e.org)}</dd><dt>Fechas</dt><dd>${e.start ? esc(range(e)) : TBD}</dd><dt>Horario</dt><dd>${val(e.time)}</dd><dt>Municipio</dt><dd>${val(e.muni)}</dd><dt>Ubicación</dt><dd>${val(e.place)}</dd><dt>Modalidad</dt><dd>${val(e.mode)}</dd><dt>Enlace oficial</dt><dd>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(short(link.replace('https://', ''), 48))}</a>` : TBD}</dd><dt>Imagen</dt><dd class="dim">Las imágenes externas no se cargan aquí; la portada es generada por categoría.</dd></dl></div>
+<div class="blk"><h3>Información general</h3><dl class="kv"><dt>Categoría</dt><dd>${val(CATS[e.cat])}</dd><dt>Organizador</dt><dd>${val(e.org)}</dd><dt>Fechas</dt><dd>${e.start ? esc(range(e)) : e.expectedMonth ? `${TBD} · esperado en ${esc(expLabel(e))}${e.expectedLabel ? '' : ' (según ediciones anteriores)'}` : TBD}</dd><dt>Horario</dt><dd>${val(e.time)}</dd><dt>Municipio</dt><dd>${val(e.muni)}</dd><dt>Ubicación</dt><dd>${val(e.place)}</dd><dt>Modalidad</dt><dd>${val(e.mode)}</dd><dt>Enlace oficial</dt><dd>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(short(link.replace('https://', ''), 48))}</a>` : TBD}</dd><dt>Imagen</dt><dd class="dim">Las imágenes externas no se cargan aquí; la portada es generada por categoría.</dd></dl></div>
 <div class="blk"><h3>Información comercial</h3><dl class="kv"><dt>Público objetivo</dt><dd>${val(e.audience)}</dd><dt>Línea estratégica</dt><dd><div class="chips">${lineChips(e)}</div></dd><dt>Buyer persona compatible</dt><dd>${s.aff.p ? esc(s.aff.p.name) + (s.aff.p.provisional !== false ? (s.aff.p.basis ? ` <span class="dim">(${esc(s.aff.p.basisLabel || 'Insumo de Cesde')}, por validar)</span>` : ' <span class="dim">(exploratorio)</span>') : '') : TBD}</dd>${s.aff.p?.mensaje ? `<dt>Mensaje clave</dt><dd>«${esc(s.aff.p.mensaje)}»</dd>` : ''}${s.aff.p?.pregunta ? `<dt>Pregunta para abrir conversación</dt><dd>«${esc(s.aff.p.pregunta)}»</dd>` : ''}<dt>Nivel de afinidad</dt><dd>${s.aff.v === null ? TBD : s.aff.v + ' / 100'}</dd><dt>Potencial de captación</dt><dd>${num(e.scores?.captacion) === null ? TBD : e.scores.captacion + ' / 100'}</dd><dt>Potencial de posicionamiento</dt><dd>${num(e.scores?.estrategica) === null ? TBD : e.scores.estrategica + ' / 100'}</dd><dt>Potencial de relacionamiento</dt><dd>${val(e.relacionamiento)}</dd><dt>Asistencia estimada</dt><dd>${val(e.attendance)}</dd><dt>Costo de participación</dt><dd>${val(e.cost)}</dd><dt>Fecha límite de inscripción</dt><dd>${e.deadline ? esc(fd(e.deadline)) : TBD}</dd><dt>Inscripción</dt><dd>${reg ? `<a href="${esc(reg)}" target="_blank" rel="noopener">Formulario oficial</a>` : TBD}</dd><dt>Contacto del organizador</dt><dd>${val(e.contact)}</dd></dl></div>`;
   } else if (tab === 'analisis') {
     const w = W();
@@ -781,12 +807,12 @@ async function save(filename, data) {
 function researchPrompt() {
   const m = cfg().municipios || [];
   return `Actúa como el agente de investigación de CESDE EVENT RADAR. Hoy es ${iso(today())} (zona America/Bogota).
-1. Busca eventos de los próximos 90 días en ${m.join(', ')} relevantes para Cesde: ferias educativas y universitarias, ferias de colegios, días de la familia y escuelas de padres, festivales y jornadas de empleo, eventos de Comfama, alcaldías, Gobernación, Cámara de Comercio, SENA, Servicio Público de Empleo, Plaza Mayor, Ruta N, fundaciones y medios locales.
+1. Busca eventos de los próximos 90 días en ${m.join(', ')} relevantes para Cesde: ferias educativas y universitarias, ferias de colegios (como Campus U), fechas de exámenes y resultados de admisión de universidades públicas (UdeA, UNAL, ITM, Pascual Bravo, Colmayor, TdeA) para volanteo, festivales juveniles y de cultura pop (Comic Con, Medayoung, Biz Fest), olimpiadas escolares, días de la familia y escuelas de padres, festivales y jornadas de empleo (como Empleo Fest), eventos de Comfama, alcaldías, Gobernación, Cámara de Comercio, SENA, Servicio Público de Empleo, Plaza Mayor, Ruta N, fundaciones y medios locales.
 2. Solo incluye eventos con fuente verificable (URL https). No inventes fechas, enlaces, organizadores, costos ni aforos: usa null si no existe el dato.
 3. Marca verify.status como "confirmado" (fuente oficial), "por-confirmar" (medios o agregadores) o "potencial" (edición anterior sin anuncio).
 4. Califica captacion, estrategica, audiencia y viabilidad de 0 a 100 solo si tienes base; si no, null.
 5. Devuelve SOLO un JSON con esta forma:
-{"run":{"kind":"investigación","summary":"..."},"events":[{"id":"slug-unico","kind":"evento|hito|potencial","name":"","desc":"","cat":"feria-educativa|feria-colegios|empleo|padres-familia|ciudad-cultura|empresarial-sector|tecnologia-emprendimiento|convocatoria","lines":["tr|ge|pf|co|ci"],"org":null,"start":"YYYY-MM-DD","end":"YYYY-MM-DD","time":null,"muni":"","place":null,"mode":"Presencial","link":"https://...","regLink":null,"cost":null,"deadline":null,"audience":null,"attendance":null,"contact":null,"scores":{"captacion":null,"estrategica":null,"audiencia":null,"viabilidad":null},"why":"","benefits":[],"barriers":[],"reco":{"type":"stand|activacion|orientacion|institucional|alianza|comercial|padres|empresarial|monitorear|no-priorizar","why":"","public":"","objective":"","resources":"","before":[],"measure":""},"next":[],"verify":{"source":"","sourceUrl":"https://...","published":null,"status":"confirmado","confidence":"alta|media|baja"}}],"sources":[{"id":"","name":"","url":"","lastCheck":"YYYY-MM-DD","result":"","availability":"disponible|parcial|no disponible"}]}
+{"run":{"kind":"investigación","summary":"..."},"events":[{"id":"slug-unico","kind":"evento|hito|potencial","name":"","desc":"","cat":"feria-educativa|feria-colegios|empleo|padres-familia|ciudad-cultura|empresarial-sector|tecnologia-emprendimiento|convocatoria|admision|juvenil","expectedMonth":"YYYY-MM si no hay fecha confirmada","expectedLabel":null,"lines":["tr|ge|pf|co|ci"],"org":null,"start":"YYYY-MM-DD","end":"YYYY-MM-DD","time":null,"muni":"","place":null,"mode":"Presencial","link":"https://...","regLink":null,"cost":null,"deadline":null,"audience":null,"attendance":null,"contact":null,"scores":{"captacion":null,"estrategica":null,"audiencia":null,"viabilidad":null},"why":"","benefits":[],"barriers":[],"reco":{"type":"stand|activacion|orientacion|institucional|alianza|comercial|padres|empresarial|volanteo|no-admitidos|monitorear|no-priorizar","why":"","public":"","objective":"","resources":"","before":[],"measure":""},"next":[],"verify":{"source":"","sourceUrl":"https://...","published":null,"status":"confirmado","confidence":"alta|media|baja"}}],"sources":[{"id":"","name":"","url":"","lastCheck":"YYYY-MM-DD","result":"","availability":"disponible|parcial|no disponible"}]}
 Si un evento ya existe con otra fecha o lugar, devuélvelo con el mismo id y los datos nuevos: el radar detecta el cambio y crea la alerta.`;
 }
 function researchModal() {
@@ -806,6 +832,7 @@ function importModal() {
 function normEvent(raw, id) {
   const t = iso(today());
   const e = { id, kind: ['evento', 'hito', 'potencial'].includes(raw.kind) ? raw.kind : (raw.start ? 'evento' : 'potencial'), name: String(raw.name).slice(0, 200), desc: raw.desc || '', cat: CATS[raw.cat] ? raw.cat : 'ciudad-cultura', lines: (Array.isArray(raw.lines) ? raw.lines : []).filter(l => LINES[l]), org: raw.org ?? null, start: pd(raw.start) ? raw.start.slice(0, 10) : null, end: pd(raw.end) ? raw.end.slice(0, 10) : (pd(raw.start) ? raw.start.slice(0, 10) : null), time: raw.time ?? null, muni: raw.muni ?? null, place: raw.place ?? null, mode: raw.mode ?? null, link: url(raw.link), regLink: url(raw.regLink), cost: raw.cost ?? null, deadline: pd(raw.deadline) ? raw.deadline.slice(0, 10) : null, audience: raw.audience ?? null, attendance: raw.attendance ?? null, contact: raw.contact ?? null, scores: {}, why: raw.why || '', benefits: Array.isArray(raw.benefits) ? raw.benefits.map(String) : [], barriers: Array.isArray(raw.barriers) ? raw.barriers.map(String) : [], reco: raw.reco && typeof raw.reco === 'object' ? raw.reco : { type: 'monitorear' }, next: Array.isArray(raw.next) ? raw.next.map(String) : [], track: { stage: 'identificado', owner: '', followUp: null, nextStep: '', comments: [], tasks: [], decisions: [], history: [] }, verify: { source: raw.verify?.source || '', sourceUrl: url(raw.verify?.sourceUrl) || url(raw.link), published: raw.verify?.published ?? null, detected: t, verified: t, status: VSTAT[raw.verify?.status] ? raw.verify.status : 'por-confirmar', confidence: ['alta', 'media', 'baja'].includes(raw.verify?.confidence) ? raw.verify.confidence : 'media' }, fav: false, discarded: false };
+  if (/^\d{4}-\d{2}$/.test(raw.expectedMonth || '')) e.expectedMonth = raw.expectedMonth; if (raw.expectedLabel) e.expectedLabel = String(raw.expectedLabel).slice(0, 120); if (raw.keyDate) e.keyDate = true;
   if (!e.lines.length) e.lines = ['ci'];
   for (const k of [...MANUAL, 'afinidad']) if (num(raw.scores?.[k]) !== null) e.scores[k] = Math.max(0, Math.min(100, raw.scores[k]));
   return e;
@@ -975,6 +1002,7 @@ document.addEventListener('click', ev => {
     case 'calnav': { const c = S.ui.cal, k = +t.dataset.k; if (!k) c.ref = today(); else if (c.v === 'month') c.ref = new Date(c.ref.getFullYear(), c.ref.getMonth() + k, 1); else c.ref = addD(c.ref, k * (c.v === 'week' ? 7 : 30)); renderAll(true); break; }
     case 'calv': S.ui.cal.v = t.dataset.k; renderAll(true); break;
     case 'calline': S.ui.cal.line = t.dataset.k; renderAll(true); break;
+    case 'calrel': S.ui.cal.rel = t.dataset.k === '1'; renderAll(true); break;
     case 'calday': S.ui.cal.v = 'week'; S.ui.cal.ref = pd(t.dataset.d); renderAll(true); break;
     case 'aview': S.ui.aview = t.dataset.k; renderAll(true); break;
     case 'alert': {
