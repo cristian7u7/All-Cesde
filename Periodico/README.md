@@ -1,0 +1,110 @@
+# Cesde Intelligence 2.0
+
+Revista digital de inteligencia estratégica para Mercadeo, Comercial, Dirección e Innovación de Cesde. *Inteligencia que provoca curiosidad.*
+
+- **Artefacto:** https://claude.ai/artifact/NQRpqo2gvCnsCxYGQrfoAB (mismo identificador y misma base de datos de la versión 1; privado hasta que se comparta)
+- **Contenido:**
+  - 18 historias verificadas (28 oct – 4 dic 2026)
+  - 4 ediciones con portada propia: diaria, semanal, mensual y especial
+  - 11 competidores y 46 fuentes
+- **Versión 1:** respaldada en `respaldo-v1/` y en la etiqueta git `cesde-intelligence-v1`. El historial de versiones del artefacto también la conserva.
+
+## Archivos
+
+| Archivo | Qué es |
+|---|---|
+| `index.html` | Estructura: barra superior, navegación y contenedores |
+| `styles.css` | Sistema visual completo: claro, oscuro y responsive |
+| `art.js` | Ilustraciones SVG originales y las 4 plantillas de portada |
+| `core.js` | Datos, memoria, calificación, alertas, imágenes, voz e IA |
+| `app.js` | Vistas, navegación y eventos |
+| `img/` | Imágenes empaquetadas (2 ilustraciones conceptuales generadas con IA) |
+| `data/edicion-inicial.json` | Edición empaquetada (respaldo de solo lectura y formato de importación) |
+| `tools/build_edicion.py` | Genera ese JSON con la capa editorial 2.0 |
+| `PROMPT-COWORK.md` | Prompt de investigación recurrente 2.0 |
+| `DISENO.md` | Sistema de diseño, plantillas de portada y modelo de datos |
+| `agente-y-memoria/` | Extractos del agente y la memoria, y copia de la base al 9 dic 2026 |
+
+## Guía rápida
+
+1. **Inicio.** Primero la edición del día: saludo, título editorial y tiempo de lectura. Debajo vienen, en orden:
+   - Historia de portada
+   - Lo que no te puedes perder (sin repetir la portada)
+   - El mercado en 3 minutos (con lectura en voz alta)
+   - Radar competitivo
+   - Oportunidades para Cesde
+   - En tendencia
+   - Últimas ediciones
+   - Explorar por temas
+2. **Navegación.** La barra superior tiene Inicio, Para ti, Competencia, Mercado educativo, Tendencias, Empleabilidad, Marketing, Ediciones y Explorar (Estudiantes, Reformas, Innovación, Oportunidades, Archivo). El botón de cuadrícula abre las herramientas:
+   - Observatorio
+   - Oportunidades
+   - Alertas
+   - Mi biblioteca
+   - Asistente
+   - Datos
+   - Fuentes
+   - Investigación
+   - Configuración
+   - Archivo
+3. **Ediciones.** Biblioteca de portadas con filtros por tipo, fecha y tema, y una vista de tabla secundaria. Al abrir una edición se ven solo sus historias; lo posterior aparece en un bloque aparte.
+4. **Artículo.** Se lee en cuatro niveles: entiende, profundiza, qué significa para Cesde, evidencia y metodología. Además trae:
+   - Barra de progreso
+   - Guardar, Leer después y Copiar enlace
+   - Modo lectura y tamaño de texto
+   - Voz
+   - «Continuar donde quedaste»
+   - «Pregúntale a la noticia»
+   - «Convertir en oportunidad»
+   - Notas internas
+5. **Para ti.** Eliges área, categorías, competidores, temas y territorios. Cada recomendación dice por qué te la muestra, y las alertas urgentes aparecen siempre.
+6. **Mi biblioteca.** Guardados, Leer después, Continuar leyendo, Historial y Ediciones guardadas. Es privada para cada persona.
+7. **Oportunidades.** Banco de oportunidades y tablero de seguimiento: Por decidir, En marcha y Cerradas, cada una con historial.
+8. **Alertas.** Vigentes o históricas. Clases: urgente, movimiento competitivo, seguimiento y por verificar. El estado es compartido; la lectura es personal.
+
+## Estado real de capacidades (9 dic 2026)
+
+| Capacidad | Estado |
+|---|---|
+| Base compartida (`db`) | **Activa.** 81 documentos migrados a 2.0 sin perder campos. Colección nueva `acciones` |
+| Preferencias personales | **Activas** en `data/users/<id>/prefs` (privadas), con copia en el navegador |
+| Asistente y «Pregúntale a la noticia» (`sample`) | **Activo** donde el visor permite consultar a Claude. Usa solo los registros y no navega internet |
+| Descargas (`downloads`) | **Activas:** CSV, JSON y portadas en SVG. Si el visor no deja descargar, se copia al portapapeles |
+| Subida de imágenes (`assets`) | **Activa para editores.** Botones «Cambiar imagen» en artículos y portadas. Exige crédito, licencia y confirmación de derechos |
+| Lectura en voz alta | **Web Speech API del navegador:** reproducir, pausar, continuar, detener, velocidad y voz en español si hay. Si el visor no lo soporta, lo dice |
+| Imágenes | 2 ilustraciones conceptuales con IA (ElevenLabs, plan gratuito: el tope diario impidió generar las otras 11). El resto usa ilustraciones SVG originales. Las fotografías reales esperan imágenes con licencia |
+| Tareas programadas | **Investigación diaria programada** (9 dic 2026): todos los días 6:52 a. m. hora de Bogotá, una sesión nueva de Claude Code por corrida. Semanal, mensual y verificación siguen sin programar |
+| Outlook, Teams y SharePoint | Sin conectar |
+| Meta Ad Library, Google Trends y LinkedIn | Sin acceso |
+
+## Validación realizada
+
+- 21 vistas probadas en escritorio (1280 px) y celular (390 px): sin errores de JavaScript ni desbordes horizontales.
+- Funcionó en navegador:
+  - Búsqueda en vivo
+  - Menús Explorar y Herramientas
+  - Guardar y Leer después
+  - Acordeón de 3 minutos
+  - Gráfico del artículo
+  - Tamaño de texto
+  - Registro de posición de lectura
+  - Paneles de profundidad
+  - Biblioteca
+  - Recomendaciones de Para ti
+  - Bloque «Publicado después» en ediciones históricas
+  - Filtros del archivo
+  - Modo oscuro
+- La prueba local corre en modo solo lectura. En el visor de claude.ai no se probaron la escritura en la base (alertas, notas, oportunidades), la subida de imágenes ni el asistente.
+
+## Insumos pendientes de Cesde
+
+Buyer personas, objetivos de Mercadeo y Comercial, manual de identidad, fotografías con licencia y validación del listado de competidores.
+
+## Cambios del 9 de diciembre de 2026
+
+- Menú en píldoras separadas y agrupadas (Inicio · Para ti | secciones | Ediciones · Por fecha · Explorar), con contador de nuevas por sección.
+- Cuadro «Novedades» en Inicio y botón ✦ en la cabecera: cuántas historias nuevas hay por sección (detectadas después de tu visita anterior y sin leer). Al tocar una sección se abre con el filtro «Solo nuevas». «Marcar como vistas» las limpia.
+- Navegación por fecha de publicación: tira de fechas en Inicio, vista `#fechas` y `#fecha-AAAA-MM-DD` con anterior/siguiente. Si el día tiene más de 30 días, la página lo marca como antecedente.
+- Logo: «Cesde» con mayúscula inicial (cabecera, pie y portadas).
+- Nueva historia verificada: El Colombiano, 24 feb 2026, reforma laboral y aprendices SENA. Se detectó el 9 dic 2026 y se marca como antecedente, no como novedad. No pertenece a ninguna edición existente.
+- Tarea programada `Cesde Intelligence: investigación diaria` (6:52 a. m., Bogotá). Limitación: esta organización no permite adjuntar conectores a tareas programadas; si la sesión de la tarea no tiene el conector de artefactos, la corrida termina diciendo qué faltó y no escribe nada.
