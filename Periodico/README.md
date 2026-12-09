@@ -73,7 +73,7 @@ Revista digital de inteligencia estratégica para Mercadeo, Comercial, Direcció
 | Subida de imágenes (`assets`) | **Activa para editores.** Botones «Cambiar imagen» en artículos y portadas. Exige crédito, licencia y confirmación de derechos |
 | Lectura en voz alta | **Web Speech API del navegador:** reproducir, pausar, continuar, detener, velocidad y voz en español si hay. Si el visor no lo soporta, lo dice |
 | Imágenes | 2 ilustraciones conceptuales con IA (ElevenLabs, plan gratuito: el tope diario impidió generar las otras 11). El resto usa ilustraciones SVG originales. Las fotografías reales esperan imágenes con licencia |
-| Tareas programadas | **No programadas.** El prompt 2.0 está listo |
+| Tareas programadas | **Investigación diaria programada** (9 dic 2026): todos los días 6:52 a. m. hora de Bogotá, una sesión nueva de Claude Code por corrida. Semanal, mensual y verificación siguen sin programar |
 | Outlook, Teams y SharePoint | Sin conectar |
 | Meta Ad Library, Google Trends y LinkedIn | Sin acceso |
 
@@ -99,3 +99,12 @@ Revista digital de inteligencia estratégica para Mercadeo, Comercial, Direcció
 ## Insumos pendientes de Cesde
 
 Buyer personas, objetivos de Mercadeo y Comercial, manual de identidad, fotografías con licencia y validación del listado de competidores.
+
+## Cambios del 9 de diciembre de 2026
+
+- Menú en píldoras separadas y agrupadas (Inicio · Para ti | secciones | Ediciones · Por fecha · Explorar), con contador de nuevas por sección.
+- Cuadro «Novedades» en Inicio y botón ✦ en la cabecera: cuántas historias nuevas hay por sección (detectadas después de tu visita anterior y sin leer). Al tocar una sección se abre con el filtro «Solo nuevas». «Marcar como vistas» las limpia.
+- Navegación por fecha de publicación: tira de fechas en Inicio, vista `#fechas` y `#fecha-AAAA-MM-DD` con anterior/siguiente. Si el día tiene más de 30 días, la página lo marca como antecedente.
+- Logo: «Cesde» con mayúscula inicial (cabecera, pie y portadas).
+- Nueva historia verificada: El Colombiano, 24 feb 2026, reforma laboral y aprendices SENA. Se detectó el 9 dic 2026 y se marca como antecedente, no como novedad. No pertenece a ninguna edición existente.
+- Tarea programada `Cesde Intelligence: investigación diaria` (6:52 a. m., Bogotá). Limitación: esta organización no permite adjuntar conectores a tareas programadas; si la sesión de la tarea no tiene el conector de artefactos, la corrida termina diciendo qué faltó y no escribe nada.

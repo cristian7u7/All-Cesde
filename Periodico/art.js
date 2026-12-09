@@ -78,7 +78,7 @@ function illus(key, seed = key, opts = {}) {
 /* ---------- covers ---------- */
 function wrapA(text, max) { const out = []; let line = ''; for (const w of String(text || '').split(/\s+/)) { if ((line + ' ' + w).trim().length > max && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); } if (line) out.push(line); return out; }
 const tsp = (lines, x, size, lh) => lines.map((l, i) => `<tspan x="${x}" dy="${i ? size * lh : 0}">${escA(l)}</tspan>`).join('');
-const MAST = (x, y, col, accent) => `<text x="${x}" y="${y}" font-family="Manrope, 'Segoe UI', sans-serif" font-weight="800" font-size="22" letter-spacing=".5" fill="${col}"><tspan fill="${accent}">cesde</tspan> intelligence</text>`;
+const MAST = (x, y, col, accent) => `<text x="${x}" y="${y}" font-family="Manrope, 'Segoe UI', sans-serif" font-weight="800" font-size="22" letter-spacing=".5" fill="${col}"><tspan fill="${accent}">Cesde</tspan> Intelligence</text>`;
 
 /* ed: {tipo, numero, fecha, tituloEditorial, subtituloEditorial, temasDestacados, plantillaPortada, dato, datoTexto, serie}
    img: {href, alt} or null; fallbackKey: category for illustration; fechaTxt: formatted date */

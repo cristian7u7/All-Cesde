@@ -9,7 +9,7 @@ Pega este texto como instrucción de una tarea programada en Claude Cowork o en 
 | Edición semanal | Lunes, 8:00 a. m. | `TIPO = semanal` |
 | Edición mensual | Primer día hábil del mes | `TIPO = mensual` |
 
-**Estado al 9 de diciembre de 2026:** ninguna tarea está programada. La página lo muestra así en «Investigación».
+**Estado al 9 de diciembre de 2026:** la investigación diaria está programada como tarea de Claude Code (`Cesde Intelligence: investigación diaria`, todos los días 6:52 a. m. de Bogotá, sesión nueva por corrida). Semanal, mensual y verificación siguen sin programar. La página muestra el estado real en «Investigación» (campo `config/main.schedule`).
 
 ---
 

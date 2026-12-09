@@ -11,10 +11,14 @@ const OPP_COLOR = { 'Captación': '#DB2771', 'Marketing': '#C0399B', 'Desarrollo
 
 /* ---------- chrome ---------- */
 function renderChrome() {
-  const r = route(), cur = k => r === k || (k === 'competencia' && r.startsWith('competidor-'));
+  const r = route(), cur = k => r === k || (k === 'competencia' && r.startsWith('competidor-')) || (k === 'fechas' && r.startsWith('fecha-'));
   const exp = `<button type="button" data-pop="explore" aria-haspopup="true" aria-expanded="false">Explorar ▾</button>`;
-  $('#mainnav').innerHTML = EDNAV.map(([k, n]) => `<a href="#${k}" class="${['empleabilidad', 'marketing'].includes(k) ? 'opt' : ''}" ${cur(k) ? 'aria-current="page"' : ''}>${n}</a>`).join('') + exp;
-  $('#subnav').innerHTML = EDNAV.map(([k, n]) => `<a href="#${k}" ${cur(k) ? 'aria-current="page"' : ''}>${n}</a>`).join('') + exp;
+  const nv = novedades(), nb = k => { const c = arr(nv.by[k]).length; return c ? `<span class="nn" aria-label="${c} ${c === 1 ? 'nueva' : 'nuevas'}">${c}</span>` : ''; };
+  const lk = ([k, n]) => `<a href="#${k}" ${cur(k) ? 'aria-current="page"' : ''}>${CATS[k] ? `<i style="--c:${CATS[k].c}"></i>` : ''}${n}${nb(k)}</a>`, sep = '<span class="sep" aria-hidden="true"></span>';
+  const G = [EDNAV.slice(0, 2), EDNAV.slice(2, 7), [EDNAV[7], ['fechas', 'Por fecha']]];
+  $('#mainnav').innerHTML = '';
+  $('#subnav').innerHTML = G.map(g => g.map(lk).join('')).join(sep) + exp;
+  const nc = $('#newc'); nc.hidden = !nv.L.length; nc.textContent = nv.L.length; $('#b-news').setAttribute('aria-label', `Novedades${nv.L.length ? `: ${nv.L.length} historias nuevas` : ''}`);
   const un = alerts().filter(a => !a.read && a.estado !== 'resuelta' && a.vigente).length, ac = $('#alertc');
   ac.hidden = !un; ac.textContent = un; $('#b-alerts').setAttribute('aria-label', `Alertas${un ? `: ${un} sin leer` : ''}`);
   const dark = document.documentElement.dataset.theme === 'dark'; $('#b-theme').setAttribute('aria-pressed', dark); $('#b-theme').setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
@@ -76,8 +80,32 @@ V.inicio = () => {
   const ed = latestDaily(), h = hourBog(), hi = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
   if (!ed) return homeBody(null, true);
   const lead = edLead(ed), t = ed.tiempoLectura || [lead, ...arr(ed.destacadosIds).map(newsById)].filter(Boolean).reduce((a, n) => a + mins(n), 0);
-  return `<section class="today"><div><div class="hi">${hi}. Esta es la ${esc(edName(ed).toLowerCase())} · ${esc(fdl(ed.fecha))}</div><h1>${esc(edTitle(ed))}</h1><p>${esc(ed.subtituloEditorial || '')} ${arr(ed.newsIds).length} historias; lo esencial se lee en unos ${t} minutos.</p><a class="btn" href="#edicion-${esc(ed.id)}">Ver la edición completa</a></div><a class="mini" href="#edicion-${esc(ed.id)}" aria-label="Portada de la edición">${coverSVG(ed)}</a></section>${homeBody(ed, true)}`;
+  return `<section class="today"><div><div class="hi">${hi}. Esta es la ${esc(edName(ed).toLowerCase())} · ${esc(fdl(ed.fecha))}</div><h1>${esc(edTitle(ed))}</h1><p>${esc(ed.subtituloEditorial || '')} ${arr(ed.newsIds).length} historias; lo esencial se lee en unos ${t} minutos.</p><a class="btn" href="#edicion-${esc(ed.id)}">Ver la edición completa</a></div><a class="mini" href="#edicion-${esc(ed.id)}" aria-label="Portada de la edición">${coverSVG(ed)}</a></section>${newsBox()}${dateBlock()}${homeBody(ed, true)}`;
 };
+
+/* ---------- novedades & fechas ---------- */
+function newsBox() {
+  const nv = novedades(), ks = Object.keys(CATS).filter(k => arr(nv.by[k]).length).sort((a, b) => nv.by[b].length - nv.by[a].length);
+  const tot = nv.L.length;
+  return `<section class="newsbox" aria-labelledby="h-nov"><div class="hd"><h2 id="h-nov">${tot ? `${tot} ${tot === 1 ? 'historia nueva' : 'historias nuevas'}` : 'Estás al día'}</h2><span class="small mute">Detectadas después del ${fd(nv.since)} y aún sin leer${tot ? ` · <button class="linkbtn" data-seennew>Marcar como vistas</button>` : ''}</span></div>
+  ${tot ? `<div class="ncats">${ks.map(k => { const c = nv.by[k].length; return `<a class="ncat" href="#${k}" data-nwk="${k}" style="--c:${CATS[k].c}"><span class="n">${c}</span><b>${esc(CATS[k].n)}</b><small>${c === 1 ? '1 nueva' : c + ' nuevas'}</small></a>`; }).join('')}</div>` : '<p class="small mute" style="margin:8px 0 0">No hay historias nuevas desde tu última visita. Cuando la investigación diaria registre hallazgos, aparecerán aquí por sección.</p>'}</section>`;
+}
+function dateChips(sel) { return pubDates().map(([d, c]) => { const x = pd(d); return `<a class="dchip" href="#fecha-${d}" ${d === sel ? 'aria-current="true"' : ''} aria-label="${esc(fdl(d))}: ${c} ${c === 1 ? 'historia' : 'historias'}"><small>${esc(fd(d, { weekday: 'short' }))}</small><span class="dd">${x.getDate()}</span><small>${esc(fd(d, { month: 'short', year: '2-digit' }))}</small><span class="c">${c}</span></a>`; }).join(''); }
+function dateBlock(sel) {
+  if (!pubDates().length) return '';
+  return `<section class="sec" aria-labelledby="h-dates" style="margin-top:28px"><div class="sh"><div><h2 id="h-dates">Por fecha de publicación</h2><p>Elige un día para ver lo que se publicó ese día. La fecha es la de la fuente, no la de detección.</p></div><div class="carnav"><button class="ibtn" data-car="dstrip" data-dir="-1" aria-label="Fechas más recientes">‹</button><button class="ibtn" data-car="dstrip" data-dir="1" aria-label="Fechas anteriores">›</button></div></div><div class="dates" id="dstrip">${dateChips(sel)}</div></section>`;
+}
+function dateView(d) {
+  const ds = pubDates(); if (!ds.length) return empty('Aún no hay historias con fecha de publicación.');
+  if (!d || !ds.some(x => x[0] === d)) d = ds[0][0];
+  const i = ds.findIndex(x => x[0] === d), newer = ds[i - 1]?.[0], older = ds[i + 1]?.[0];
+  const list = sorted(D('news').filter(n => pubDay(n) === d)), old = days(d, today()) > 30;
+  return `<div class="phead"><span class="chip" style="--c:var(--brand)"><i></i>Por fecha de publicación</span><div class="datenav" style="margin-top:8px">${older ? `<a class="btn" href="#fecha-${older}" aria-label="Fecha anterior: ${esc(fdl(older))}">‹ ${esc(fd(older, { day: 'numeric', month: 'short' }))}</a>` : '<span class="btn" aria-disabled="true" style="opacity:.4">‹</span>'}<h1 style="margin:0">${esc(fdl(d))}</h1>${newer ? `<a class="btn" href="#fecha-${newer}" aria-label="Fecha siguiente: ${esc(fdl(newer))}">${esc(fd(newer, { day: 'numeric', month: 'short' }))} ›</a>` : '<span class="btn" aria-disabled="true" style="opacity:.4">›</span>'}</div>
+  <p>${list.length} ${list.length === 1 ? 'historia publicada' : 'historias publicadas'} ese día.${old ? ' Es contenido de hace más de un mes: úsalo como antecedente, no como novedad.' : ''}</p></div>
+  <div class="dates">${dateChips(d)}</div>
+  <div class="grid3 sec" style="margin-top:12px">${list.map(n => card(n)).join('')}</div>`;
+}
+V.fechas = () => dateView('');
 
 /* ---------- editions ---------- */
 V.ediciones = () => {
@@ -107,13 +135,14 @@ function editionView(id) {
 function secList(k) { const N = D('news'); return k === 'oportunidades' ? N.filter(n => n.categoria === k || n.naturaleza === 'oportunidad') : k === 'tendencias' ? N.filter(n => n.categoria === k || n.naturaleza === 'tendencia') : N.filter(n => n.categoria === k); }
 function sectionView(k) {
   const c = CATS[k], all = secList(k), f = S.f[k] || { nat: '', lv: '' };
-  const list = sorted(all.filter(n => (!f.nat || n.naturaleza === f.nat) && (!f.lv || level(score(n)) === f.lv)));
+  const nwc = all.filter(n => isNew(n) && !isRead(n)).length;
+  const list = sorted(all.filter(n => (!f.nat || n.naturaleza === f.nat) && (!f.lv || level(score(n)) === f.lv) && (!f.nw || (isNew(n) && !isRead(n)))));
   const natOpts = [...new Set(all.map(n => n.naturaleza))], top = list[0], rest = list.slice(1);
   let extra = '';
   if (k === 'competencia') extra = `<div class="panel" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px"><span>Fichas de ${D('competitors').length} instituciones, líneas de tiempo y comparación.</span><a class="btn pri" href="#observatorio">Abrir el observatorio</a></div>`;
   if (k === 'reformas') extra = `<p class="mute small" style="margin-top:14px">Cada norma indica su estado: ${Object.values(NORMA).join(' · ')}. Un anuncio no es una norma.</p>`;
   return `<div class="phead"><span class="chip" style="--c:${c.c}"><i></i>Sección</span><h1>${esc(c.n)}</h1><p>${esc(c.d)}</p></div>${extra}
-  <div class="filters"><button class="fchip" data-sf="nat" data-k="${k}" data-v="" aria-pressed="${!f.nat}">Todo</button>${natOpts.map(x => `<button class="fchip" data-sf="nat" data-k="${k}" data-v="${x}" aria-pressed="${f.nat === x}">${esc(NAT[x] || x)}</button>`).join('')}
+  <div class="filters">${nwc || f.nw ? `<button class="fchip" data-sf="nw" data-k="${k}" data-v="${f.nw ? '' : '1'}" aria-pressed="${!!f.nw}">Solo nuevas (${nwc})</button>` : ''}<button class="fchip" data-sf="nat" data-k="${k}" data-v="" aria-pressed="${!f.nat}">Todo</button>${natOpts.map(x => `<button class="fchip" data-sf="nat" data-k="${k}" data-v="${x}" aria-pressed="${f.nat === x}">${esc(NAT[x] || x)}</button>`).join('')}
    <label class="field" style="margin-left:auto"><span class="sr">Importancia</span><select data-sf="lv" data-k="${k}"><option value="">Toda importancia</option>${LV.map(([a, b]) => `<option value="${a}" ${f.lv === a ? 'selected' : ''}>${b}</option>`).join('')}</select></label></div>
   ${!top ? empty('Sin historias en esta sección con esos filtros.') : `<section class="hero" style="margin-top:8px">${media(top, { save: true })}<div>${badges(top)}<h2><a href="#nota-${esc(top.id)}">${esc(short(top))}</a></h2><p class="dek">${esc(dek(top))}</p>${metaLine(top)}</div></section>
   ${rest.length ? `<div class="grid3 sec">${rest.map(n => card(n)).join('')}</div>` : ''}`}
@@ -456,11 +485,13 @@ async function askNews(id, qq) {
 }
 
 /* ---------- popovers & search ---------- */
-function closePops() { $('#pops').innerHTML = ''; $('#pops').dataset.kind = ''; $$('[data-pop],#b-tools').forEach(b => b.setAttribute('aria-expanded', 'false')); }
+function closePops() { $('#pops').innerHTML = ''; $('#pops').dataset.kind = ''; $$('[data-pop],#b-tools,#b-news').forEach(b => b.setAttribute('aria-expanded', 'false')); }
 function openPop(kind, anchor) {
   const wasOpen = $('#pops').dataset.kind === kind; closePops(); if (wasOpen) return;
   $('#pops').dataset.kind = kind; const r = anchor.getBoundingClientRect(); let html = '';
   if (kind === 'explore') html = `<div class="pop menu" role="menu"><h4>Más secciones</h4>${EXPLORE.map(k => `<a href="#${k}" role="menuitem"><span class="mi">${illus(k, 'ico-' + k, { alt: '' })}</span><span><b>${esc(CATS[k].n)}</b><small>${esc(CATS[k].d)}</small></span></a>`).join('')}<h4>Todo</h4><a href="#archivo" role="menuitem"><span class="mi" style="background:var(--soft)"></span><span><b>Archivo</b><small>Todas las historias con filtros</small></span></a><a href="#ediciones" role="menuitem"><span class="mi" style="background:var(--soft)"></span><span><b>Ediciones</b><small>Biblioteca de portadas</small></span></a></div>`;
+  if (kind === 'news') { const nv = novedades(), ks = Object.keys(CATS).filter(k => arr(nv.by[k]).length).sort((a, b) => nv.by[b].length - nv.by[a].length);
+    html = `<div class="pop menu" role="menu"><h4>Novedades desde el ${fd(nv.since)}</h4>${ks.length ? ks.map(k => `<a href="#${k}" data-nwk="${k}" role="menuitem"><span class="mi" style="background:${CATS[k].c};color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px">${nv.by[k].length}</span><span><b>${esc(CATS[k].n)}</b><small>${nv.by[k].length === 1 ? '1 nueva' : nv.by[k].length + ' nuevas'} · ${esc(short(nv.by[k][0]).slice(0, 60))}</small></span></a>`).join('') + `<h4>Acciones</h4><button class="linkbtn" data-seennew role="menuitem" style="margin:4px 10px 8px">Marcar todas como vistas</button>` : '<p class="small mute" style="margin:6px 10px 10px">Sin historias nuevas. Estás al día.</p>'}<a href="#fechas" role="menuitem"><span class="mi" style="background:var(--soft)"></span><span><b>Por fecha de publicación</b><small>Navega día por día</small></span></a></div>`; }
   if (kind === 'tools') html = `<div class="pop menu" role="menu"><h4>Herramientas de inteligencia</h4>${TOOLS.map(([k, n, d]) => `<a href="#${k}" role="menuitem" ${route() === k ? 'aria-current="page"' : ''}><span class="mi" style="background:var(--soft);font-weight:800;color:var(--mor)">${esc(n[0])}</span><span><b>${esc(n)}</b><small>${esc(d)}</small></span></a>`).join('')}</div>`;
   if (kind === 'search') html = `<div class="pop searchbox" role="dialog" aria-label="Buscar"><label class="sr" for="sq">Buscar historias</label><input id="sq" type="search" placeholder="Buscar historias, instituciones, temas…" autocomplete="off"><div class="sres" id="sres"><p class="small mute" style="margin:8px">Escribe al menos 2 letras. Enter abre el archivo con la búsqueda.</p></div></div>`;
   $('#pops').innerHTML = html; const p = $('#pops .pop'), pw = p.offsetWidth;
@@ -483,6 +514,7 @@ function render() {
   else if (r.startsWith('nota-')) h = articleView(r.slice(5));
   else if (r.startsWith('edicion-')) h = editionView(r.slice(8));
   else if (r.startsWith('competidor-')) h = compView(r.slice(11));
+  else if (r.startsWith('fecha-')) h = dateView(r.slice(6));
   else h = (V[r] || V.inicio)();
   $('#main').innerHTML = `<div class="view">${h}</div>`;
   $('#progress').hidden = !r.startsWith('nota-');
@@ -511,9 +543,12 @@ window.addEventListener('scroll', () => {
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset.fb) { const [k, id] = t.dataset.fb.split('|'), d = document.createElement('div'); d.innerHTML = illus(k, id, { alt: t.alt }); t.replaceWith(d.firstElementChild); } }, true);
 function toggleList(key, id) { const L = S.prefs[key]; S.prefs[key] = L.includes(id) ? L.filter(x => x !== id) : [...L, id]; savePrefs(); return S.prefs[key].includes(id); }
 document.addEventListener('click', async e => {
-  const t = e.target.closest('button,a'); if (!e.target.closest('.pop') && !e.target.closest('[data-pop],#b-tools,#b-search')) closePops(); if (!t) return; const d = t.dataset;
+  const t = e.target.closest('button,a'); if (!e.target.closest('.pop') && !e.target.closest('[data-pop],#b-tools,#b-search,#b-news')) closePops(); if (!t) return; const d = t.dataset;
   if (d.pop) { openPop(d.pop, t); return; }
   if (t.id === 'b-tools') { openPop('tools', t); return; }
+  if (t.id === 'b-news') { openPop('news', t); return; }
+  if (d.nwk) { S.f[d.nwk] = { ...(S.f[d.nwk] || {}), nw: '1' }; closePops(); if (route() === d.nwk) { e.preventDefault(); render(); } return; }
+  if (d.seennew !== undefined) { const ids = novedades().L.map(n => n.id); S.prefs.seenNew = [...new Set([...arr(S.prefs.seenNew), ...ids])].slice(-2000); savePrefs(); closePops(); render(); toast(ids.length + ' novedades marcadas como vistas'); return; }
   if (t.id === 'b-search') { openPop('search', t); return; }
   if (t.id === 'b-theme') { const dark = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('ci-theme', dark ? 'dark' : 'light'); } catch { } renderChrome(); return; }
   if (d.fav) { e.preventDefault(); const on = toggleList('fav', d.fav); toast(on ? 'Guardada en tu biblioteca' : 'Quitada de guardados'); render(); return; }

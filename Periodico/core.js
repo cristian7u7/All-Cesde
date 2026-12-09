@@ -31,7 +31,7 @@ const DEF_CFG = { weights: DEF_W, thresholds: { critica: 90, alta: 75, media: 60
 /* ---------- state ---------- */
 const S = { db: null, user: null, uid: null, canWrite: null, canEdit: false, assets: null, mode: 'cargando',
   d: { news: [], competitors: [], sources: [], editions: [], runs: [], alerts: {}, notes: [], acciones: [], cfg: null }, got: {}, snap: null,
-  prefs: { read: [], fav: [], readAlerts: [], later: [], savedEds: [], history: {}, interests: { area: '', temas: [], categorias: [], competidores: [], territorios: [] }, lastVisit: '', prevVisit: '', fs: 18 },
+  prefs: { read: [], fav: [], readAlerts: [], later: [], savedEds: [], history: {}, interests: { area: '', temas: [], categorias: [], competidores: [], territorios: [] }, lastVisit: '', prevVisit: '', seenNew: [], fs: 18 },
   f: {}, chat: [], busy: false, ask: {} };
 const cfg = () => { const c = S.d.cfg || S.snap?.config || {}; return { ...DEF_CFG, ...c, weights: { ...DEF_W, ...(c.weights || {}) }, thresholds: { ...DEF_CFG.thresholds, ...(c.thresholds || {}) }, alertas: { ...DEF_CFG.alertas, ...(c.alertas || {}) }, brand: { ...DEF_CFG.brand, ...(c.brand || {}) } }; };
 const useDb = () => S.mode === 'db';
@@ -71,7 +71,11 @@ const mins = n => +n.tiempoLectura || Math.max(2, Math.round(String([n.resumen, 
 
 /* ---------- personal state ---------- */
 const isRead = n => S.prefs.read.includes(n.id), isFav = n => S.prefs.fav.includes(n.id), isLater = n => S.prefs.later.includes(n.id);
-function isNew(n) { const since = S.prefs.prevVisit || fmtShift(today(), -2); return String(n.fechaDeteccion || '') > since; }
+function newSince() { return S.prefs.prevVisit || fmtShift(today(), -2); }
+function isNew(n) { return String(n.fechaDeteccion || '') > newSince() && !arr(S.prefs.seenNew).includes(n.id); }
+function novedades() { const L = byDate(D('news').filter(n => isNew(n) && !isRead(n))), by = {}; for (const n of L) (by[n.categoria] = by[n.categoria] || []).push(n); return { L, by, since: newSince() }; }
+const pubDay = n => String(n.fechaPublicacion || '').slice(0, 10);
+function pubDates() { const m = {}; for (const n of D('news')) { const d = pubDay(n); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) m[d] = (m[d] || 0) + 1; } return Object.entries(m).sort((a, b) => b[0].localeCompare(a[0])); }
 function fmtShift(d, k) { const x = pd(d); x.setDate(x.getDate() + k); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; }
 
 /* ---------- editions (alcance estricto por newsIds) ---------- */
@@ -164,7 +168,7 @@ function mergePrefs(p) {
   if (!p) return; const P = S.prefs, u = (a, b) => [...new Set([...arr(a), ...arr(b)])];
   P.read = u(p.read, P.read).slice(-3000); P.readAlerts = u(p.readAlerts, P.readAlerts); P.fav = Array.isArray(p.fav) ? p.fav : P.fav; P.later = Array.isArray(p.later) ? p.later : P.later; P.savedEds = Array.isArray(p.savedEds) ? p.savedEds : P.savedEds;
   P.history = { ...(p.history || {}), ...P.history }; if (p.interests) P.interests = { ...P.interests, ...p.interests };
-  P.lastVisit = [P.lastVisit, p.lastVisit].sort().pop() || ''; P.prevVisit = P.prevVisit || p.prevVisit || ''; if (p.fs) P.fs = p.fs;
+  P.lastVisit = [P.lastVisit, p.lastVisit].sort().pop() || ''; P.prevVisit = P.prevVisit || p.prevVisit || ''; P.seenNew = [...new Set([...arr(P.seenNew), ...arr(p.seenNew)])].slice(-2000); if (p.fs) P.fs = p.fs;
 }
 function loadLocalPrefs() { try { mergePrefs(JSON.parse(localStorage.getItem('ci-prefs') || 'null')); } catch { } }
 let prefT = null, prefQ = Promise.resolve();

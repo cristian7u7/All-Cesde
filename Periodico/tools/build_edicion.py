@@ -566,11 +566,36 @@ editions = [
       ]),
 ]
 
+# --- Hallazgo agregado el 9 dic 2026 a pedido del usuario (verificado abriendo la fuente). Publicado en feb 2026: antecedente, no novedad.
+NID_APR = "n-20260224-aprendices-sena-reforma-laboral"
+news.append(dict(
+  id=NID_APR,
+  titular="Denuncian caída de contratos de aprendices SENA por cuenta de la reforma laboral",
+  subtitulo="La reforma subió el pago a los aprendices; la monetización de la cuota creció 68 % en 2025 y el SENA discute las cifras de contratación.",
+  resumen="Según una denuncia de la representante Catherine Juvinao recogida por El Colombiano, tras la reforma laboral las empresas contratan menos aprendices y prefieren pagar la monetización de la cuota: el recaudo pasó de $262.802 millones en 2024 a $440.455 millones en 2025. El SENA responde que en 2025 hubo 379.800 contratos de aprendizaje, el 103 % de la meta.",
+  categoria="reformas", naturaleza="regulatorio", estadoNorma="vigente", institucion="SENA · Congreso de la República",
+  territorio="Colombia", fechaEvento="2026-02-24", fechaPublicacion="2026-02-24", fechaDeteccion="2026-12-09",
+  fuente="El Colombiano", fuentes=[F("El Colombiano", "https://www.elcolombiano.com/negocios/reforma-laboral-aprendices-sena-caida-contratos-monetizacion-colombia-PL33832519", "Prensa", "2026-02-24")],
+  criterios=C(80, 55, 80, 45, 90, 30), confianza="media",
+  notaConfianza="Publicado el 24 de febrero de 2026: es un antecedente de hace nueve meses, no una novedad. Las cifras de contratación están en disputa: 342.384 contratos en 2025 según un derecho de petición (informe preliminar) frente a 379.800 según el cierre del SENA (SGVA). La caída de 13 % citada en la denuncia no tiene fuente identificada. No se leyeron los documentos originales del SENA ni del Senado.",
+  descripcion="La reforma laboral aprobada en junio de 2025 cambió el contrato de aprendizaje desde el 25 de junio de 2025: el aprendiz recibe el 75 % del salario mínimo en la fase lectiva ($1.313.178 en 2026) y el 100 % en la fase práctica ($1.750.905), frente al 50 % y 75 % anteriores, y tiene afiliación a salud, pensión, ARL, prima y vacaciones. El Ministerio del Trabajo sostiene que no se convierte en contrato laboral.\nLas empresas con más de 15 trabajadores deben vincular un aprendiz por cada 20 trabajadores o pagar la monetización (1,5 salarios mínimos al mes por aprendiz no vinculado, unos $2,63 millones en 2026). Académicos de la Javeriana y los Andes calculan que un aprendiz en fase práctica cuesta entre $2,6 y $2,8 millones al mes, casi lo mismo o más que monetizar.\nMonetización recaudada: $143.193 millones (2021), $170.473 millones (2022), $210.491 millones (2023), $262.802 millones (2024) y $440.455 millones (2025). Contratos de aprendizaje según el derecho de petición: 334.582 (2021), 358.939 (2022), 368.558 (2023), 392.056 (2024) y 342.384 (2025, preliminar).",
+  hechos=["La monetización de la cuota pasó de $262.802 millones (2024) a $440.455 millones (2025): +67,6 %.", "Desde el 25 de junio de 2025 el aprendiz recibe el 75 % del mínimo en fase lectiva y el 100 % en fase práctica.", "El SENA reporta 379.800 contratos de aprendizaje en 2025 (103 % de su meta)."],
+  hipotesis=["Si monetizar cuesta casi lo mismo que vincular, parte de las empresas aliadas de Cesde podría reducir los patrocinios de aprendices.", "Las empresas que sí vinculan buscarán aprendices que lleguen listos a la fase práctica, lo que favorece a instituciones con buena preparación y seguimiento."],
+  impactoCesde="Toca el modelo de Grupos Empresariales: los estudiantes patrocinados estudian con apoyo económico de la empresa, y ese apoyo se encareció con la reforma. Si una empresa ve que monetizar le sale igual o más barato, Cesde puede perder patrocinios. Pero también es un argumento comercial: Cesde puede ofrecer a las empresas aprendices mejor preparados, gestión administrativa del contrato y seguimiento, para que vincular valga más que pagar la cuota.",
+  oportunidades=["Propuesta para empresas aliadas: «vincular vale más que monetizar», con apoyo de Cesde en la gestión del contrato de aprendizaje.", "Calculadora de costo real del aprendiz frente a la monetización para la fuerza comercial."],
+  amenazas=["Menos patrocinios de empresas por el mayor costo del aprendiz.", "Cifras de contratación en disputa que pueden usarse para cuestionar el contrato de aprendizaje."],
+  acciones=["Comercial (Grupos Empresariales): revisar cuántas empresas aliadas redujeron o no renovaron cupos de aprendices desde junio de 2025.", "Comercial y Dirección: preparar escenarios de costo del aprendiz con el salario mínimo 2027 antes de la renovación de convenios."],
+  areas=["Comercial", "Dirección"], cifra="+68 %", cifraTexto="creció en 2025 la monetización de la cuota de aprendices (El Colombiano, feb 2026)", imagen=None,
+))
+
 runs = [dict(id="r-2026-12-04-inicial", inicio="2026-12-04T16:40:00Z", fin="2026-12-04T17:35:00Z", tipo="Inicial (manual, Claude Code con búsqueda web)", estado="completa con limitaciones",
   consultadas=["cesde.edu.co", "medellin.gov.co", "web.icetex.gov.co", "portafolio.co", "elcolombiano.com", "infobae.com", "minuto30.com", "lapatria.com", "publimetro.co", "antioquiaamanece.com", "universidad.edu.co", "impactotic.co", "ifmnoticias.com", "abceconomia.co", "cooperativa.cl", "llaveinformativa.com", "elespectador.com", "qhubomedellin.com", "cafepolitico.com.co"],
   noDisponibles=["presidencia.gov.co (sin contenido legible)", "sena.edu.co (sin contenido legible)", "teleantioquia.co (sin contenido legible)", "Meta Ad Library (sin acceso)", "Google Trends (sin acceso)", "LinkedIn (requiere sesión)", "SIET y SNIES (no consultados)"],
-  hallazgos=len(news), nuevos=len(news),
-  notas="Primera edición. Ventana: 28 oct – 4 dic 2026. Hallazgos verificados abriendo la fuente; las limitaciones quedan en cada ficha. Sin datos de inversión publicitaria de terceros.")]
+  hallazgos=len(news) - 1, nuevos=len(news) - 1,
+  notas="Primera edición. Ventana: 28 oct – 4 dic 2026. Hallazgos verificados abriendo la fuente; las limitaciones quedan en cada ficha. Sin datos de inversión publicitaria de terceros."),
+ dict(id="r-2026-12-09-manual", inicio="2026-12-09T15:00:00Z", fin="2026-12-09T15:10:00Z", tipo="Manual (enlace aportado por el usuario, verificado con Claude Code)", estado="completa",
+  consultadas=["elcolombiano.com"], noDisponibles=[], hallazgos=1, nuevos=1,
+  notas="Se agregó un antecedente publicado el 24 feb 2026 (reforma laboral y aprendices SENA). No es una novedad del periodo; se marca así en la ficha.")]
 
 
 # ---------------------------------------------------------------------------
@@ -625,6 +650,9 @@ EDITORIAL = {
    datosDestacados=[D("26", "programas 100 % virtuales"), D("12.023+", "estudiantes en 2025-2")]),
  "n-20261124-sena-banco-instructores": dict(titularCorto="El SENA abre 20.000 plazas para instructores", bajadaEditorial="El SENA también compite por los docentes. La preselección va hasta el 20 de diciembre.",
    datosDestacados=[D("20.000+", "plazas en el Banco de Instructores"), D("20 dic", "cierre de la preselección")]),
+ "n-20260224-aprendices-sena-reforma-laboral": dict(titularCorto="Contratar un aprendiz ya cuesta casi lo mismo que pagar la cuota", bajadaEditorial="Antecedente de febrero de 2026: la monetización creció 68 % en 2025. Es la conversación que tendrán las empresas aliadas al renovar convenios.",
+   datosDestacados=[D("$440.455 M", "monetización de la cuota en 2025"), D("75 % / 100 %", "del mínimo en fase lectiva / práctica"), D("1,5 SMLMV", "cuota mensual por aprendiz no vinculado")],
+   grafico=G("Monetización de la cuota de aprendices (miles de millones de pesos)", "miles de millones", [("2021", 143.2, "$143.193 M"), ("2022", 170.5, "$170.473 M"), ("2023", 210.5, "$210.491 M"), ("2024", 262.8, "$262.802 M"), ("2025", 440.5, "$440.455 M")], "El Colombiano, 24 feb 2026 (cifras oficiales al 31 dic 2025)", "Publicado en febrero de 2026.")),
  "n-20261203-wef-empleos-2032": dict(titularCorto="64 % de los trabajadores deberá recualificarse antes de 2032", bajadaEditorial="El WEF prevé más empleos creados que perdidos. Enfermería está entre las ocupaciones que más crecen.",
    datosDestacados=[D("+89 M", "empleos netos a 2032"), D("+8 M", "empleos en enfermería"), D("14 de 100", "trabajadores no recibirán la formación necesaria")],
    grafico=G("Empleos a 2032 según el WEF (millones)", "millones", [("Creados", 217, "217 M"), ("Destruidos", 128, "128 M")], "Cooperativa.cl (EFE), 3 dic 2026", "Cifras de la nota de EFE; no se leyó el informe original.")),
