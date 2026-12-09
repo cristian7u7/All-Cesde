@@ -1,50 +1,101 @@
-# Cesde Intelligence
+# Cesde Intelligence 2.0
 
-Periódico digital de inteligencia competitiva, educativa y de mercado para los equipos de Mercadeo, Comercial, Dirección e Innovación de Cesde.
+Revista digital de inteligencia estratégica para Mercadeo, Comercial, Dirección e Innovación de Cesde. *Inteligencia que provoca curiosidad.*
 
-- **Artefacto publicado:** https://claude.ai/artifact/NQRpqo2gvCnsCxYGQrfoAB (privado hasta que se comparta desde el menú Compartir de claude.ai)
-- **Edición inaugural:** viernes 4 de diciembre de 2026. Trae 18 hallazgos verificados (28 oct – 4 dic), 11 competidores y 46 fuentes.
+- **Artefacto:** https://claude.ai/artifact/NQRpqo2gvCnsCxYGQrfoAB (mismo identificador y misma base de datos de la versión 1; privado hasta que se comparta)
+- **Contenido:**
+  - 18 historias verificadas (28 oct – 4 dic 2026)
+  - 4 ediciones con portada propia: diaria, semanal, mensual y especial
+  - 11 competidores y 46 fuentes
+- **Versión 1:** respaldada en `respaldo-v1/` y en la etiqueta git `cesde-intelligence-v1`. El historial de versiones del artefacto también la conserva.
 
 ## Archivos
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Estructura y estilos. La retícula editorial está adaptada de la referencia de Pinterest (rediseño de la revista PRINT) y usa la paleta pública de cesde.edu.co. |
-| `app.js` | Toda la lógica: portada, secciones, artículo, observatorio, alertas, archivo, datos, fuentes, configuración, investigación y asistente. |
-| `data/edicion-inicial.json` | La edición inaugural empaquetada. Sirve de respaldo de solo lectura cuando la base compartida no está disponible y de formato de referencia para importar. |
-| `tools/build_edicion.py` | Genera ese JSON. Cada hallazgo lleva su fuente, fechas y nota de verificación. |
-| `PROMPT-COWORK.md` | Prompt para la investigación recurrente. |
-| `thumb.png` | Imagen de vista previa del artefacto. |
+| `index.html` | Estructura: barra superior, navegación y contenedores |
+| `styles.css` | Sistema visual completo: claro, oscuro y responsive |
+| `art.js` | Ilustraciones SVG originales y las 4 plantillas de portada |
+| `core.js` | Datos, memoria, calificación, alertas, imágenes, voz e IA |
+| `app.js` | Vistas, navegación y eventos |
+| `img/` | Imágenes empaquetadas (2 ilustraciones conceptuales generadas con IA) |
+| `data/edicion-inicial.json` | Edición empaquetada (respaldo de solo lectura y formato de importación) |
+| `tools/build_edicion.py` | Genera ese JSON con la capa editorial 2.0 |
+| `PROMPT-COWORK.md` | Prompt de investigación recurrente 2.0 |
+| `DISENO.md` | Sistema de diseño, plantillas de portada y modelo de datos |
+| `agente-y-memoria/` | Extractos del agente y la memoria, y copia de la base al 9 dic 2026 |
 
-## Guía breve de uso
+## Guía rápida
 
-1. **General y menú de secciones.** La barra de navegación tiene dos entradas. **General** es la página de inicio y reúne todo: arriba, la portada de la edición elegida (noticia principal, secundarias, breves, Radar del día, «Lo que Cesde debe saber», Movimientos de la competencia, En tendencia y Oportunidades para Cesde); debajo, «Todas las secciones», donde cada noticia aparece una vez en su sección, con atajos para saltar a cada bloque. **Secciones** despliega el menú con las 9 secciones del periódico (cada una con su descripción y número de noticias) y las herramientas (Alertas, Archivo, Datos, Fuentes, Asistente, Investigar ahora y Configuración). El botón muestra en qué sección estás; se cierra con Esc o al elegir una opción.
-2. **Artículo.** Clic en cualquier titular. La ficha trae las tres fechas (acontecimiento, publicación y detección), fuentes, hechos frente a hipótesis, el bloque «¿Qué significa esto para Cesde?», acciones recomendadas, la calificación desglosada y notas internas compartidas.
-3. **Calificación.** Importancia de 0 a 100 con los pesos 30/25/15/15/10/5, editables en Configuración. La confiabilidad (alta, media o baja) se muestra aparte. Una noticia crítica sin confirmación suficiente se marca «Por verificar».
-4. **Competencia.** Es el observatorio: filtros, comparación de hasta 3 instituciones, ficha por competidor, registro manual de cambios observables (con URL https obligatoria) y alta o edición de competidores.
-5. **Alertas.** Se genera una alerta por hallazgo, sin duplicados, cuando la importancia supera el umbral (75 por defecto). El estado (revisada, en seguimiento, resuelta) es del equipo; la lectura es personal. La campana del encabezado es el centro de notificaciones.
-6. **Archivo.** Búsqueda y filtros combinables: fecha, categoría, competidor, importancia, fuente, territorio, tipo de impacto, leídas, favoritos y edición. Exporta a CSV o JSON y permite navegar ediciones por fecha.
-7. **Datos.** Tablero secundario calculado en vivo con los registros: categorías, evolución, actividad de competidores, importancia, oportunidades y amenazas, alertas críticas y fuentes. Cada barra abre el archivo filtrado.
-8. **Asistente.** Responde preguntas con los registros del periódico y cita titular y fuente. No navega internet.
-9. **Configuración y Fuentes.** Insumos institucionales, pesos, umbrales, alertas, color de marca y el directorio editable de fuentes (agregar, activar, desactivar y eliminar).
-10. **Investigar ahora.** Muestra el estado real de la automatización, el prompt para ejecutar una investigación y la importación manual de resultados.
+1. **Inicio.** Primero la edición del día: saludo, título editorial y tiempo de lectura. Debajo vienen, en orden:
+   - Historia de portada
+   - Lo que no te puedes perder (sin repetir la portada)
+   - El mercado en 3 minutos (con lectura en voz alta)
+   - Radar competitivo
+   - Oportunidades para Cesde
+   - En tendencia
+   - Últimas ediciones
+   - Explorar por temas
+2. **Navegación.** La barra superior tiene Inicio, Para ti, Competencia, Mercado educativo, Tendencias, Empleabilidad, Marketing, Ediciones y Explorar (Estudiantes, Reformas, Innovación, Oportunidades, Archivo). El botón de cuadrícula abre las herramientas:
+   - Observatorio
+   - Oportunidades
+   - Alertas
+   - Mi biblioteca
+   - Asistente
+   - Datos
+   - Fuentes
+   - Investigación
+   - Configuración
+   - Archivo
+3. **Ediciones.** Biblioteca de portadas con filtros por tipo, fecha y tema, y una vista de tabla secundaria. Al abrir una edición se ven solo sus historias; lo posterior aparece en un bloque aparte.
+4. **Artículo.** Se lee en cuatro niveles: entiende, profundiza, qué significa para Cesde, evidencia y metodología. Además trae:
+   - Barra de progreso
+   - Guardar, Leer después y Copiar enlace
+   - Modo lectura y tamaño de texto
+   - Voz
+   - «Continuar donde quedaste»
+   - «Pregúntale a la noticia»
+   - «Convertir en oportunidad»
+   - Notas internas
+5. **Para ti.** Eliges área, categorías, competidores, temas y territorios. Cada recomendación dice por qué te la muestra, y las alertas urgentes aparecen siempre.
+6. **Mi biblioteca.** Guardados, Leer después, Continuar leyendo, Historial y Ediciones guardadas. Es privada para cada persona.
+7. **Oportunidades.** Banco de oportunidades y tablero de seguimiento: Por decidir, En marcha y Cerradas, cada una con historial.
+8. **Alertas.** Vigentes o históricas. Clases: urgente, movimiento competitivo, seguimiento y por verificar. El estado es compartido; la lectura es personal.
 
-## Estado real de automatizaciones e integraciones (4 dic 2026)
+## Estado real de capacidades (9 dic 2026)
 
-| Pieza | Estado |
+| Capacidad | Estado |
 |---|---|
-| Almacenamiento compartido | **Activo.** Base de datos del artefacto (capacidad `db`) con 80 documentos. Noticias, ediciones, competidores, fuentes, configuración, alertas, notas e historial quedan compartidos; favoritos y lecturas son privados por persona. |
-| Asistente | **Activo** donde el visor permite consultar a Claude (capacidad `sample`). Cada persona autoriza la primera consulta. |
-| Exportación | **Activa** (capacidad `downloads`). Si el visor no permite descargas, copia los datos al portapapeles. |
-| Investigación desde el artefacto | **No es posible.** El navegador bloquea cualquier conexión externa desde la página. El botón «Investigar ahora» lleva al prompt y a la importación; no simula una búsqueda. |
-| Tareas programadas (diaria 7:00, alertas cada 4 h, semanal lunes 8:00, mensual primer día hábil) | **No programadas.** Las tareas de Claude que tengan el conector de artefactos sí pueden escribir directamente en esta base (`db_write`), como se hizo con la edición inaugural. Falta crearlas con `PROMPT-COWORK.md`. |
-| Outlook, Teams, Microsoft 365, SharePoint y correo | **Sin conectar al artefacto.** El conector de Microsoft 365 existe en la cuenta, pero la página no lo usa. Opción viable: que la tarea programada envíe el resumen de cada edición por Outlook o Teams después de escribir en la base. Requiere aprobación. |
-| Meta Ad Library, Google Trends y LinkedIn | **Sin acceso** desde la investigación. No hay datos de inversión ni de alcance de terceros. |
+| Base compartida (`db`) | **Activa.** 81 documentos migrados a 2.0 sin perder campos. Colección nueva `acciones` |
+| Preferencias personales | **Activas** en `data/users/<id>/prefs` (privadas), con copia en el navegador |
+| Asistente y «Pregúntale a la noticia» (`sample`) | **Activo** donde el visor permite consultar a Claude. Usa solo los registros y no navega internet |
+| Descargas (`downloads`) | **Activas:** CSV, JSON y portadas en SVG. Si el visor no deja descargar, se copia al portapapeles |
+| Subida de imágenes (`assets`) | **Activa para editores.** Botones «Cambiar imagen» en artículos y portadas. Exige crédito, licencia y confirmación de derechos |
+| Lectura en voz alta | **Web Speech API del navegador:** reproducir, pausar, continuar, detener, velocidad y voz en español si hay. Si el visor no lo soporta, lo dice |
+| Imágenes | 2 ilustraciones conceptuales con IA (ElevenLabs, plan gratuito: el tope diario impidió generar las otras 11). El resto usa ilustraciones SVG originales. Las fotografías reales esperan imágenes con licencia |
+| Tareas programadas | **No programadas.** El prompt 2.0 está listo |
+| Outlook, Teams y SharePoint | Sin conectar |
+| Meta Ad Library, Google Trends y LinkedIn | Sin acceso |
+
+## Validación realizada
+
+- 21 vistas probadas en escritorio (1280 px) y celular (390 px): sin errores de JavaScript ni desbordes horizontales.
+- Funcionó en navegador:
+  - Búsqueda en vivo
+  - Menús Explorar y Herramientas
+  - Guardar y Leer después
+  - Acordeón de 3 minutos
+  - Gráfico del artículo
+  - Tamaño de texto
+  - Registro de posición de lectura
+  - Paneles de profundidad
+  - Biblioteca
+  - Recomendaciones de Para ti
+  - Bloque «Publicado después» en ediciones históricas
+  - Filtros del archivo
+  - Modo oscuro
+- La prueba local corre en modo solo lectura. En el visor de claude.ai no se probaron la escritura en la base (alertas, notas, oportunidades), la subida de imágenes ni el asistente.
 
 ## Insumos pendientes de Cesde
 
-Buyer personas, objetivos estratégicos de Mercadeo y Comercial, manual de identidad visual y la validación del listado de competidores (la clasificación directo o indirecto es una propuesta). El portafolio, las sedes, el calendario 2027-1 y la paleta se tomaron de cesde.edu.co el 4 de diciembre de 2026.
-
-## Referencia visual
-
-https://pin.it/2aoc21WNP: «Redesigning the Print Online Magazine». Se adaptaron el rótulo en grotesca negra, los titulares en serif condensada, las etiquetas de sección con contorno de color, la retícula de columnas desiguales con filetes finos, el bloque de llamado a la acción en color pleno y el pie negro de bordes redondeados. No hay fotografías autorizadas, así que cada noticia usa una infografía tipográfica con su dato clave.
+Buyer personas, objetivos de Mercadeo y Comercial, manual de identidad, fotografías con licencia y validación del listado de competidores.

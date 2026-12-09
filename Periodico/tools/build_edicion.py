@@ -572,7 +572,152 @@ runs = [dict(id="r-2026-12-04-inicial", inicio="2026-12-04T16:40:00Z", fin="2026
   hallazgos=len(news), nuevos=len(news),
   notas="Primera edición. Ventana: 28 oct – 4 dic 2026. Hallazgos verificados abriendo la fuente; las limitaciones quedan en cada ficha. Sin datos de inversión publicitaria de terceros.")]
 
-out = dict(version=1, generado="2026-12-04", news=news, competitors=competitors, sources=sources, editions=editions, runs=runs, config=config)
+
+# ---------------------------------------------------------------------------
+# Cesde Intelligence 2.0 · capa editorial y visual (campos nuevos, compatibles)
+# No cambia hechos ni fuentes: agrega presentación, datos destacados y recursos.
+# ---------------------------------------------------------------------------
+IA_CREDITO = "Ilustración conceptual generada con IA (ElevenLabs · gpt-image-2.5) para Cesde Intelligence"
+IA_LICENCIA = "Uso interno. Imagen conceptual: no documenta un lugar, una persona ni un hecho real."
+IMG = {
+ "campus": dict(imagen="img/campus.webp", imagenAlt="Pasillo soleado de un campus universitario con plantas, casilleros y aulas abiertas, sin personas", imagenCredito=IA_CREDITO, imagenFuente="Generada el 7 dic 2026", imagenLicencia=IA_LICENCIA, imagenTipo="ilustracion-ia", imagenEstado="generada",
+   imagenPrompt="Architectural photograph for a magazine: a bright empty corridor of a modern public technical university in Medellín, concrete and brick, tropical plants, morning sun, lockers and open classroom doors. No people, no text, no logos."),
+ "documentos": dict(imagen="img/documentos.webp", imagenAlt="Escritorio de madera con una pila de documentos en blanco, una pluma estilográfica y un sello", imagenCredito=IA_CREDITO, imagenFuente="Generada el 7 dic 2026", imagenLicencia=IA_LICENCIA, imagenTipo="ilustracion-ia", imagenEstado="generada",
+   imagenPrompt="Editorial still-life photograph: a wooden desk with blank official documents, a fountain pen and a round rubber stamp, soft window light. No people, no readable text, no logos."),
+}
+def propuesta(prompt):
+    return dict(imagen=None, imagenAlt="", imagenCredito="", imagenFuente="", imagenLicencia="", imagenTipo="ilustracion-svg", imagenEstado="propuesta", imagenPrompt=prompt)
+def D(valor, etiqueta): return dict(valor=valor, etiqueta=etiqueta)
+def G(titulo, unidad, series, fuente, nota=""):
+    return dict(tipo="barras", titulo=titulo, unidad=unidad, series=[dict(etiqueta=a, valor=b, texto=c) for a, b, c in series], fuente=fuente, nota=nota)
+
+EDITORIAL = {
+ "n-20261122-cupos-itm-pascual-colmayor": dict(titularCorto="13.000 cupos gratis compiten por el aspirante de Cesde", bajadaEditorial="ITM, Pascual Bravo y Colmayor cierran inscripciones el 6 y el 9 de diciembre. Cesde compite en tiempo e ingreso, no en precio.",
+   datosDestacados=[D("8.855", "cupos nuevos en el ITM"), D("62 %", "de los apoyos de Matrícula Cero ya entregados (67.285 de 108.000)"), D("9 dic", "cierre de inscripciones del ITM")],
+   grafico=G("Cupos de pregrado 2027-1 por institución", "cupos", [("ITM", 8855, "8.855"), ("Colmayor", 1950, "1.950"), ("Pascual Bravo", 1900, "más de 1.900")], "Alcaldía de Medellín, 22 nov 2026", "Pascual Bravo informa «más de 1.900» con posgrado incluido; Colmayor suma 190 cupos de posgrado aparte."), **IMG["campus"]),
+ "n-20261204-matricula-firme": dict(titularCorto="Matrícula FIRME: la gratuidad cambiaría de reglas", bajadaEditorial="Es un anuncio, no una norma: no hay requisitos, presupuesto ni transición. Para Cesde la ventana se abriría en 2027, no hoy.",
+   datosDestacados=[D("Ley 2307", "de 2023: la gratuidad es política de Estado"), D("67.285", "apoyos de Matrícula Cero en Medellín (programa municipal distinto)")], **IMG["documentos"]),
+ "n-20261117-sena-estrategia-dios": dict(titularCorto="El SENA se prepara para competir mejor en 2027", bajadaEditorial="La estrategia D.I.O.S. pone IA, datos y empresas en el centro: justo el terreno donde Cesde se diferencia.",
+   datosDestacados=[D("4", "ejes: digital, innovación, oferta y sostenibilidad"), D("2027–2030", "horizonte de la hoja de ruta")], **propuesta("Editorial photograph: an empty vocational training workshop with steel workbenches, neatly arranged tools, a laptop and a small CNC machine, warm morning light. No people, no text, no logos.")),
+ "n-20261126-sena-convocatoria-2027": dict(titularCorto="El SENA abrió cupos gratis: los no admitidos llegan en diciembre", bajadaEditorial="Las inscripciones cerraron el 2 de diciembre y las clases empiezan en enero. Cesde arranca el 15 de febrero.",
+   datosDestacados=[D("1.125", "cupos en Caldas, un ejemplo regional"), D("15 feb", "inicio de Cohorte 2 y Fast-track en Cesde")], **propuesta("Editorial still-life: an enrollment form, a pen and a smartphone with a dark screen on a classroom desk, soft light. No people, no readable text, no logos.")),
+ "n-20261119-becas-jovenes-palante": dict(titularCorto="3.000 becas para técnicos laborales fuera del Valle de Aburrá", bajadaEditorial="Matrícula completa y hasta $530.000 de apoyo. Rionegro y Apartadó, sedes de Cesde, están en municipios elegibles.",
+   datosDestacados=[D("$530.000", "apoyo económico máximo por becario"), D("160", "programas en 60 municipios"), D("6.128", "matriculados en la segunda convocatoria")],
+   grafico=G("Matriculados por convocatoria de Becas Jóvenes Pa'Lante", "jóvenes", [("1.ª convocatoria", 5100, "5.100"), ("2.ª convocatoria", 6128, "6.128")], "El Colombiano, 19 nov 2026"),
+   **propuesta("Landscape photograph: a small Andean town in Antioquia, white houses with colorful doors, green mountains, a modest school with an open gate, soft light. No people, no text, no logos.")),
+ "n-20261103-icetex-credito-etdh-2027": dict(titularCorto="Crédito ICETEX para técnicos: paga el 70 % al certificarte", bajadaEditorial="La convocatoria 2027-1 abrió con 15.000 cupos y una línea para formación para el trabajo. Falta confirmar sus condiciones en el portal oficial.",
+   datosDestacados=[D("15.000", "créditos nuevos en 2027-1"), D("25.000", "meta de créditos en 2027"), D("95.000", "beneficiarios pueden renovar")], **propuesta("Editorial still-life: an open notebook, a simple calculator and small stacks of coins of increasing height on a wooden table, window light. No people, no readable text, no logos.")),
+ "n-20261127-cesde-informe-empleabilidad": dict(titularCorto="6 de cada 10 egresados de Cesde ya trabajan", bajadaEditorial="Es el mejor dato de la temporada, siempre que salga con su metodología: no es comparable sin más con el 85 % de 2022.",
+   datosDestacados=[D("6 de 10", "egresados con empleo (Informe 2025)"), D("66 %", "de becarios Cesde–Comfama con empleo en su primer año"), D("420+", "empresas aliadas en Grupos Empresariales")], **propuesta("Editorial still-life: tools of different trades hanging on wooden hooks — a safety helmet, a stethoscope, a chef apron, headphones — warm light. No people, no text, no logos.")),
+ "n-20261204-mensajes-captacion-2027": dict(titularCorto="«Gratis» domina la captación; Cesde juega con empleo e ingreso", bajadaEditorial="La oferta pública habla de costo cero. El diferencial de Cesde es estudiar con apoyo de hasta un salario mínimo y terminar en un año.",
+   datosDestacados=[D("hasta 1 SMMLV", "apoyo mensual en Grupos Empresariales"), D("1.200+", "oportunidades de patrocinio publicadas por Cesde")], **propuesta("Editorial still-life: a vintage megaphone on a pastel desk among blank flyers and a phone with a dark screen, soft daylight. No people, no readable text, no logos.")),
+ "n-20261130-dane-desempleo-octubre": dict(titularCorto="El desempleo sube a 8,4 %; Medellín resiste con 7,4 %", bajadaEditorial="El país tiene 325.000 ocupados menos que hace un año. Medellín comparte con Bogotá la tasa más baja.",
+   datosDestacados=[D("8,4 %", "desempleo nacional en octubre"), D("7,4 %", "Medellín, trimestre agosto–octubre"), D("325.000", "ocupados menos en un año")],
+   grafico=G("Desempleo nacional mensual (%)", "%", [("Oct 2025", 8.2, "8,2 %"), ("Sep 2026", 8.0, "8,0 %"), ("Oct 2026", 8.4, "8,4 %")], "DANE vía Portafolio y Minuto30, 30 nov 2026", "Tasas mensuales nacionales. Medellín se mide en trimestre móvil y no se compara en esta gráfica.")),
+ "n-20261127-salario-minimo-2027": dict(titularCorto="Salario mínimo 2027: el 10 de diciembre llegan las propuestas", bajadaEditorial="La cifra que salga mueve el costo de cada aprendiz y el apoyo de Grupos Empresariales.",
+   datosDestacados=[D("$1.750.905", "salario mínimo 2026, sin auxilio de transporte"), D("23 %", "alza decretada el año anterior"), D("10 dic", "propuestas de trabajadores y empresarios")]),
+ "n-20261028-alianza-formacion-dual": dict(titularCorto="40.000 estudiantes en formación dual: Cesde está dentro", bajadaEditorial="La alianza la lidera el ITM. Cesde debe llegar con casos medibles, como el del Metro de Medellín.",
+   datosDestacados=[D("40.000", "estudiantes: meta de la alianza"), D("61 %", "de empleadores no encuentra el talento que necesita"), D("33", "organizaciones en la alianza")], **propuesta("Editorial photograph: two safety helmets and a tablet on a clean factory workbench next to a training manual, warm light. No people, no text, no logos.")),
+ "n-20261102-jovenes-ni-estudian-ni-trabajan": dict(titularCorto="330.000 jóvenes de Antioquia, sin estudio ni empleo", bajadaEditorial="Uno de cada cuatro jóvenes está por fuera. Necesitan formación corta y con ingreso.",
+   datosDestacados=[D("21,9 %", "de los jóvenes de 15 a 28 años"), D("45,59 %", "pasa de inmediato a la educación superior en Antioquia")],
+   grafico=G("Tránsito inmediato a la educación superior (%)", "%", [("Antioquia", 45.59, "45,59 %"), ("Colombia", 47.91, "47,91 %")], "Alcaldía de Medellín, 28 oct 2026")),
+ "n-20261120-iudigital-2027-1": dict(titularCorto="IU Digital: 26 programas virtuales para 2027-1", bajadaEditorial="La referencia de la oferta a distancia en Antioquia es pública y virtual. Publica admitidos el 18 de diciembre.",
+   datosDestacados=[D("26", "programas 100 % virtuales"), D("12.023+", "estudiantes en 2025-2")]),
+ "n-20261124-sena-banco-instructores": dict(titularCorto="El SENA abre 20.000 plazas para instructores", bajadaEditorial="El SENA también compite por los docentes. La preselección va hasta el 20 de diciembre.",
+   datosDestacados=[D("20.000+", "plazas en el Banco de Instructores"), D("20 dic", "cierre de la preselección")]),
+ "n-20261203-wef-empleos-2032": dict(titularCorto="64 % de los trabajadores deberá recualificarse antes de 2032", bajadaEditorial="El WEF prevé más empleos creados que perdidos. Enfermería está entre las ocupaciones que más crecen.",
+   datosDestacados=[D("+89 M", "empleos netos a 2032"), D("+8 M", "empleos en enfermería"), D("14 de 100", "trabajadores no recibirán la formación necesaria")],
+   grafico=G("Empleos a 2032 según el WEF (millones)", "millones", [("Creados", 217, "217 M"), ("Destruidos", 128, "128 M")], "Cooperativa.cl (EFE), 3 dic 2026", "Cifras de la nota de EFE; no se leyó el informe original.")),
+ "n-20261106-medellin-empresas-ia": dict(titularCorto="El 81 % de las empresas de Medellín usará IA en tres años", bajadaEditorial="El 60 % forma a sus equipos en nivel básico o técnico: el nivel de Cesde.",
+   datosDestacados=[D("81 %", "planea usar IA"), D("38 %", "ya usa IA o analítica avanzada"), D("60 %", "capacita en nivel básico o técnico")],
+   grafico=G("Empresas de Medellín frente a la IA (%)", "%", [("Planea usar IA", 81, "81 %"), ("Capacita en nivel básico o técnico", 60, "60 %"), ("Necesita personal avanzado", 45, "45 %"), ("Ya usa IA", 38, "38 %")], "IFM Noticias sobre informe de Ruta N y C4IR, 6 nov 2026", "Indicadores distintos de la misma encuesta; no suman 100.")),
+ "n-20261120-pulso-cti-startups": dict(titularCorto="Startups de Medellín: US$216 millones en 2026", bajadaEditorial="Más capital significa más demanda de perfiles técnicos de entrada.",
+   datosDestacados=[D("+38 %", "frente a todo 2025"), D("17.009", "empleos directos en startups")],
+   grafico=G("Capital captado por startups de Medellín (US$ millones)", "US$ M", [("2025 (año completo)", 157, "157"), ("2026 (parcial)", 216, "216")], "Impacto TIC sobre Pulso CTI 2026, 20 nov 2026", "La cifra de 2026 es parcial.")),
+ "n-20261118-explain-ia-medellin": dict(titularCorto="Medellín habló de la brecha de IA con NVIDIA, Google y MIT", bajadaEditorial="El 92 % de los empleados usa IA, pero solo el 0,2 % de las empresas está en nivel avanzado.",
+   datosDestacados=[D("92 %", "empleados que usan IA (EY)"), D("0,2 %", "empresas en nivel avanzado (Endeavor)")]),
+}
+DEFAULT_IMG = dict(imagen=None, imagenAlt="", imagenCredito="", imagenFuente="", imagenLicencia="", imagenTipo="ilustracion-svg", imagenEstado="sin-imagen", imagenPrompt="")
+def minutos(n):
+    txt = " ".join(str(n.get(k, "")) for k in ["resumen", "descripcion", "contexto", "antecedentes", "impactoCesde"]) + " " + " ".join(n.get("oportunidades", []) + n.get("amenazas", []) + n.get("acciones", []) + n.get("hechos", []) + n.get("hipotesis", []))
+    return max(2, round(len(txt.split()) / 200))
+for n in news:
+    extra = EDITORIAL[n["id"]]
+    for k, v in {**DEFAULT_IMG, **extra}.items():
+        n[k] = v
+    n["tiempoLectura"] = minutos(n)
+    n.setdefault("grafico", None)
+    n["editorialVersion"] = 2
+assert all(len(n["titularCorto"]) <= 64 for n in news), [n["titularCorto"] for n in news if len(n["titularCorto"]) > 64]
+
+N = {k: k for k in EDITORIAL}
+def T(nid, queOcurrio, porQueImporta, queEvaluar): return dict(newsId=nid, queOcurrio=queOcurrio, porQueImporta=porQueImporta, queEvaluar=queEvaluar)
+def O(tipo, texto, nid, porque, siguiente): return dict(tipo=tipo, texto=texto, newsId=nid, porque=porque, siguiente=siguiente)
+EDS = {
+ "diaria-2026-12-04": dict(tituloEditorial="Diciembre se decide entre lo gratis y lo rápido", subtituloEditorial="13.000 cupos públicos, becas y un SENA que se transforma: así llega la competencia a la temporada 2027-1.", plantillaPortada="A",
+   portada="img/campus.webp", portadaAlt=IMG["campus"]["imagenAlt"], portadaCredito=IA_CREDITO, portadaFuente="Generada el 7 dic 2026", portadaLicencia=IA_LICENCIA,
+   temasDestacados=["Competencia", "Becas y crédito", "Reformas", "Empleabilidad"],
+   destacadosIds=["n-20261119-becas-jovenes-palante", "n-20261117-sena-estrategia-dios", "n-20261204-matricula-firme", "n-20261127-cesde-informe-empleabilidad", "n-20261204-mensajes-captacion-2027"],
+   tresMinutos=[
+    T("n-20261122-cupos-itm-pascual-colmayor", "ITM, Pascual Bravo y Colmayor abrieron cerca de 13.000 cupos para 2027-1, con matrícula de hasta 100 % cubierta.", "Es la competencia más directa por los jóvenes de Medellín y Bello justo en temporada de matrícula.", "Una campaña de segunda opción para no admitidos, con inicio el 15 de febrero."),
+    T("n-20261119-becas-jovenes-palante", "La Gobernación abrió 3.000 becas de técnico laboral con matrícula completa y hasta $530.000 de apoyo, fuera del Valle de Aburrá.", "Rionegro y Apartadó, sedes de Cesde, están en municipios elegibles.", "Confirmar si Cesde es institución oferente del programa."),
+    T("n-20261204-matricula-firme", "MinEducación anunció que la gratuidad en la educación superior pública dará paso a «Matrícula FIRME», con más peso en mérito y graduación.", "Si avanza, lo gratis dejaría de ser universal para estudiantes vulnerables.", "Seguir la mesa técnica y esperar el texto oficial antes de cambiar mensajes."),
+    T("n-20261127-cesde-informe-empleabilidad", "Cesde publicó que 6 de cada 10 egresados trabajan (Informe de Empleabilidad 2025).", "Es el argumento central frente a la oferta gratuita, pero se comparará con el 85 % de 2022.", "Publicar la metodología y segmentar el dato por modalidad."),
+   ],
+   oportunidadesEdicion=[
+    O("Captación", "Campaña «¿Tu cupo no salió? Empieza en febrero»", "n-20261122-cupos-itm-pascual-colmayor", "Las IES públicas y el SENA cierran inscripciones en diciembre; Cesde inicia el 15 de febrero.", "Mercadeo: pieza y segmentación Medellín y Bello antes del 9 de diciembre."),
+    O("Relacionamiento empresarial", "Llevar casos medibles a la alianza de formación dual", "n-20261028-alianza-formacion-dual", "La alianza busca 40.000 estudiantes y la lidera el ITM.", "Dirección: designar responsable y documentar el caso Metro de Medellín."),
+    O("Posicionamiento", "«Estudia y gana»: Grupos Empresariales como mensaje principal", "n-20261204-mensajes-captacion-2027", "Frente a «gratis», el diferencial de Cesde es el ingreso durante la formación.", "Mercadeo: prueba A/B frente a «6 de cada 10 trabajan»."),
+    O("Captación", "Becas Pa'Lante en Rionegro y Apartadó", "n-20261119-becas-jovenes-palante", "3.000 becas con matrícula completa en municipios elegibles donde Cesde tiene sede.", "Dirección: confirmar elegibilidad esta semana."),
+    O("Empleabilidad", "Publicar la empleabilidad por programa y modalidad", "n-20261127-cesde-informe-empleabilidad", "El 6 de cada 10 necesita contexto para no leerse como una caída.", "Dirección: nota metodológica en diciembre."),
+    O("Innovación", "Oferta corporativa de IA aplicada al cargo", "n-20261106-medellin-empresas-ia", "El 60 % de las empresas de Medellín capacita en IA a nivel básico o técnico.", "Comercial: piloto con tres empresas aliadas en el primer trimestre."),
+   ]),
+ "semanal-2026-11-30": dict(tituloEditorial="La semana en que el empleo se enfrió", subtituloEditorial="Desempleo de 8,4 %, el anuncio de Matrícula FIRME y el informe de empleabilidad de Cesde.", plantillaPortada="C",
+   dato="8,4 %", datoTexto="desempleo nacional en octubre de 2026 (DANE)", serie=[dict(etiqueta="Oct 2025", valor=8.2, texto="8,2 %"), dict(etiqueta="Sep 2026", valor=8.0, texto="8,0 %"), dict(etiqueta="Oct 2026", valor=8.4, texto="8,4 %")],
+   portada=None, portadaAlt="", portadaCredito="", portadaFuente="", portadaLicencia="",
+   temasDestacados=["Empleabilidad", "Reformas", "Marketing"],
+   destacadosIds=["n-20261127-cesde-informe-empleabilidad", "n-20261204-mensajes-captacion-2027", "n-20261127-salario-minimo-2027", "n-20261203-wef-empleos-2032"],
+   tresMinutos=[
+    T("n-20261130-dane-desempleo-octubre", "El desempleo nacional subió a 8,4 % en octubre; Medellín marcó 7,4 % en agosto–octubre.", "Un mercado laboral más débil presiona la promesa de empleabilidad.", "Ampliar la base de empresas que contratan egresados en 2027."),
+    T("n-20261204-matricula-firme", "MinEducación anunció Matrícula FIRME como reemplazo de la gratuidad.", "Podría cambiar quién accede gratis a la educación superior pública.", "Esperar reglas oficiales."),
+    T("n-20261127-salario-minimo-2027", "Las propuestas del salario mínimo 2027 se presentan el 10 de diciembre.", "Mueve el costo de cada aprendiz y el apoyo de Grupos Empresariales.", "Simular tres escenarios de alza para empresas aliadas."),
+   ], oportunidadesEdicion=[]),
+ "mensual-2026-11": dict(tituloEditorial="Noviembre, el mes de la oferta gratuita", subtituloEditorial="Crédito ICETEX, 3.000 becas, 13.000 cupos públicos y un SENA en transformación movieron el tablero.", plantillaPortada="B",
+   portada=None, portadaAlt="", portadaCredito="", portadaFuente="", portadaLicencia="",
+   temasDestacados=["Financiación", "Competencia", "Innovación", "Formación dual"],
+   destacadosIds=["n-20261119-becas-jovenes-palante", "n-20261103-icetex-credito-etdh-2027", "n-20261028-alianza-formacion-dual", "n-20261106-medellin-empresas-ia", "n-20261102-jovenes-ni-estudian-ni-trabajan"],
+   tresMinutos=[
+    T("n-20261117-sena-estrategia-dios", "El Gobierno lanzó la estrategia D.I.O.S. para modernizar el SENA entre 2027 y 2030.", "El SENA competirá con más IA y más empresas, el terreno de Cesde.", "Matriz trimestral de oferta SENA frente a Cesde."),
+    T("n-20261103-icetex-credito-etdh-2027", "El ICETEX reabrió crédito para 2027-1 con una línea para formación para el trabajo.", "Puede reducir la barrera de pago del Técnico Regular.", "Confirmar elegibilidad de los programas de Cesde."),
+    T("n-20261122-cupos-itm-pascual-colmayor", "Medellín abrió cerca de 13.000 cupos públicos para 2027-1.", "Competencia directa por el mismo aspirante.", "Campaña de segunda opción."),
+   ], oportunidadesEdicion=[]),
+}
+for e in editions:
+    e.update(EDS[e["id"]])
+especial_ids = ["n-20261122-cupos-itm-pascual-colmayor", "n-20261126-sena-convocatoria-2027", "n-20261120-iudigital-2027-1", "n-20261119-becas-jovenes-palante", "n-20261103-icetex-credito-etdh-2027", "n-20261204-matricula-firme", "n-20261204-mensajes-captacion-2027", "n-20261127-cesde-informe-empleabilidad", "n-20261102-jovenes-ni-estudian-ni-trabajan"]
+editions.append(dict(id="especial-2026-12-09-matriculas", tipo="especial", numero=1, fecha="2026-12-09", periodo="Selección curada de hallazgos ya registrados (28 oct – 4 dic 2026)",
+  newsIds=especial_ids, lead="n-20261122-cupos-itm-pascual-colmayor",
+  tituloEditorial="Temporada de matrículas 2027-1", subtituloEditorial="Todo lo que compite por el mismo aspirante entre diciembre y febrero, y dónde puede ganar Cesde.", plantillaPortada="D",
+  portada=None, portadaAlt="", portadaCredito="", portadaFuente="", portadaLicencia="",
+  temasDestacados=["Cupos públicos", "SENA", "Becas y crédito", "Mensajes de captación"],
+  destacadosIds=["n-20261126-sena-convocatoria-2027", "n-20261119-becas-jovenes-palante", "n-20261103-icetex-credito-etdh-2027", "n-20261204-mensajes-captacion-2027"],
+  sintesis=["Entre diciembre y febrero, el mismo aspirante recibe ofertas gratuitas del SENA, de las IES públicas de Medellín y de la Gobernación, más crédito del ICETEX. Esta edición especial no trae hallazgos nuevos: reúne los ya registrados que compiten por esa decisión.",
+            "El espacio de Cesde está en el calendario y el ingreso: la Cohorte 2 y el Fast-track empiezan el 15 de febrero, después de los resultados públicos, y Grupos Empresariales paga hasta un salario mínimo mientras se estudia."],
+  acciones=[dict(texto="Calendario de pauta amarrado a los cierres y resultados de la competencia: 6, 9 y 18 de diciembre.", areas=["Mercadeo"], plazo="Diciembre"),
+            dict(texto="Guion comercial para aspirantes que esperan resultados del SENA o de una IES pública.", areas=["Comercial"], plazo="Antes del 10 de diciembre", nota="n-20261126-sena-convocatoria-2027")],
+  tresMinutos=[
+    T("n-20261126-sena-convocatoria-2027", "El SENA cerró el 2 de diciembre las inscripciones de su primera convocatoria 2027; las clases empiezan en enero.", "Los no seleccionados ya decidieron estudiar un técnico.", "Pauta de recuperación del 10 de diciembre al 15 de enero."),
+    T("n-20261120-iudigital-2027-1", "La IU Digital publica admitidos el 18 de diciembre.", "Es el referente de la oferta virtual pública en Antioquia.", "Pieza para no admitidos con el técnico a distancia de Desarrollo de Software."),
+    T("n-20261103-icetex-credito-etdh-2027", "El ICETEX tiene una línea para formación para el trabajo: 30 % durante y 70 % al certificarse.", "Responde a la objeción de precio.", "Confirmar elegibilidad y sumarla a opciones de pago."),
+  ], oportunidadesEdicion=[]))
+for e in editions:
+    ids_ = [e.get("lead")] + e.get("destacadosIds", [])
+    e["tiempoLectura"] = sum(next(n["tiempoLectura"] for n in news if n["id"] == i) for i in ids_ if i)
+    e["editorialVersion"] = 2
+config["alertas"]["vigenciaDias"] = 30
+config["areas"] = ["Mercadeo", "Comercial", "Dirección", "Innovación", "Empleabilidad", "Comunicaciones"]
+
+out = dict(version=2, generado="2026-12-09", news=news, competitors=competitors, sources=sources, editions=editions, runs=runs, config=config)
 p = pathlib.Path(__file__).resolve().parent.parent / "data" / "edicion-inicial.json"
 p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 

@@ -1,33 +1,41 @@
-# Prompt de investigación recurrente · Cesde Intelligence
+# Prompt de investigación recurrente · Cesde Intelligence 2.0
 
-Pega este texto como instrucción de una tarea programada en Claude Cowork (o en una sesión de Claude Code) que tenga **búsqueda web** y el **conector de artefactos de Claude** (herramientas `db_list`, `db_get`, `db_write`). Zona horaria: America/Bogota.
+Pega este texto como instrucción de una tarea programada en Claude Cowork o en una sesión de Claude Code. La sesión necesita **búsqueda web** y el **conector de artefactos de Claude** (`db_list`, `db_get`, `db_write`). Zona horaria: America/Bogota. Es el mismo prompt que muestra la vista «Investigación» del artefacto.
 
-Frecuencias sugeridas:
-
-| Tarea | Cuándo | Qué cambia en el prompt |
+| Tarea | Cuándo | Cambio en el prompt |
 |---|---|---|
 | Investigación diaria (incluye competidores) | Todos los días, 7:00 a. m. | `TIPO = diaria` |
-| Verificación de alertas | Cada 4 horas, si la programación lo permite | `TIPO = verificacion`: solo revisa hallazgos con importancia ≥ 75 y fuentes oficiales |
+| Verificación de alertas | Cada 4 horas, si la programación lo permite | `TIPO = verificacion`: revisa solo hallazgos con importancia de 75 o más y fuentes oficiales |
 | Edición semanal | Lunes, 8:00 a. m. | `TIPO = semanal` |
 | Edición mensual | Primer día hábil del mes | `TIPO = mensual` |
+
+**Estado al 9 de diciembre de 2026:** ninguna tarea está programada. La página lo muestra así en «Investigación».
 
 ---
 
 ```
-Eres el equipo de investigación de CESDE INTELLIGENCE, el periódico interno de inteligencia competitiva, educativa y de mercado de Cesde (Medellín; educación para el trabajo y el desarrollo humano; filial de Comfama). TIPO = diaria.
-
+Eres el equipo de investigación de CESDE INTELLIGENCE 2.0, la revista interna de inteligencia de Cesde (Medellín; educación para el trabajo; filial de Comfama). TIPO = diaria. Zona horaria America/Bogota.
 Artefacto (slug): ad555142-e284-436f-8116-96ae6cc14a2c
 
-1. Lee con db_get/db_list: config/main, la colección sources (solo activa = true), competitors, runs y las noticias existentes (colección news).
-2. Toma como inicio de la ventana el campo fin de la última corrida exitosa en runs. Busca hallazgos publicados desde entonces en las fuentes activas y en búsqueda web, sobre: competencia (programas nuevos, sedes, precios, becas, financiación, modalidades, campañas, posicionamiento, alianzas, premios, eventos, nuevas instituciones), mercado educativo, estudiantes, empleabilidad, reformas y normatividad, marketing educativo e innovación. Alcance: Medellín, Antioquia y Colombia; lo internacional solo si tiene implicaciones para Cesde. Temas prioritarios: Técnico Regular, Grupos Empresariales, educación técnica, formación para el trabajo, empleabilidad, captación, relacionamiento empresarial.
-3. Verifica cada hallazgo abriendo la fuente. Registra por separado la fecha del acontecimiento, la de publicación y la de detección. No inventes noticias, fuentes, enlaces, cifras ni métricas de inversión, alcance o conversión de terceros. Distingue hechos de hipótesis. En reformas, distingue anuncio, proyecto, norma aprobada y norma vigente.
-4. Descarta duplicados: mismo enlace (sin parámetros) o mismo hecho ya registrado en news.
-5. Para cada hallazgo nuevo escribe news/<id> (id: n-AAAAMMDD-palabras-clave, solo ASCII) con: id, titular, subtitulo, resumen, categoria (competencia|mercado|tendencias|estudiantes|empleabilidad|reformas|marketing|innovacion|oportunidades), naturaleza (oportunidad|amenaza|tendencia|movimiento|regulatorio|general), institucion, competidorId (id de competitors si aplica), territorio, fechaEvento, fechaPublicacion, fechaDeteccion (AAAA-MM-DD), fuente, fuentes [{nombre,url,tipo,fecha}], estadoNorma (solo reformas), criterios {impacto, competitiva, comercial, urgencia, pertinencia, novedad} de 0 a 100, confianza (alta|media|baja), notaConfianza, contexto, descripcion, antecedentes, hechos[], hipotesis[], impactoCesde, oportunidades[], amenazas[], acciones[], areas[], cifra (dato corto para la portada), cifraTexto, imagen: null.
-6. «¿Qué significa esto para Cesde?» (impactoCesde) debe ser específico: nombra programas, sedes, cohortes, Grupos Empresariales, Técnico Regular, captación o empresas aliadas. Nada genérico.
-7. Si aparece un competidor nuevo, créalo en competitors/<c-nombre> con tipo directo o indirecto y solo datos públicos verificables.
-8. Crea o actualiza editions/<tipo>-<AAAA-MM-DD> con tipo, numero (el último del mismo tipo + 1), fecha, periodo, newsIds, lead (la noticia de mayor importancia), sintesis[] (3 o 4 párrafos para Dirección y Mercadeo) y acciones[{texto, areas, plazo, nota}].
-9. Actualiza el campo estado de cada fuente consultada en sources («Consultada <fecha>», «sin contenido legible» o «sin acceso»).
-10. Escribe runs/r-<AAAA-MM-DD>-<tipo> con inicio y fin (ISO UTC), tipo, estado (completa | completa con limitaciones | fallida), consultadas[], noDisponibles[], hallazgos, nuevos y notas. Si algo falló, dilo ahí. Nunca marques una corrida como completa si no lo fue.
-11. Usa db_write en lotes de hasta 50 operaciones y espera 2 segundos entre lotes. Para documentos que ya existen, lee su versión y pásala en ifVersion.
-12. Al final responde con: número de hallazgos nuevos, los tres más importantes con su enlace, y las fuentes que no se pudieron consultar.
+1. Lee con db_get/db_list: config/main, sources (activa = true), competitors, runs, editions y news.
+2. Ventana: desde el campo fin de la última corrida exitosa en runs. Busca hallazgos en fuentes activas y en la web sobre competencia, mercado educativo, estudiantes, empleabilidad, reformas, marketing e innovación. Alcance: Medellín, Antioquia, Colombia; lo internacional solo si afecta a Cesde.
+3. Verifica cada hallazgo abriendo la fuente. Separa fecha del acontecimiento, de publicación y de detección. No inventes noticias, fuentes, enlaces, cifras ni métricas de terceros. Distingue hechos, interpretaciones, hipótesis, proyecciones y recomendaciones. No hagas titulares sensacionalistas.
+4. Descarta duplicados (mismo enlace sin parámetros o mismo hecho).
+5. Escribe news/<id> (ASCII) con todos los campos de la versión 1 (titular, subtitulo, resumen, categoria, naturaleza, institucion, competidorId, territorio, fechaEvento, fechaPublicacion, fechaDeteccion, fuente, fuentes[{nombre,url,tipo,fecha}], estadoNorma, criterios{impacto,competitiva,comercial,urgencia,pertinencia,novedad} 0-100, confianza, notaConfianza, contexto, descripcion, antecedentes, hechos[], hipotesis[], impactoCesde, oportunidades[], amenazas[], acciones[], areas[], cifra, cifraTexto) y además los editoriales:
+   titularCorto (máx. 64 caracteres, preciso), bajadaEditorial (una frase), tiempoLectura (minutos), datosDestacados[{valor, etiqueta}] solo con cifras verificadas, grafico {tipo:"barras", titulo, unidad, series[{etiqueta, valor, texto}], fuente, nota} solo si las cifras son comparables (si no, null).
+   Imagen: imagen (ruta "img/…" o "/_blob/…" ya autorizada, o null), imagenAlt, imagenCredito, imagenFuente, imagenLicencia, imagenTipo (fotografia | recurso-institucional | ilustracion-ia | infografia | ilustracion-svg), imagenEstado (autorizada | generada | propuesta | sin-imagen) e imagenPrompt.
+   Si no tienes una imagen con licencia verificable, deja imagen en null, imagenEstado "propuesta" y escribe en imagenPrompt una ilustración conceptual sin personas, texto ni logos. Nunca afirmes que generaste o descargaste una imagen si no lo hiciste. Nunca uses una imagen de internet sin licencia clara.
+6. «Qué significa para Cesde» (impactoCesde) debe nombrar programas, sedes, cohortes, Grupos Empresariales, Técnico Regular, captación o empresas aliadas.
+7. Crea editions/<tipo>-<AAAA-MM-DD> con: tipo, numero, fecha, periodo, newsIds, lead, destacadosIds (3 a 5, sin repetir el lead), tituloEditorial, subtituloEditorial, temasDestacados (3 o 4), plantillaPortada (A fotográfica si hay imagen autorizada; C si la edición gira en torno a un dato con serie comparable, con dato, datoTexto y serie; B minimalista; D especial), portada/portadaAlt/portadaCredito/portadaFuente/portadaLicencia (o null), tiempoLectura, sintesis[] (3 o 4 párrafos), acciones[{texto,areas,plazo,nota}], tresMinutos[{newsId, queOcurrio, porQueImporta, queEvaluar}] (3 a 5) y oportunidadesEdicion[{tipo (Captación | Marketing | Desarrollo de programas | Relacionamiento empresarial | Posicionamiento | Innovación | Empleabilidad), texto, newsId, porque, siguiente}].
+   Una edición solo lista en newsIds los hallazgos de su periodo.
+8. Actualiza sources (estado) y escribe runs/r-<fecha>-<tipo> con inicio, fin (ISO UTC), tipo, estado (completa | completa con limitaciones | fallida), consultadas[], noDisponibles[], hallazgos, nuevos, notas.
+9. db_write en lotes de hasta 50 operaciones, 2 s entre lotes; ifVersion para documentos existentes.
+10. Responde con el número de hallazgos nuevos, los tres principales con enlace y las fuentes no disponibles.
 ```
+
+## Qué cambió frente a la versión 1
+
+- Ya no obliga a guardar `imagen: null`. Pide imagen solo si tiene licencia verificable y, si no, una propuesta de ilustración conceptual en `imagenPrompt`.
+- Cada noticia trae capa editorial: titular corto, bajada, tiempo de lectura, datos destacados y gráfico, este último solo con cifras comparables.
+- Cada edición trae título y subtítulo editoriales, plantilla de portada, temas, destacados sin repetir el lead, «El mercado en 3 minutos» y oportunidades tipificadas.
+- Las ediciones solo listan hallazgos de su periodo. La página muestra aparte lo publicado después.

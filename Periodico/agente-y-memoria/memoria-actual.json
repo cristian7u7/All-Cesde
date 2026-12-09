@@ -1,12 +1,12 @@
 {
  "artefacto": "ad555142-e284-436f-8116-96ae6cc14a2c",
- "exportado": "2026-12-09",
+ "exportado": "2026-12-09 (después de la migración 2.0)",
  "colecciones": {
   "news": [
    {
     "path": "news/n-20261028-alianza-formacion-dual",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:36:08.559214Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.787488Z",
     "data": {
      "acciones": [
       "Dirección: designar un responsable de Cesde ante la alianza y fijar metas propias para 2027.",
@@ -21,6 +21,7 @@
       "Comercial",
       "Innovación"
      ],
+     "bajadaEditorial": "La alianza la lidera el ITM. Cesde debe llegar con casos medibles, como el del Metro de Medellín.",
      "categoria": "oportunidades",
      "cifra": "40.000",
      "cifraTexto": "estudiantes en formación dual: meta de la alianza a la que se unió Cesde",
@@ -34,7 +35,22 @@
       "pertinencia": 95,
       "urgencia": 55
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "estudiantes: meta de la alianza",
+       "valor": "40.000"
+      },
+      {
+       "etiqueta": "de empleadores no encuentra el talento que necesita",
+       "valor": "61 %"
+      },
+      {
+       "etiqueta": "organizaciones en la alianza",
+       "valor": "33"
+      }
+     ],
      "descripcion": "Firmantes: Alcaldía de Medellín, Cámara de Comercio de Medellín para Antioquia, ITM y Proantioquia. Meta, según la Alcaldía: 40.000 estudiantes y 200 empresas coformadoras en seis años. La columna de Proantioquia habla de 33 organizaciones y metas de 300 empresas coformadoras, 200 tutores, 200 monitores y 80 % de empleabilidad.\nDiagnóstico citado: más de 330.000 jóvenes de Antioquia no estudian ni trabajan (21,9 % de 15 a 28 años); solo el 45,59 % de los egresados de media pasa de inmediato a educación superior, y el 61 % de los empleadores dice no encontrar el talento que necesita.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-10-28",
      "fechaPublicacion": "2026-11-02",
@@ -59,6 +75,7 @@
        "url": "https://cesde.edu.co/noticias/cesde-se-une-a-alianza-que-busca-formar-a-40-000-estudiantes-y-fortalecer-el-empleo-en-antioquia/"
       }
      ],
+     "grafico": null,
      "hechos": [
       "Alianza firmada a finales de octubre de 2026.",
       "Cesde anunció su adhesión el 30 de octubre.",
@@ -70,6 +87,13 @@
      ],
      "id": "n-20261028-alianza-formacion-dual",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "propuesta",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "Editorial photograph: two safety helmets and a tablet on a clean factory workbench next to a training manual, warm light. No people, no text, no logos.",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Es un escenario hecho a la medida de Cesde: formación con empresas y meta de empleabilidad. El riesgo es que el ITM, que lidera la alianza, se quede con el protagonismo. Cesde debe llegar con casos medibles (Metro de Medellín) y ofrecer programas listos para modalidad dual.",
      "institucion": "Alcaldía de Medellín · Cámara de Comercio · ITM · Proantioquia",
      "naturaleza": "oportunidad",
@@ -81,13 +105,15 @@
      "resumen": "La Alianza Territorial para el Cierre de Brechas de Talento Humano y la Formación Dual busca formar 40.000 estudiantes con empresas coformadoras. Cesde anunció su adhesión el 30 de octubre. Las metas publicadas difieren entre fuentes: 200 empresas en 6 años, según la Alcaldía, o 300 en el primer año, según Proantioquia.",
      "subtitulo": "Alcaldía, Cámara de Comercio, ITM y Proantioquia lideran la iniciativa. El 61 % de los empleadores dice no encontrar el talento que necesita.",
      "territorio": "Antioquia",
-     "titular": "Medellín firma la alianza de formación dual para 40.000 estudiantes; Cesde se suma"
+     "tiempoLectura": 2,
+     "titular": "Medellín firma la alianza de formación dual para 40.000 estudiantes; Cesde se suma",
+     "titularCorto": "40.000 estudiantes en formación dual: Cesde está dentro"
     }
    },
    {
     "path": "news/n-20261102-jovenes-ni-estudian-ni-trabajan",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:36:08.569673Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.794967Z",
     "data": {
      "acciones": [
       "Mercadeo: definir el buyer persona y pilotear una campaña en Bello y Medellín en enero.",
@@ -101,6 +127,7 @@
       "Mercadeo",
       "Comercial"
      ],
+     "bajadaEditorial": "Uno de cada cuatro jóvenes está por fuera. Necesitan formación corta y con ingreso.",
      "categoria": "estudiantes",
      "cifra": "330.000",
      "cifraTexto": "jóvenes de Antioquia no estudian ni trabajan (1 de cada 4)",
@@ -114,7 +141,18 @@
       "pertinencia": 90,
       "urgencia": 50
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "de los jóvenes de 15 a 28 años",
+       "valor": "21,9 %"
+      },
+      {
+       "etiqueta": "pasa de inmediato a la educación superior en Antioquia",
+       "valor": "45,59 %"
+      }
+     ],
      "descripcion": "Más de 330.000 jóvenes en Antioquia no estudian ni trabajan, uno de cada cuatro, según la columna de la presidenta ejecutiva de Proantioquia. La Alcaldía precisa que son el 21,9 % de la población de 15 a 28 años.\nTres de cada cuatro jóvenes colocados por el Servicio Público de Empleo en Antioquia llegan a vacantes que no exigen experiencia. Reemplazar a un trabajador puede costar hasta dos veces su salario anual.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-02",
      "fechaPublicacion": "2026-11-02",
@@ -133,6 +171,25 @@
        "url": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/la-alcaldia-de-medellin-se-une-con-empresas-y-academia-para-impulsar-el-talento-y-el-empleo-en-antioquia/"
       }
      ],
+     "grafico": {
+      "fuente": "Alcaldía de Medellín, 28 oct 2026",
+      "nota": "",
+      "series": [
+       {
+        "etiqueta": "Antioquia",
+        "texto": "45,59 %",
+        "valor": 45.59
+       },
+       {
+        "etiqueta": "Colombia",
+        "texto": "47,91 %",
+        "valor": 47.91
+       }
+      ],
+      "tipo": "barras",
+      "titulo": "Tránsito inmediato a la educación superior (%)",
+      "unidad": "%"
+     },
      "hechos": [
       "330.000 jóvenes de Antioquia no estudian ni trabajan.",
       "Tránsito inmediato a la educación superior: 45,59 %."
@@ -143,6 +200,13 @@
      ],
      "id": "n-20261102-jovenes-ni-estudian-ni-trabajan",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "sin-imagen",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Es el mercado no atendido más grande del territorio de Cesde y encaja con su oferta: técnico laboral corto, con empresa y con apoyo económico. Requiere otro tono y otros canales que el aspirante recién graduado de bachiller.",
      "institucion": "Proantioquia · Alcaldía de Medellín",
      "naturaleza": "tendencia",
@@ -153,13 +217,15 @@
      "resumen": "Proantioquia y la Alcaldía de Medellín cifran en más de 330.000 los jóvenes de 15 a 28 años de Antioquia que no estudian ni trabajan (21,9 %). Además, solo el 45,59 % de quienes terminan la media pasa de inmediato a la educación superior.",
      "subtitulo": "Tres de cada cuatro jóvenes que consiguen empleo por el Servicio Público de Empleo llegan a vacantes que no piden experiencia.",
      "territorio": "Antioquia",
-     "titular": "Uno de cada cuatro jóvenes de Antioquia no estudia ni trabaja: 330.000 posibles estudiantes sin ruta"
+     "tiempoLectura": 2,
+     "titular": "Uno de cada cuatro jóvenes de Antioquia no estudia ni trabaja: 330.000 posibles estudiantes sin ruta",
+     "titularCorto": "330.000 jóvenes de Antioquia, sin estudio ni empleo"
     }
    },
    {
     "path": "news/n-20261103-icetex-credito-etdh-2027",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:34:43.088613Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.746118Z",
     "data": {
      "acciones": [
       "Comercial: confirmar con el ICETEX las condiciones vigentes de la línea ETDH y la elegibilidad de los programas de Cesde.",
@@ -173,6 +239,7 @@
       "Comercial",
       "Mercadeo"
      ],
+     "bajadaEditorial": "La convocatoria 2027-1 abrió con 15.000 cupos y una línea para formación para el trabajo. Falta confirmar sus condiciones en el portal oficial.",
      "categoria": "mercado",
      "cifra": "30/70",
      "cifraTexto": "ICETEX formación para el trabajo: 30 % durante, 70 % al certificarse",
@@ -186,7 +253,22 @@
       "pertinencia": 90,
       "urgencia": 70
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "créditos nuevos en 2027-1",
+       "valor": "15.000"
+      },
+      {
+       "etiqueta": "meta de créditos en 2027",
+       "valor": "25.000"
+      },
+      {
+       "etiqueta": "beneficiarios pueden renovar",
+       "valor": "95.000"
+      }
+     ],
      "descripcion": "El ICETEX anunció el 29 de octubre de 2026 en Bucaramanga, con el vicepresidente José Manuel Restrepo, la convocatoria «Tu talento hace el milagro», abierta desde el 3 de noviembre.\nMeta: 15.000 nuevos beneficiarios en 2027-1 y 25.000 en el año. La línea Gente Milagro cobra IPC + 7 puntos, con 30 % pagado durante los estudios y 70 % después. Unos 95.000 beneficiarios pueden renovar hasta el 26 de febrero de 2027.\nSegún el Observatorio, la línea para formación para el trabajo replica el esquema: 30 % durante la formación y 70 % tras la certificación.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-03",
      "fechaPublicacion": "2026-11-03",
@@ -211,6 +293,7 @@
        "url": "https://www.portafolio.co/economia/gobierno/icetex-proyecta-entregar-25-000-creditos-educativos-en-2027-y-abrira-convocatoria-desde-el-3-de-noviembre-505488"
       }
      ],
+     "grafico": null,
      "hechos": [
       "Convocatoria 2027-1 abierta desde el 3 de noviembre de 2026.",
       "15.000 cupos nuevos en 2027-1; 25.000 en 2027.",
@@ -221,6 +304,13 @@
      ],
      "id": "n-20261103-icetex-credito-etdh-2027",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "propuesta",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "Editorial still-life: an open notebook, a simple calculator and small stacks of coins of increasing height on a wooden table, window light. No people, no readable text, no logos.",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Cesde ya ofrece crédito con Comfama, cesantías y pago en dos cuotas en Grupos Empresariales. Una línea ICETEX con 70 % pagadero después de certificarse añade un argumento de financiación que hoy no aparece en la página de opciones de pago.",
      "institucion": "ICETEX",
      "naturaleza": "oportunidad",
@@ -232,13 +322,15 @@
      "resumen": "El ICETEX abrió el 3 de noviembre su convocatoria 2027-1 con 15.000 nuevos beneficiarios y meta de 25.000 en el año. El Observatorio de la Universidad Colombiana reporta una línea para formación para el trabajo (ETDH) en la que el estudiante paga el 30 % durante la formación y el 70 % después de certificarse.",
      "subtitulo": "La convocatoria «Tu talento hace el milagro» abrió el 3 de noviembre con 15.000 cupos nuevos y una meta de 25.000 créditos en 2027.",
      "territorio": "Colombia",
-     "titular": "El ICETEX reabre crédito para 2027-1 e incluye formación para el trabajo: 30 % durante el programa y 70 % al certificarse"
+     "tiempoLectura": 2,
+     "titular": "El ICETEX reabre crédito para 2027-1 e incluye formación para el trabajo: 30 % durante el programa y 70 % al certificarse",
+     "titularCorto": "Crédito ICETEX para técnicos: paga el 70 % al certificarte"
     }
    },
    {
     "path": "news/n-20261106-medellin-empresas-ia",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:36:08.608199Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.827746Z",
     "data": {
      "acciones": [
       "Comercial (empresas): diseñar un paquete piloto de IA aplicada para tres empresas aliadas en el primer trimestre de 2027."
@@ -251,6 +343,7 @@
       "Comercial",
       "Innovación"
      ],
+     "bajadaEditorial": "El 60 % forma a sus equipos en nivel básico o técnico: el nivel de Cesde.",
      "categoria": "innovacion",
      "cifra": "81 %",
      "cifraTexto": "de las empresas de Medellín usará IA en tres años (Ruta N–C4IR)",
@@ -263,7 +356,22 @@
       "pertinencia": 85,
       "urgencia": 45
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "planea usar IA",
+       "valor": "81 %"
+      },
+      {
+       "etiqueta": "ya usa IA o analítica avanzada",
+       "valor": "38 %"
+      },
+      {
+       "etiqueta": "capacita en nivel básico o técnico",
+       "valor": "60 %"
+      }
+     ],
      "descripcion": "El 81 % de las empresas de Medellín planea integrar IA en los próximos tres años y el 38 % ya usa IA o analítica avanzada. Catorce instituciones de educación superior integran IA en sus programas.\nEl 60 % de las organizaciones capacita en nivel básico o técnico y el 45 % necesita personal avanzado. Hay 1.239 empleos directos en startups de IA.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-06",
      "fechaPublicacion": "2026-11-06",
@@ -276,6 +384,35 @@
        "url": "https://ifmnoticias.com/medellin/medellin-acelera-su-transformacion-digital-el-81por-ciento-de-las-empresas-adoptara-inteligencia-artificial-para-2029/"
       }
      ],
+     "grafico": {
+      "fuente": "IFM Noticias sobre informe de Ruta N y C4IR, 6 nov 2026",
+      "nota": "Indicadores distintos de la misma encuesta; no suman 100.",
+      "series": [
+       {
+        "etiqueta": "Planea usar IA",
+        "texto": "81 %",
+        "valor": 81
+       },
+       {
+        "etiqueta": "Capacita en nivel básico o técnico",
+        "texto": "60 %",
+        "valor": 60
+       },
+       {
+        "etiqueta": "Necesita personal avanzado",
+        "texto": "45 %",
+        "valor": 45
+       },
+       {
+        "etiqueta": "Ya usa IA",
+        "texto": "38 %",
+        "valor": 38
+       }
+      ],
+      "tipo": "barras",
+      "titulo": "Empresas de Medellín frente a la IA (%)",
+      "unidad": "%"
+     },
      "hechos": [
       "81 % de empresas planea usar IA en tres años.",
       "38 % ya usa IA o analítica avanzada.",
@@ -286,6 +423,13 @@
      ],
      "id": "n-20261106-medellin-empresas-ia",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "sin-imagen",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "El 60 % de las empresas forma en IA a nivel básico o técnico: ese es el nivel de Cesde. Es una puerta para vender formación a empresas y para respaldar con datos la promesa «IA en todos los programas».",
      "institucion": "Ruta N · C4IR",
      "naturaleza": "tendencia",
@@ -297,13 +441,15 @@
      "resumen": "Un informe de Ruta N y el C4IR indica que el 81 % de las empresas de Medellín incorporará IA en tres años y el 38 % ya usa IA o analítica avanzada. Catorce instituciones de educación superior integran IA en sus programas.",
      "subtitulo": "Estudio de Ruta N y el C4IR: 38 % ya la usa, 60 % capacita en nivel básico o técnico y 45 % necesita personal avanzado.",
      "territorio": "Medellín",
-     "titular": "El 81 % de las empresas de Medellín planea usar inteligencia artificial en los próximos tres años"
+     "tiempoLectura": 2,
+     "titular": "El 81 % de las empresas de Medellín planea usar inteligencia artificial en los próximos tres años",
+     "titularCorto": "El 81 % de las empresas de Medellín usará IA en tres años"
     }
    },
    {
     "path": "news/n-20261117-sena-estrategia-dios",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:34:43.031423Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.718052Z",
     "data": {
      "acciones": [
       "Innovación: crear una matriz de programas SENA Antioquia frente a Cesde y actualizarla cada trimestre.",
@@ -319,6 +465,7 @@
       "Comercial",
       "Innovación"
      ],
+     "bajadaEditorial": "La estrategia D.I.O.S. pone IA, datos y empresas en el centro: justo el terreno donde Cesde se diferencia.",
      "categoria": "competencia",
      "cifra": "2027–30",
      "cifraTexto": "horizonte de la estrategia D.I.O.S. para el SENA",
@@ -333,7 +480,18 @@
       "pertinencia": 85,
       "urgencia": 60
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "ejes: digital, innovación, oferta y sostenibilidad",
+       "valor": "4"
+      },
+      {
+       "etiqueta": "horizonte de la hoja de ruta",
+       "valor": "2027–2030"
+      }
+     ],
      "descripcion": "El 17 de noviembre de 2026 el presidente Abelardo de la Espriella presentó la estrategia D.I.O.S. (Digital, Innovación, Oferta y Sostenibilidad, según Presidencia; otros medios la expanden como Digitalización, Innovación, Oferta pertinente y Sostenibilidad).\nEl eje digital contempla nuevas herramientas de enseñanza y más formación en sistemas automatizados, análisis de datos e inteligencia artificial. Pidió a la dirección del SENA revisar qué programas dan resultados y cuáles deben actualizarse, y más participación de las empresas en la formación de aprendices.\nUn reporte menciona 34.140 millones de pesos para formación continua de 75.115 trabajadores. Café Político ubica la hoja de ruta en el periodo 2027-2030.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-17",
      "fechaPublicacion": "2026-11-17",
@@ -361,6 +519,7 @@
        "url": "https://cafepolitico.com.co/estrategia-dios-sena-abelardo-de-la-espriella/nacional/"
       }
      ],
+     "grafico": null,
      "hechos": [
       "Lanzamiento el 17 de noviembre de 2026.",
       "Cuatro ejes con énfasis en IA, datos y automatización.",
@@ -372,6 +531,13 @@
      ],
      "id": "n-20261117-sena-estrategia-dios",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "propuesta",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "Editorial photograph: an empty vocational training workshop with steel workbenches, neatly arranged tools, a laptop and a small CNC machine, warm morning light. No people, no text, no logos.",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "El SENA subirá la vara justo donde Cesde se diferencia: empleabilidad, empresas y tecnología. Si el SENA pone en el centro la IA y la participación empresarial, la promesa de Cesde de técnica con IA, inglés para el trabajo y patrocinio empresarial necesita pruebas visibles, como las cifras de empleabilidad y los casos de formación dual con el Metro de Medellín.",
      "institucion": "SENA · Presidencia de la República",
      "naturaleza": "movimiento",
@@ -383,13 +549,15 @@
      "resumen": "La Presidencia presentó en Barranquilla una hoja de ruta para modernizar el SENA con cuatro ejes: digital, innovación, oferta pertinente y sostenibilidad. Incluye revisar los contenidos académicos, más participación empresarial en la formación de aprendices y formación continua para trabajadores.",
      "subtitulo": "El presidente Abelardo de la Espriella pidió revisar qué programas dan resultados y acercar el SENA a las empresas, con énfasis en IA, datos y automatización.",
      "territorio": "Colombia",
-     "titular": "El Gobierno lanza la estrategia D.I.O.S. para transformar el SENA entre 2027 y 2030"
+     "tiempoLectura": 2,
+     "titular": "El Gobierno lanza la estrategia D.I.O.S. para transformar el SENA entre 2027 y 2030",
+     "titularCorto": "El SENA se prepara para competir mejor en 2027"
     }
    },
    {
     "path": "news/n-20261118-explain-ia-medellin",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:36:08.630803Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.846563Z",
     "data": {
      "acciones": [
       "Comunicaciones: incluir Expl-AI-n en el calendario de eventos 2027 con una propuesta de participación."
@@ -399,6 +567,7 @@
       "Innovación",
       "Mercadeo"
      ],
+     "bajadaEditorial": "El 92 % de los empleados usa IA, pero solo el 0,2 % de las empresas está en nivel avanzado.",
      "categoria": "innovacion",
      "cifra": "0,2 %",
      "cifraTexto": "de empresas colombianas en nivel avanzado de IA (Endeavor)",
@@ -411,7 +580,18 @@
       "pertinencia": 75,
       "urgencia": 30
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "empleados que usan IA (EY)",
+       "valor": "92 %"
+      },
+      {
+       "etiqueta": "empresas en nivel avanzado (Endeavor)",
+       "valor": "0,2 %"
+      }
+     ],
      "descripcion": "El evento se realizó el 25 y 26 de noviembre de 2026 en Plaza Mayor. Datos citados: según EY, el 92 % de los empleados en Colombia usa IA y el 34 % a diario. Según Endeavor (Colombia AI Pulse, 493 empresas), el 61 % ve la IA como prioridad, la madurez promedio es 45,6 sobre 100 y solo el 0,2 % está en nivel avanzado. El CONPES 4144 proyecta $479.000 millones de inversión pública hasta 2030.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-25",
      "fechaPublicacion": "2026-11-18",
@@ -424,6 +604,7 @@
        "url": "https://abceconomia.co/2026/11/18/inteligencia-artificial-medellin-expl-ai-n-2026/"
       }
      ],
+     "grafico": null,
      "hechos": [
       "Evento del 25 y 26 de noviembre en Plaza Mayor.",
       "61 % de empresas ve la IA como prioridad; 0,2 % en nivel avanzado."
@@ -433,6 +614,13 @@
      ],
      "id": "n-20261118-explain-ia-medellin",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "sin-imagen",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "La conversación de IA en Medellín la ocupan grandes marcas y universidades. Cesde puede posicionarse en el tramo que nadie ocupa: IA práctica para cargos técnicos y operativos.",
      "institucion": "Expl-AI-n",
      "naturaleza": "general",
@@ -442,13 +630,15 @@
      "resumen": "Expl-AI-n 2026 se realizó el 25 y 26 de noviembre en Plaza Mayor con expertos de Walmart, NVIDIA, Google y MIT. La agenda citó datos de EY (92 % de los empleados usa IA) y de Endeavor (madurez de IA de 45,6 sobre 100 en 493 empresas).",
      "subtitulo": "Datos citados: el 92 % de los empleados en Colombia usa IA, pero solo el 0,2 % de las empresas está en nivel avanzado.",
      "territorio": "Medellín",
-     "titular": "Expl-AI-n 2026 reunió en Medellín a NVIDIA, Google y MIT para hablar de la brecha de IA"
+     "tiempoLectura": 2,
+     "titular": "Expl-AI-n 2026 reunió en Medellín a NVIDIA, Google y MIT para hablar de la brecha de IA",
+     "titularCorto": "Medellín habló de la brecha de IA con NVIDIA, Google y MIT"
     }
    },
    {
     "path": "news/n-20261119-becas-jovenes-palante",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:34:43.058341Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.738102Z",
     "data": {
      "acciones": [
       "Dirección: confirmar esta semana la condición de Cesde como oferente del programa.",
@@ -463,6 +653,7 @@
       "Mercadeo",
       "Comercial"
      ],
+     "bajadaEditorial": "Matrícula completa y hasta $530.000 de apoyo. Rionegro y Apartadó, sedes de Cesde, están en municipios elegibles.",
      "categoria": "oportunidades",
      "cifra": "3.000",
      "cifraTexto": "becas de técnico laboral en Antioquia, con apoyo de hasta $530.000",
@@ -476,7 +667,22 @@
       "pertinencia": 90,
       "urgencia": 85
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "apoyo económico máximo por becario",
+       "valor": "$530.000"
+      },
+      {
+       "etiqueta": "programas en 60 municipios",
+       "valor": "160"
+      },
+      {
+       "etiqueta": "matriculados en la segunda convocatoria",
+       "valor": "6.128"
+      }
+     ],
      "descripcion": "La Gobernación invierte 6.000 millones de pesos en 160 programas de formación técnica laboral en 60 municipios. El beneficio cubre el 100 % de la matrícula y un apoyo económico de hasta $530.000.\nRequisitos: estratos 1, 2 o 3, grado noveno aprobado, registro en el Sisbén y no tener título técnico, tecnológico o profesional. No pueden aplicar residentes de Medellín, Bello, Envigado, Sabaneta, Itagüí y La Estrella.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-19",
      "fechaPublicacion": "2026-11-19",
@@ -494,6 +700,25 @@
        "url": "https://www.teleantioquia.co/estilo-de-vida/quiere-estudiar-gratis-en-antioquia-hay-3-000-becas-y-un-apoyo-economico-de-hasta-530-000-627773"
       }
      ],
+     "grafico": {
+      "fuente": "El Colombiano, 19 nov 2026",
+      "nota": "",
+      "series": [
+       {
+        "etiqueta": "1.ª convocatoria",
+        "texto": "5.100",
+        "valor": 5100
+       },
+       {
+        "etiqueta": "2.ª convocatoria",
+        "texto": "6.128",
+        "valor": 6128
+       }
+      ],
+      "tipo": "barras",
+      "titulo": "Matriculados por convocatoria de Becas Jóvenes Pa'Lante",
+      "unidad": "jóvenes"
+     },
      "hechos": [
       "160 programas en 60 municipios.",
       "100 % de la matrícula y apoyo de hasta $530.000.",
@@ -505,6 +730,13 @@
      ],
      "id": "n-20261119-becas-jovenes-palante",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "propuesta",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "Landscape photograph: a small Andean town in Antioquia, white houses with colorful doors, green mountains, a modest school with an open gate, soft light. No people, no text, no logos.",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Es dinero público para pagar técnicos laborales exactamente en los territorios donde Cesde tiene sedes fuera del área metropolitana: Rionegro (5 programas) y Apartadó (Seguridad Laboral y Comercio Internacional). Bello queda por fuera. Lo primero es confirmar si Cesde está en el banco de oferentes; si no, es una amenaza regional.",
      "institucion": "Gobernación de Antioquia",
      "naturaleza": "oportunidad",
@@ -516,13 +748,15 @@
      "resumen": "La Gobernación de Antioquia abrió una nueva convocatoria de Becas Jóvenes Pa'Lante: 160 programas de formación en 60 municipios, matrícula completa y apoyo económico de hasta $530.000, con una inversión de 6.000 millones de pesos. Pide estratos 1 a 3, grado noveno, Sisbén y no tener título técnico, tecnológico o profesional.",
      "subtitulo": "Becas Jóvenes Pa'Lante cubre el 100 % de la matrícula y da hasta $530.000 de apoyo. Excluye a residentes de Medellín, Bello, Envigado, Sabaneta, Itagüí y La Estrella.",
      "territorio": "Antioquia",
-     "titular": "La Gobernación abre 3.000 becas para técnicos laborales en 160 programas fuera del Valle de Aburrá"
+     "tiempoLectura": 2,
+     "titular": "La Gobernación abre 3.000 becas para técnicos laborales en 160 programas fuera del Valle de Aburrá",
+     "titularCorto": "3.000 becas para técnicos laborales fuera del Valle de Aburrá"
     }
    },
    {
     "path": "news/n-20261120-iudigital-2027-1",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:36:08.579146Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.801884Z",
     "data": {
      "acciones": [
       "Mercadeo: programar la pieza para no admitidos alrededor del 18 de diciembre.",
@@ -536,6 +770,7 @@
       "Mercadeo",
       "Innovación"
      ],
+     "bajadaEditorial": "La referencia de la oferta a distancia en Antioquia es pública y virtual. Publica admitidos el 18 de diciembre.",
      "categoria": "competencia",
      "cifra": "26",
      "cifraTexto": "programas 100 % virtuales de la IU Digital para 2027-1",
@@ -550,7 +785,18 @@
       "pertinencia": 65,
       "urgencia": 50
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "programas 100 % virtuales",
+       "valor": "26"
+      },
+      {
+       "etiqueta": "estudiantes en 2025-2",
+       "valor": "12.023+"
+      }
+     ],
      "descripcion": "La IU Digital de Antioquia, institución pública 100 % digital, abrió la preinscripción el 20 de octubre y la cerró el 20 de noviembre de 2026. Publicará admitidos el 18 de diciembre.\nOferta: 26 programas (6 tecnológicos, 12 profesionales, 7 especializaciones y 1 maestría). Reportó más de 12.023 estudiantes en el segundo semestre de 2025.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-20",
      "fechaPublicacion": "2026-11-19",
@@ -562,6 +808,7 @@
        "url": "https://www.llaveinformativa.com/queda-solo-un-dia-la-iu-digital-de-antioquia-inscripciones-hasta-el-20-de-noviembre-para-estudiar-una-carrera-profesional-o-tecnologica-en-2027/"
       }
      ],
+     "grafico": null,
      "hechos": [
       "Inscripciones 2027-1 cerradas el 20 nov.",
       "26 programas, 100 % virtuales.",
@@ -572,6 +819,13 @@
      ],
      "id": "n-20261120-iudigital-2027-1",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "sin-imagen",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Si Cesde crece en modalidad a distancia, su referente no es el SENA sino la IU Digital: pública, virtual y con títulos de educación superior. El diferencial de Cesde debe ser la duración corta, el acompañamiento humano y la conexión con empleo.",
      "institucion": "IU Digital de Antioquia",
      "naturaleza": "movimiento",
@@ -582,13 +836,15 @@
      "resumen": "La IU Digital de Antioquia tuvo inscripciones abiertas hasta el 20 de noviembre para 2027-1. Ofrece 26 programas: 6 tecnológicos, 12 profesionales, 7 especializaciones y 1 maestría, y reportó más de 12.023 estudiantes en 2025-2.",
      "subtitulo": "La institución pública digital ofrece seis tecnologías y doce profesionales, y publicará admitidos el 18 de diciembre. Compite con el nuevo Desarrollo de Software a distancia de Cesde.",
      "territorio": "Antioquia",
-     "titular": "IU Digital de Antioquia cerró inscripciones 2027-1 con 26 programas 100 % virtuales"
+     "tiempoLectura": 2,
+     "titular": "IU Digital de Antioquia cerró inscripciones 2027-1 con 26 programas 100 % virtuales",
+     "titularCorto": "IU Digital: 26 programas virtuales para 2027-1"
     }
    },
    {
     "path": "news/n-20261120-pulso-cti-startups",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:36:08.620955Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.837918Z",
     "data": {
      "acciones": [
       "Comercial (empresas): presentar Grupos Empresariales a la red de startups de Ruta N."
@@ -597,6 +853,7 @@
      "areas": [
       "Comercial"
      ],
+     "bajadaEditorial": "Más capital significa más demanda de perfiles técnicos de entrada.",
      "categoria": "innovacion",
      "cifra": "US$216 M",
      "cifraTexto": "captados por startups de Medellín en 2026",
@@ -609,7 +866,18 @@
       "pertinencia": 80,
       "urgencia": 30
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "frente a todo 2025",
+       "valor": "+38 %"
+      },
+      {
+       "etiqueta": "empleos directos en startups",
+       "valor": "17.009"
+      }
+     ],
      "descripcion": "Las startups recibieron US$216 millones en lo corrido de 2026, un 38 % más que en todo 2025 (US$157 millones en 29 rondas, el 17,5 % del capital del país). Hay 17.009 empleos directos en startups, 1.239 en IA, y un fondo de fondos de US$15 millones con Bancóldex.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-20",
      "fechaPublicacion": "2026-11-20",
@@ -622,6 +890,25 @@
        "url": "https://impactotic.co/innovacion/distrito-cti-de-medellin-pulso-2026/"
       }
      ],
+     "grafico": {
+      "fuente": "Impacto TIC sobre Pulso CTI 2026, 20 nov 2026",
+      "nota": "La cifra de 2026 es parcial.",
+      "series": [
+       {
+        "etiqueta": "2025 (año completo)",
+        "texto": "157",
+        "valor": 157
+       },
+       {
+        "etiqueta": "2026 (parcial)",
+        "texto": "216",
+        "valor": 216
+       }
+      ],
+      "tipo": "barras",
+      "titulo": "Capital captado por startups de Medellín (US$ millones)",
+      "unidad": "US$ M"
+     },
      "hechos": [
       "US$216 millones captados en 2026.",
       "17.009 empleos directos en startups."
@@ -631,6 +918,13 @@
      ],
      "id": "n-20261120-pulso-cti-startups",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "sin-imagen",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Más capital en startups significa más demanda de perfiles técnicos de entrada: soporte de sistemas, desarrollo de software junior y contenidos digitales, todos en el portafolio de Cesde en Medellín.",
      "institucion": "Ruta N",
      "naturaleza": "tendencia",
@@ -641,13 +935,15 @@
      "resumen": "Según Pulso CTI 2026, publicado por Ruta N, las startups del Distrito de Ciencia, Tecnología e Innovación recibieron US$216 millones en lo corrido de 2026, frente a US$157 millones en todo 2025.",
      "subtitulo": "Pulso CTI 2026 de Ruta N cuenta 17.009 empleos directos en startups, 1.239 de ellos en IA.",
      "territorio": "Medellín",
-     "titular": "Las startups de Medellín ya captaron US$216 millones en 2026, 38 % más que en todo 2025"
+     "tiempoLectura": 2,
+     "titular": "Las startups de Medellín ya captaron US$216 millones en 2026, 38 % más que en todo 2025",
+     "titularCorto": "Startups de Medellín: US$216 millones en 2026"
     }
    },
    {
     "path": "news/n-20261122-cupos-itm-pascual-colmayor",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:34:43.011102Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.700544Z",
     "data": {
      "acciones": [
       "Mercadeo: lanzar antes del 9 de diciembre la pieza «¿Tu cupo no salió? Empieza en febrero» con segmentación Medellín y Bello.",
@@ -664,6 +960,7 @@
       "Comercial",
       "Dirección"
      ],
+     "bajadaEditorial": "ITM, Pascual Bravo y Colmayor cierran inscripciones el 6 y el 9 de diciembre. Cesde compite en tiempo e ingreso, no en precio.",
      "categoria": "competencia",
      "cifra": "13.000",
      "cifraTexto": "cupos públicos para 2027-1 en ITM, Pascual Bravo y Colmayor",
@@ -678,7 +975,22 @@
       "pertinencia": 75,
       "urgencia": 85
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "cupos nuevos en el ITM",
+       "valor": "8.855"
+      },
+      {
+       "etiqueta": "de los apoyos de Matrícula Cero ya entregados (67.285 de 108.000)",
+       "valor": "62 %"
+      },
+      {
+       "etiqueta": "cierre de inscripciones del ITM",
+       "valor": "9 dic"
+      }
+     ],
      "descripcion": "El comunicado del 22 de noviembre de 2026 anuncia cerca de 13.000 cupos para el primer semestre de 2027: 8.855 cupos nuevos en el ITM, 1.950 de pregrado y 190 de posgrado en Colmayor y más de 1.900 en el Pascual Bravo.\nMatrícula Cero cubre hasta el 100 % de la liquidación. Según la Alcaldía se han entregado 67.285 apoyos de 108.000 proyectados (62 %).\nCierres de inscripción: Colmayor el 25 de noviembre (ya cerró), Pascual Bravo el 6 de diciembre e ITM el 9 de diciembre de 2026.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-22",
      "fechaPublicacion": "2026-11-22",
@@ -691,6 +1003,30 @@
        "url": "https://www.medellin.gov.co/es/?p=592829"
       }
      ],
+     "grafico": {
+      "fuente": "Alcaldía de Medellín, 22 nov 2026",
+      "nota": "Pascual Bravo informa «más de 1.900» con posgrado incluido; Colmayor suma 190 cupos de posgrado aparte.",
+      "series": [
+       {
+        "etiqueta": "ITM",
+        "texto": "8.855",
+        "valor": 8855
+       },
+       {
+        "etiqueta": "Colmayor",
+        "texto": "1.950",
+        "valor": 1950
+       },
+       {
+        "etiqueta": "Pascual Bravo",
+        "texto": "más de 1.900",
+        "valor": 1900
+       }
+      ],
+      "tipo": "barras",
+      "titulo": "Cupos de pregrado 2027-1 por institución",
+      "unidad": "cupos"
+     },
      "hechos": [
       "Cerca de 13.000 cupos para 2027-1 en ITM, Pascual Bravo y Colmayor.",
       "ITM: 8.855 cupos nuevos.",
@@ -702,7 +1038,14 @@
       "La gratuidad pública presiona a la baja la disposición a pagar en programas administrativos y de software, donde la oferta se cruza con la de Cesde."
      ],
      "id": "n-20261122-cupos-itm-pascual-colmayor",
-     "imagen": null,
+     "imagen": "img/campus.webp",
+     "imagenAlt": "Pasillo soleado de un campus universitario con plantas, casilleros y aulas abiertas, sin personas",
+     "imagenCredito": "Ilustración conceptual generada con IA (ElevenLabs · gpt-image-2.5) para Cesde Intelligence",
+     "imagenEstado": "generada",
+     "imagenFuente": "Generada el 7 dic 2026",
+     "imagenLicencia": "Uso interno. Imagen conceptual: no documenta un lugar, una persona ni un hecho real.",
+     "imagenPrompt": "Architectural photograph for a magazine: a bright empty corridor of a modern public technical university in Medellín, concrete and brick, tropical plants, morning sun, lockers and open classroom doors. No people, no text, no logos.",
+     "imagenTipo": "ilustracion-ia",
      "impactoCesde": "Es la competencia más directa de diciembre: los mismos jóvenes de Medellín y Bello eligen entre un cupo público gratuito y un técnico laboral de Cesde. Cesde no gana en precio, pero sí en tiempo: el Fast-track tarda un año y la Cohorte 2 del Técnico Regular empieza el 15 de febrero, cuando los resultados de admisión ya se conocen. También gana con Grupos Empresariales, que paga hasta un salario mínimo mientras se estudia, algo que un cupo gratuito no da.",
      "institucion": "ITM, Pascual Bravo y Colmayor (Alcaldía de Medellín, Sapiencia)",
      "naturaleza": "movimiento",
@@ -714,13 +1057,15 @@
      "resumen": "La Alcaldía de Medellín y Sapiencia anunciaron cerca de 13.000 cupos de primer semestre de 2027 en sus tres instituciones públicas: ITM 8.855, Colmayor 1.950 de pregrado y 190 de posgrado, Pascual Bravo más de 1.900. Matrícula Cero cubre hasta el 100 % de la matrícula.",
      "subtitulo": "Con Matrícula Cero cubriendo hasta el 100 % de la liquidación, la oferta pública cierra inscripciones el 6 y el 9 de diciembre, en plena temporada de matrícula de Cesde.",
      "territorio": "Medellín",
-     "titular": "ITM, Pascual Bravo y Colmayor abren cerca de 13.000 cupos gratuitos para 2027-1 en Medellín"
+     "tiempoLectura": 3,
+     "titular": "ITM, Pascual Bravo y Colmayor abren cerca de 13.000 cupos gratuitos para 2027-1 en Medellín",
+     "titularCorto": "13.000 cupos gratis compiten por el aspirante de Cesde"
     }
    },
    {
     "path": "news/n-20261124-sena-banco-instructores",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:36:08.588796Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.808547Z",
     "data": {
      "acciones": [
       "Talento Humano y Académico: identificar a los docentes críticos de las cohortes del 25 de enero y del 15 de febrero y confirmar su continuidad."
@@ -732,6 +1077,7 @@
       "Dirección",
       "Académico"
      ],
+     "bajadaEditorial": "El SENA también compite por los docentes. La preselección va hasta el 20 de diciembre.",
      "categoria": "competencia",
      "cifra": "20.000",
      "cifraTexto": "plazas en el Banco de Instructores SENA 2027",
@@ -745,7 +1091,18 @@
       "pertinencia": 60,
       "urgencia": 45
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "plazas en el Banco de Instructores",
+       "valor": "20.000+"
+      },
+      {
+       "etiqueta": "cierre de la preselección",
+       "valor": "20 dic"
+      }
+     ],
      "descripcion": "Inscripción del 23 al 30 de noviembre de 2026 en la sección de empleabilidad de sena.edu.co. Cada aspirante puede postularse a un solo perfil y a un solo centro. La verificación y preselección va del 4 al 20 de diciembre. Integrar el banco no equivale a contratación.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-23",
      "fechaPublicacion": "2026-11-24",
@@ -758,6 +1115,7 @@
        "url": "https://www.infobae.com/colombia/2026/11/24/el-sena-abrio-mas-de-20000-oportunidades-para-integrar-su-banco-de-instructores-de-2027-asi-puede-participar/"
       }
      ],
+     "grafico": null,
      "hechos": [
       "Más de 20.000 oportunidades.",
       "Preselección del 4 al 20 de diciembre."
@@ -767,6 +1125,13 @@
      ],
      "id": "n-20261124-sena-banco-instructores",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "sin-imagen",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "El SENA compite también por los docentes. En programas con perfiles escasos (Electromecánica, Enfermería, Desarrollo de Software), perder instructores en enero afecta el arranque de cohortes.",
      "institucion": "SENA",
      "naturaleza": "amenaza",
@@ -776,13 +1141,15 @@
      "resumen": "El SENA abrió del 23 al 30 de noviembre la inscripción a su Banco de Instructores 2027, con más de 20.000 oportunidades. La verificación y preselección va del 4 al 20 de diciembre de 2026.",
      "subtitulo": "La preselección corre del 4 al 20 de diciembre. Estar en el banco no garantiza contratación.",
      "territorio": "Colombia",
-     "titular": "El SENA abre más de 20.000 plazas para su Banco de Instructores 2027"
+     "tiempoLectura": 2,
+     "titular": "El SENA abre más de 20.000 plazas para su Banco de Instructores 2027",
+     "titularCorto": "El SENA abre 20.000 plazas para instructores"
     }
    },
    {
     "path": "news/n-20261126-sena-convocatoria-2027",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:34:43.044896Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.726878Z",
     "data": {
      "acciones": [
       "Mercadeo: activar pauta con palabras clave sobre resultados del SENA y Betowa del 10 de diciembre al 15 de enero.",
@@ -796,6 +1163,7 @@
       "Mercadeo",
       "Comercial"
      ],
+     "bajadaEditorial": "Las inscripciones cerraron el 2 de diciembre y las clases empiezan en enero. Cesde arranca el 15 de febrero.",
      "categoria": "competencia",
      "cifra": "Gratis",
      "cifraTexto": "SENA 2027-1: inscripción del 26 nov al 2 dic, clases en enero",
@@ -810,7 +1178,18 @@
       "pertinencia": 70,
       "urgencia": 80
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "cupos en Caldas, un ejemplo regional",
+       "valor": "1.125"
+      },
+      {
+       "etiqueta": "inicio de Cohorte 2 y Fast-track en Cesde",
+       "valor": "15 feb"
+      }
+     ],
      "descripcion": "Las inscripciones gratuitas se hicieron del 26 de noviembre al 2 de diciembre de 2026 en betowa.sena.edu.co. La oferta incluye programas tecnológicos, técnicos y de operario.\nLa Patria reporta 1.125 cupos en Caldas (Manizales, La Dorada, Chinchiná, Samaná y Viterbo). La formación empieza en enero de 2027.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-26",
      "fechaPublicacion": "2026-11-26",
@@ -828,6 +1207,7 @@
        "url": "https://www.sena.edu.co/sala-de-prensa/noticias/arauca-llego-el-momento-de-formarte-sena-abre-475-cupos-en-su-i-convocatoria-de-formacion-presencial-y-a-distancia-2027"
       }
      ],
+     "grafico": null,
      "hechos": [
       "Inscripciones del 26 nov al 2 dic de 2026.",
       "Formación gratuita con inicio en enero de 2027."
@@ -838,6 +1218,13 @@
      ],
      "id": "n-20261126-sena-convocatoria-2027",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "propuesta",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "Editorial still-life: an enrollment form, a pen and a smartphone with a dark screen on a classroom desk, soft light. No people, no readable text, no logos.",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Los jóvenes que no queden en el SENA en diciembre ya decidieron estudiar un técnico en 2027 y no tienen cupo. El Fast-track y la Cohorte 2 de Cesde empiezan el 15 de febrero, a tiempo para absorberlos.",
      "institucion": "SENA",
      "naturaleza": "movimiento",
@@ -849,13 +1236,15 @@
      "resumen": "El SENA abrió del 26 de noviembre al 2 de diciembre de 2026 las inscripciones de su I Convocatoria de formación presencial y a distancia 2027, en betowa.sena.edu.co. En Caldas, por ejemplo, ofreció 1.125 cupos. La formación empieza en enero de 2027.",
      "subtitulo": "La formación titulada (técnicos, tecnólogos y operarios) arranca en enero de 2027. Los resultados llegarán en plena temporada de matrículas de Cesde.",
      "territorio": "Colombia",
-     "titular": "El SENA abrió su primera convocatoria 2027 con inscripciones gratuitas hasta el 2 de diciembre"
+     "tiempoLectura": 2,
+     "titular": "El SENA abrió su primera convocatoria 2027 con inscripciones gratuitas hasta el 2 de diciembre",
+     "titularCorto": "El SENA abrió cupos gratis: los no admitidos llegan en diciembre"
     }
    },
    {
     "path": "news/n-20261127-cesde-informe-empleabilidad",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:34:43.104484Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.753807Z",
     "data": {
      "acciones": [
       "Dirección: preparar una nota metodológica pública del informe.",
@@ -869,6 +1258,7 @@
       "Dirección",
       "Mercadeo"
      ],
+     "bajadaEditorial": "Es el mejor dato de la temporada, siempre que salga con su metodología: no es comparable sin más con el 85 % de 2022.",
      "categoria": "empleabilidad",
      "cifra": "6 de 10",
      "cifraTexto": "egresados de Cesde ya trabajan (Informe 2025)",
@@ -882,7 +1272,22 @@
       "pertinencia": 90,
       "urgencia": 60
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "egresados con empleo (Informe 2025)",
+       "valor": "6 de 10"
+      },
+      {
+       "etiqueta": "de becarios Cesde–Comfama con empleo en su primer año",
+       "valor": "66 %"
+      },
+      {
+       "etiqueta": "empresas aliadas en Grupos Empresariales",
+       "valor": "420+"
+      }
+     ],
      "descripcion": "El 27 de noviembre de 2026 Cesde publicó su Informe de Empleabilidad 2025 con el titular «6 de cada 10 egresados de Cesde ya trabajan». La cifra se destaca en la home del sitio.\nEl 10 de junio de 2026 Cesde había informado que el 66 % de los becarios Cesde–Comfama se conectó con un empleo durante el primer año tras graduarse. En julio de 2023 comunicó que el 85 % de sus egresados encontró trabajo en 2022.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-27",
      "fechaPublicacion": "2026-11-27",
@@ -907,6 +1312,7 @@
        "url": "https://cesde.edu.co/noticias/66-de-los-estudiantes-de-las-becas-cesde-comfama-se-conecto-con-un-empleo-durante-el-primer-ano-despues-de-graduarse-hay-disponibles-mas-de-1-000-nuevas-becas/"
       }
      ],
+     "grafico": null,
      "hechos": [
       "Informe publicado el 27 nov 2026: 6 de cada 10 egresados trabajan.",
       "66 % de becarios Cesde–Comfama conectados con empleo (jun 2026).",
@@ -918,6 +1324,13 @@
      ],
      "id": "n-20261127-cesde-informe-empleabilidad",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "propuesta",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "Editorial still-life: tools of different trades hanging on wooden hooks — a safety helmet, a stethoscope, a chef apron, headphones — warm light. No people, no text, no logos.",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Es el activo de marketing más valioso del cierre de año, pero hay que blindarlo: el mercado verá un 60 % frente al 85 % que Cesde comunicó antes y al 80 % que promete la alianza dual. Mercadeo y Dirección deben poder explicar la metodología y segmentar el dato (por ejemplo, Grupos Empresariales frente a Técnico Regular) antes de que lo haga un tercero.",
      "institucion": "Cesde",
      "naturaleza": "oportunidad",
@@ -929,13 +1342,15 @@
      "resumen": "Cesde publicó el 27 de noviembre su Informe de Empleabilidad 2025, con el titular «6 de cada 10 egresados de Cesde ya trabajan». En junio había reportado que el 66 % de los becarios Cesde–Comfama se conectó con un empleo en su primer año.",
      "subtitulo": "La cifra encabeza ahora la home de cesde.edu.co. Es menor que el 85 % que Cesde comunicó para 2022 y que el 80 % que se fija como meta la alianza de formación dual.",
      "territorio": "Antioquia",
-     "titular": "Cesde publica su Informe de Empleabilidad 2025: 6 de cada 10 egresados ya trabajan"
+     "tiempoLectura": 2,
+     "titular": "Cesde publica su Informe de Empleabilidad 2025: 6 de cada 10 egresados ya trabajan",
+     "titularCorto": "6 de cada 10 egresados de Cesde ya trabajan"
     }
    },
    {
     "path": "news/n-20261127-salario-minimo-2027",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:36:08.548404Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.777832Z",
     "data": {
      "acciones": [
       "Comercial (empresas): simular el costo 2027 de un aprendiz con tres escenarios de alza y llevarlo a los aliados en enero.",
@@ -949,6 +1364,7 @@
       "Comercial",
       "Dirección"
      ],
+     "bajadaEditorial": "La cifra que salga mueve el costo de cada aprendiz y el apoyo de Grupos Empresariales.",
      "categoria": "reformas",
      "cifra": "10 dic",
      "cifraTexto": "presentación de propuestas del salario mínimo 2027",
@@ -962,7 +1378,22 @@
       "pertinencia": 60,
       "urgencia": 75
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "salario mínimo 2026, sin auxilio de transporte",
+       "valor": "$1.750.905"
+      },
+      {
+       "etiqueta": "alza decretada el año anterior",
+       "valor": "23 %"
+      },
+      {
+       "etiqueta": "propuestas de trabajadores y empresarios",
+       "valor": "10 dic"
+      }
+     ],
      "descripcion": "El Gobierno recibirá las propuestas el 10 de diciembre y busca un acuerdo a más tardar a mediados de mes. Si la Comisión de Concertación no llega a consenso, el Gobierno fija el aumento por decreto antes de que termine el año.\nLa ministra del Trabajo, Natalia López, dijo que el alza de 23 % del año pasado benefició a unos 2,9 millones de trabajadores. La mesa suma invitados como trabajadoras domésticas, recicladores y repartidores de plataformas.",
+     "editorialVersion": 2,
      "estadoNorma": "proyecto",
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-12-10",
@@ -982,6 +1413,7 @@
        "url": "https://www.infobae.com/colombia/2026/11/18/salario-minimo-del-2027-este-es-el-cronograma-de-las-negociaciones-entre-el-gobierno-los-gremios-y-las-centrales-obreras/"
       }
      ],
+     "grafico": null,
      "hechos": [
       "Propuestas: 10 de diciembre de 2026.",
       "Meta de acuerdo: mediados de diciembre.",
@@ -993,6 +1425,13 @@
      ],
      "id": "n-20261127-salario-minimo-2027",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "sin-imagen",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Afecta las dos puntas de Grupos Empresariales: el costo para la empresa patrocinadora y el atractivo para el estudiante. También toca las tarifas 2027 de Cesde y su nómina docente.",
      "institucion": "Ministerio del Trabajo · Comisión de Concertación",
      "naturaleza": "regulatorio",
@@ -1003,13 +1442,15 @@
      "resumen": "El Gobierno conocerá las propuestas de trabajadores y empresarios el 10 de diciembre y busca cerrar el acuerdo a mediados de mes. El salario mínimo de 2026 es $1.750.905. El año pasado se decretó un alza de 23 %.",
      "subtitulo": "La cifra que salga mueve el costo de los aprendices y el apoyo de Grupos Empresariales, que paga hasta un salario mínimo.",
      "territorio": "Colombia",
-     "titular": "Salario mínimo 2027: propuestas el 10 de diciembre y acuerdo buscado para mediados de mes"
+     "tiempoLectura": 2,
+     "titular": "Salario mínimo 2027: propuestas el 10 de diciembre y acuerdo buscado para mediados de mes",
+     "titularCorto": "Salario mínimo 2027: el 10 de diciembre llegan las propuestas"
     }
    },
    {
     "path": "news/n-20261130-dane-desempleo-octubre",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:34:43.128721Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.769772Z",
     "data": {
      "acciones": [
       "Empleabilidad: ampliar la base de empresas que contratan egresados en el primer semestre de 2027.",
@@ -1023,6 +1464,7 @@
       "Dirección",
       "Comercial"
      ],
+     "bajadaEditorial": "El país tiene 325.000 ocupados menos que hace un año. Medellín comparte con Bogotá la tasa más baja.",
      "categoria": "empleabilidad",
      "cifra": "8,4 %",
      "cifraTexto": "desempleo nacional en octubre de 2026 (DANE)",
@@ -1036,7 +1478,22 @@
       "pertinencia": 80,
       "urgencia": 50
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "desempleo nacional en octubre",
+       "valor": "8,4 %"
+      },
+      {
+       "etiqueta": "Medellín, trimestre agosto–octubre",
+       "valor": "7,4 %"
+      },
+      {
+       "etiqueta": "ocupados menos en un año",
+       "valor": "325.000"
+      }
+     ],
      "descripcion": "Desocupación nacional de octubre de 2026: 8,4 % (8,2 % en octubre de 2025; 8,0 % en septiembre). Ocupados: 24,045 millones frente a 24,370 millones un año antes.\nTasa global de participación 63,4 % (65 %) y tasa de ocupación 58,1 % (59,7 %). Informalidad nacional 54,3 %. Desocupación de mujeres 11,1 % y de hombres 6,4 %.\nEn el trimestre agosto–octubre, Bogotá y Medellín tuvieron la menor desocupación (7,4 %) y Quibdó la mayor (23,2 %).",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-30",
      "fechaPublicacion": "2026-11-30",
@@ -1055,6 +1512,30 @@
        "url": "https://www.minuto30.com/desempleo-colombia-octubre-dane-medellin/1736279/"
       }
      ],
+     "grafico": {
+      "fuente": "DANE vía Portafolio y Minuto30, 30 nov 2026",
+      "nota": "Tasas mensuales nacionales. Medellín se mide en trimestre móvil y no se compara en esta gráfica.",
+      "series": [
+       {
+        "etiqueta": "Oct 2025",
+        "texto": "8,2 %",
+        "valor": 8.2
+       },
+       {
+        "etiqueta": "Sep 2026",
+        "texto": "8,0 %",
+        "valor": 8
+       },
+       {
+        "etiqueta": "Oct 2026",
+        "texto": "8,4 %",
+        "valor": 8.4
+       }
+      ],
+      "tipo": "barras",
+      "titulo": "Desempleo nacional mensual (%)",
+      "unidad": "%"
+     },
      "hechos": [
       "Desocupación nacional de 8,4 % en octubre.",
       "325.000 ocupados menos que hace un año.",
@@ -1066,6 +1547,13 @@
      ],
      "id": "n-20261130-dane-desempleo-octubre",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "sin-imagen",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "La promesa central de Cesde (formación conectada con el empleo) se vuelve más valiosa y más difícil de cumplir a la vez. Conviene reforzar la intermediación laboral y las empresas aliadas, y mostrar a Medellín como el mercado más resistente del país.",
      "institucion": "DANE",
      "naturaleza": "amenaza",
@@ -1077,13 +1565,15 @@
      "resumen": "El DANE reportó el 30 de noviembre una desocupación de 8,4 % en octubre de 2026, frente a 8,2 % un año antes, con 325.000 ocupados menos. En el trimestre agosto–octubre, Medellín y Bogotá registraron la tasa más baja: 7,4 %.",
      "subtitulo": "La tasa de ocupación cae a 58,1 % y la desocupación de mujeres llega a 11,1 %. Medellín y Bogotá tienen la menor tasa de las 23 ciudades.",
      "territorio": "Colombia",
-     "titular": "El desempleo sube a 8,4 % en octubre y el país pierde 325.000 empleos; Medellín resiste con 7,4 %"
+     "tiempoLectura": 2,
+     "titular": "El desempleo sube a 8,4 % en octubre y el país pierde 325.000 empleos; Medellín resiste con 7,4 %",
+     "titularCorto": "El desempleo sube a 8,4 %; Medellín resiste con 7,4 %"
     }
    },
    {
     "path": "news/n-20261203-wef-empleos-2032",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:36:08.59902Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.815219Z",
     "data": {
      "acciones": [
       "Innovación: revisar los perfiles de salida de los programas administrativos frente a la automatización.",
@@ -1096,6 +1586,7 @@
       "Innovación",
       "Comercial"
      ],
+     "bajadaEditorial": "El WEF prevé más empleos creados que perdidos. Enfermería está entre las ocupaciones que más crecen.",
      "categoria": "tendencias",
      "cifra": "64 %",
      "cifraTexto": "de los trabajadores deberá recualificarse antes de 2032 (WEF)",
@@ -1108,7 +1599,22 @@
       "pertinencia": 90,
       "urgencia": 35
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "empleos netos a 2032",
+       "valor": "+89 M"
+      },
+      {
+       "etiqueta": "empleos en enfermería",
+       "valor": "+8 M"
+      },
+      {
+       "etiqueta": "trabajadores no recibirán la formación necesaria",
+       "valor": "14 de 100"
+      }
+     ],
      "descripcion": "Saldo neto de +89 millones de empleos a 2032: 217 millones creados y 128 millones destruidos. Encuesta a más de 1.500 empleadores de 55 economías y 28 sectores.\n64 de cada 100 trabajadores necesitarán recualificarse antes de 2032 y 14 no recibirán la formación necesaria. La IA creará 19 millones de empleos y dejará 18 millones desactualizados.\nMayores crecimientos: trabajadores agrícolas (12 millones), construcción (10 millones) y enfermería (8 millones). Cajeros: -11 millones.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-12-03",
      "fechaPublicacion": "2026-12-03",
@@ -1121,6 +1627,25 @@
        "url": "https://www.cooperativa.cl/noticias/tecnologia/industria/ia/foro-economico-mundial-ia-creara-millones-de-empleos-pero-dejara-atras/2026-12-03/114705.html"
       }
      ],
+     "grafico": {
+      "fuente": "Cooperativa.cl (EFE), 3 dic 2026",
+      "nota": "Cifras de la nota de EFE; no se leyó el informe original.",
+      "series": [
+       {
+        "etiqueta": "Creados",
+        "texto": "217 M",
+        "valor": 217
+       },
+       {
+        "etiqueta": "Destruidos",
+        "texto": "128 M",
+        "valor": 128
+       }
+      ],
+      "tipo": "barras",
+      "titulo": "Empleos a 2032 según el WEF (millones)",
+      "unidad": "millones"
+     },
      "hechos": [
       "+89 millones de empleos netos a 2032.",
       "64 % de los trabajadores necesitará recualificarse.",
@@ -1131,6 +1656,13 @@
      ],
      "id": "n-20261203-wef-empleos-2032",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "sin-imagen",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Valida dos apuestas de Cesde: Salud y Cuidado (Enfermería, Cuidado de Personas Mayores) y educación continua con microcredenciales para adultos que deben recualificarse. Es un argumento para vender formación corporativa a empresas.",
      "institucion": "Foro Económico Mundial",
      "naturaleza": "tendencia",
@@ -1142,13 +1674,15 @@
      "resumen": "Según la cobertura de EFE, el WEF prevé 217 millones de empleos creados y 128 millones destruidos hasta 2032, con encuestas a más de 1.500 empleadores de 55 economías. Catorce de cada cien trabajadores no recibirán la formación que necesitan.",
      "subtitulo": "El informe prevé un saldo neto de 89 millones de empleos. Enfermería está entre las ocupaciones que más crecen y la IA deja 18 millones de puestos desactualizados.",
      "territorio": "Internacional",
-     "titular": "Foro Económico Mundial: 64 de cada 100 trabajadores deberán recualificarse antes de 2032"
+     "tiempoLectura": 2,
+     "titular": "Foro Económico Mundial: 64 de cada 100 trabajadores deberán recualificarse antes de 2032",
+     "titularCorto": "64 % de los trabajadores deberá recualificarse antes de 2032"
     }
    },
    {
     "path": "news/n-20261204-matricula-firme",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:34:43.022061Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.709666Z",
     "data": {
      "acciones": [
       "Dirección y Comercial: seguir la mesa técnica y el texto oficial antes de cambiar mensajes públicos.",
@@ -1164,6 +1698,7 @@
       "Comercial",
       "Mercadeo"
      ],
+     "bajadaEditorial": "Es un anuncio, no una norma: no hay requisitos, presupuesto ni transición. Para Cesde la ventana se abriría en 2027, no hoy.",
      "categoria": "reformas",
      "cifra": "FIRME",
      "cifraTexto": "el modelo que reemplazaría la gratuidad pública",
@@ -1177,7 +1712,18 @@
       "pertinencia": 85,
       "urgencia": 70
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "de 2023: la gratuidad es política de Estado",
+       "valor": "Ley 2307"
+      },
+      {
+       "etiqueta": "apoyos de Matrícula Cero en Medellín (programa municipal distinto)",
+       "valor": "67.285"
+      }
+     ],
      "descripcion": "La ministra Ilva Myriam Hoyos Castañeda hizo el anuncio en una asamblea extraordinaria de la RedTTU, con el viceministro Diego Fernando Hernández Losada.\nSegún la cobertura, el foco seguirá en estudiantes vulnerables, pero con más peso en el rendimiento académico, la permanencia y la graduación. Se acordó una mesa técnica permanente con los rectores de las instituciones técnicas y tecnológicas públicas, liderada por el Viceministerio de Educación Superior.\nNo se publicaron la fecha de entrada en vigor, el presupuesto, los umbrales de rendimiento ni el régimen de transición. Publimetro cita el artículo 123 de la Ley 2294 de 2023, que protege a quienes ya tienen el beneficio.",
+     "editorialVersion": 2,
      "estadoNorma": "anuncio",
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "",
@@ -1202,6 +1748,7 @@
        "url": "https://ifmnoticias.com/educacion/matricula-firme-reemplazara-la-gratuidad-universitaria-mineducacion-abre-mesa-te/"
       }
      ],
+     "grafico": null,
      "hechos": [
       "Anuncio de la ministra de Educación ante la RedTTU.",
       "Mesa técnica permanente con rectores de ITTU.",
@@ -1213,7 +1760,14 @@
       "La gratuidad municipal de Medellín podría mantenerse y amortiguar el efecto en la ciudad."
      ],
      "id": "n-20261204-matricula-firme",
-     "imagen": null,
+     "imagen": "img/documentos.webp",
+     "imagenAlt": "Escritorio de madera con una pila de documentos en blanco, una pluma estilográfica y un sello",
+     "imagenCredito": "Ilustración conceptual generada con IA (ElevenLabs · gpt-image-2.5) para Cesde Intelligence",
+     "imagenEstado": "generada",
+     "imagenFuente": "Generada el 7 dic 2026",
+     "imagenLicencia": "Uso interno. Imagen conceptual: no documenta un lugar, una persona ni un hecho real.",
+     "imagenPrompt": "Editorial still-life photograph: a wooden desk with blank official documents, a fountain pen and a round rubber stamp, soft window light. No people, no readable text, no logos.",
+     "imagenTipo": "ilustracion-ia",
      "impactoCesde": "Si el cambio avanza, lo gratis deja de ser universal para los vulnerables. Eso le da espacio a la ETDH con apoyo económico: las becas Cesde–Comfama, el crédito ICETEX para formación para el trabajo y Grupos Empresariales. La ventana no es inmediata: es un anuncio sin reglas, y la gratuidad de Medellín (Sapiencia) es un programa distinto.",
      "institucion": "Ministerio de Educación Nacional",
      "naturaleza": "regulatorio",
@@ -1225,13 +1779,15 @@
      "resumen": "El Ministerio de Educación anunció ante la red de instituciones técnicas y tecnológicas públicas (RedTTU) que la política de gratuidad dará paso a «Matrícula FIRME» (Florecimiento de la Inteligencia, Reflexividad, Mérito y Excelencia). Es un anuncio, no una norma: no se conocen requisitos de promedio, créditos ni transición.",
      "subtitulo": "La ministra Ilva Myriam Hoyos dijo que el nuevo modelo dará más peso al mérito, la permanencia y la graduación. Aún no hay reglas, presupuesto ni régimen de transición.",
      "territorio": "Colombia",
-     "titular": "MinEducación anuncia «Matrícula FIRME», el reemplazo de la gratuidad en la educación superior pública"
+     "tiempoLectura": 2,
+     "titular": "MinEducación anuncia «Matrícula FIRME», el reemplazo de la gratuidad en la educación superior pública",
+     "titularCorto": "Matrícula FIRME: la gratuidad cambiaría de reglas"
     }
    },
    {
     "path": "news/n-20261204-mensajes-captacion-2027",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:34:43.115858Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.76176Z",
     "data": {
      "acciones": [
       "Mercadeo digital: actualizar hoy el bloque de calendario de la home a 2027-1 (25 ene y 15 feb).",
@@ -1246,6 +1802,7 @@
       "Mercadeo",
       "Comercial"
      ],
+     "bajadaEditorial": "La oferta pública habla de costo cero. El diferencial de Cesde es estudiar con apoyo de hasta un salario mínimo y terminar en un año.",
      "categoria": "marketing",
      "cifra": "Gratis",
      "cifraTexto": "el mensaje que domina la captación pública 2027-1",
@@ -1259,7 +1816,18 @@
       "pertinencia": 60,
       "urgencia": 75
      },
+     "datosDestacados": [
+      {
+       "etiqueta": "apoyo mensual en Grupos Empresariales",
+       "valor": "hasta 1 SMMLV"
+      },
+      {
+       "etiqueta": "oportunidades de patrocinio publicadas por Cesde",
+       "valor": "1.200+"
+      }
+     ],
      "descripcion": "Mensajes observados en las páginas públicas: Alcaldía y Sapiencia, «cerca de 13.000 cupos» con Matrícula Cero que cubre «hasta el 100 %» y «últimas semanas de inscripción». Gobernación, «100 % de la matrícula» y apoyo de hasta $530.000. SENA, inscripción gratuita. ICETEX, «Tu talento hace el milagro».\nCesde, en su home: «Técnica + Humanismo», «6 de cada 10» empleabilidad, «Refiere en formación y gana premios», crédito y financiación, y Grupos Empresariales («Estudia · Trabaja · Conecta») con apoyo de hasta un salario mínimo y más de 1.200 oportunidades.",
+     "editorialVersion": 2,
      "fechaDeteccion": "2026-12-04",
      "fechaEvento": "2026-11-30",
      "fechaPublicacion": "2026-12-04",
@@ -1296,6 +1864,7 @@
        "url": "https://web.icetex.gov.co/es/-/icetex-abre-convocatoria-financiar-educacion-superior-15000-nuevos-estudiantes-en-primer-semestre-2027"
       }
      ],
+     "grafico": null,
      "hechos": [
       "La oferta pública y las becas comunican costo cero.",
       "Cesde comunica empleabilidad, financiación, referidos y Grupos Empresariales.",
@@ -1307,6 +1876,13 @@
      ],
      "id": "n-20261204-mensajes-captacion-2027",
      "imagen": null,
+     "imagenAlt": "",
+     "imagenCredito": "",
+     "imagenEstado": "propuesta",
+     "imagenFuente": "",
+     "imagenLicencia": "",
+     "imagenPrompt": "Editorial still-life: a vintage megaphone on a pastel desk among blank flyers and a phone with a dark screen, soft daylight. No people, no readable text, no logos.",
+     "imagenTipo": "ilustracion-svg",
      "impactoCesde": "Cesde no puede ganar la conversación del precio. Sí puede ganar la del ingreso y el tiempo: estudiar con apoyo de hasta un salario mínimo, terminar en un año y salir con empleo. Hoy esos mensajes conviven con un calendario 2026-2 visible en la home, que resta credibilidad en plena campaña.",
      "institucion": "Varias (competidores y Cesde)",
      "naturaleza": "tendencia",
@@ -1318,7 +1894,9 @@
      "resumen": "Revisión de los mensajes publicados en noviembre de 2026. Alcaldía y Sapiencia promueven cupos con Matrícula Cero «hasta el 100 %». La Gobernación ofrece matrícula completa y $530.000. El SENA convoca con inscripción gratuita y el ICETEX con «Tu talento hace el milagro». Cesde lleva en su home «6 de cada 10» empleados, referidos con premios, crédito y Grupos Empresariales con hasta un salario mínimo.",
      "subtitulo": "Lectura de los mensajes públicos de captación de noviembre: la oferta pública y las becas hablan de costo cero, Cesde habla de empleo y de estudiar con salario.",
      "territorio": "Antioquia",
-     "titular": "«Gratis» domina la captación 2027-1; Cesde responde con empleabilidad, referidos y patrocinio empresarial"
+     "tiempoLectura": 2,
+     "titular": "«Gratis» domina la captación 2027-1; Cesde responde con empleabilidad, referidos y patrocinio empresarial",
+     "titularCorto": "«Gratis» domina la captación; Cesde juega con empleo e ingreso"
     }
    }
   ],
@@ -2300,8 +2878,8 @@
   "editions": [
    {
     "path": "editions/diaria-2026-12-04",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:31:50.69059Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.856357Z",
     "data": {
      "acciones": [
       {
@@ -2347,6 +2925,14 @@
        "texto": "Verificar la elegibilidad de los programas de Cesde en la línea ETDH del ICETEX 2027-1."
       }
      ],
+     "destacadosIds": [
+      "n-20261119-becas-jovenes-palante",
+      "n-20261117-sena-estrategia-dios",
+      "n-20261204-matricula-firme",
+      "n-20261127-cesde-informe-empleabilidad",
+      "n-20261204-mensajes-captacion-2027"
+     ],
+     "editorialVersion": 2,
      "fecha": "2026-12-04",
      "id": "diaria-2026-12-04",
      "lead": "n-20261122-cupos-itm-pascual-colmayor",
@@ -2371,20 +2957,193 @@
       "n-20261118-explain-ia-medellin"
      ],
      "numero": 1,
+     "oportunidadesEdicion": [
+      {
+       "newsId": "n-20261122-cupos-itm-pascual-colmayor",
+       "porque": "Las IES públicas y el SENA cierran inscripciones en diciembre; Cesde inicia el 15 de febrero.",
+       "siguiente": "Mercadeo: pieza y segmentación Medellín y Bello antes del 9 de diciembre.",
+       "texto": "Campaña «¿Tu cupo no salió? Empieza en febrero»",
+       "tipo": "Captación"
+      },
+      {
+       "newsId": "n-20261028-alianza-formacion-dual",
+       "porque": "La alianza busca 40.000 estudiantes y la lidera el ITM.",
+       "siguiente": "Dirección: designar responsable y documentar el caso Metro de Medellín.",
+       "texto": "Llevar casos medibles a la alianza de formación dual",
+       "tipo": "Relacionamiento empresarial"
+      },
+      {
+       "newsId": "n-20261204-mensajes-captacion-2027",
+       "porque": "Frente a «gratis», el diferencial de Cesde es el ingreso durante la formación.",
+       "siguiente": "Mercadeo: prueba A/B frente a «6 de cada 10 trabajan».",
+       "texto": "«Estudia y gana»: Grupos Empresariales como mensaje principal",
+       "tipo": "Posicionamiento"
+      },
+      {
+       "newsId": "n-20261119-becas-jovenes-palante",
+       "porque": "3.000 becas con matrícula completa en municipios elegibles donde Cesde tiene sede.",
+       "siguiente": "Dirección: confirmar elegibilidad esta semana.",
+       "texto": "Becas Pa'Lante en Rionegro y Apartadó",
+       "tipo": "Captación"
+      },
+      {
+       "newsId": "n-20261127-cesde-informe-empleabilidad",
+       "porque": "El 6 de cada 10 necesita contexto para no leerse como una caída.",
+       "siguiente": "Dirección: nota metodológica en diciembre.",
+       "texto": "Publicar la empleabilidad por programa y modalidad",
+       "tipo": "Empleabilidad"
+      },
+      {
+       "newsId": "n-20261106-medellin-empresas-ia",
+       "porque": "El 60 % de las empresas de Medellín capacita en IA a nivel básico o técnico.",
+       "siguiente": "Comercial: piloto con tres empresas aliadas en el primer trimestre.",
+       "texto": "Oferta corporativa de IA aplicada al cargo",
+       "tipo": "Innovación"
+      }
+     ],
      "periodo": "Hallazgos del 28 oct al 4 dic de 2026 (edición inaugural)",
+     "plantillaPortada": "A",
+     "portada": "img/campus.webp",
+     "portadaAlt": "Pasillo soleado de un campus universitario con plantas, casilleros y aulas abiertas, sin personas",
+     "portadaCredito": "Ilustración conceptual generada con IA (ElevenLabs · gpt-image-2.5) para Cesde Intelligence",
+     "portadaFuente": "Generada el 7 dic 2026",
+     "portadaLicencia": "Uso interno. Imagen conceptual: no documenta un lugar, una persona ni un hecho real.",
      "sintesis": [
       "Diciembre es el mes en que se decide 2027-1, y la competencia llega con la palabra «gratis»: cerca de 13.000 cupos públicos en ITM, Pascual Bravo y Colmayor (cierran el 6 y el 9 de diciembre), la convocatoria gratuita del SENA y 3.000 becas de la Gobernación fuera del Valle de Aburrá.",
       "Cesde no compite en precio: compite en tiempo y en ingreso. La Cohorte 2 y el Fast-track empiezan el 15 de febrero, después de que se conozcan los resultados públicos, y Grupos Empresariales paga hasta un salario mínimo mientras se estudia. Ese es el mensaje que hoy falta en primer plano.",
       "En política pública hay dos señales para leer con cuidado: el anuncio de «Matrícula FIRME», que reemplazaría la gratuidad nacional (todavía sin reglas), y la estrategia D.I.O.S. para modernizar el SENA. Ambas pueden mover el mercado en 2027, pero no justifican cambiar mensajes antes de ver los textos oficiales.",
       "El Informe de Empleabilidad 2025 (6 de cada 10 egresados trabajan) es el mejor activo de la temporada, pero debe salir con su metodología: el mercado lo comparará con el 85 % de 2022 y con un desempleo nacional que subió a 8,4 %."
      ],
-     "tipo": "diaria"
+     "subtituloEditorial": "13.000 cupos públicos, becas y un SENA que se transforma: así llega la competencia a la temporada 2027-1.",
+     "temasDestacados": [
+      "Competencia",
+      "Becas y crédito",
+      "Reformas",
+      "Empleabilidad"
+     ],
+     "tiempoLectura": 13,
+     "tipo": "diaria",
+     "tituloEditorial": "Diciembre se decide entre lo gratis y lo rápido",
+     "tresMinutos": [
+      {
+       "newsId": "n-20261122-cupos-itm-pascual-colmayor",
+       "porQueImporta": "Es la competencia más directa por los jóvenes de Medellín y Bello justo en temporada de matrícula.",
+       "queEvaluar": "Una campaña de segunda opción para no admitidos, con inicio el 15 de febrero.",
+       "queOcurrio": "ITM, Pascual Bravo y Colmayor abrieron cerca de 13.000 cupos para 2027-1, con matrícula de hasta 100 % cubierta."
+      },
+      {
+       "newsId": "n-20261119-becas-jovenes-palante",
+       "porQueImporta": "Rionegro y Apartadó, sedes de Cesde, están en municipios elegibles.",
+       "queEvaluar": "Confirmar si Cesde es institución oferente del programa.",
+       "queOcurrio": "La Gobernación abrió 3.000 becas de técnico laboral con matrícula completa y hasta $530.000 de apoyo, fuera del Valle de Aburrá."
+      },
+      {
+       "newsId": "n-20261204-matricula-firme",
+       "porQueImporta": "Si avanza, lo gratis dejaría de ser universal para estudiantes vulnerables.",
+       "queEvaluar": "Seguir la mesa técnica y esperar el texto oficial antes de cambiar mensajes.",
+       "queOcurrio": "MinEducación anunció que la gratuidad en la educación superior pública dará paso a «Matrícula FIRME», con más peso en mérito y graduación."
+      },
+      {
+       "newsId": "n-20261127-cesde-informe-empleabilidad",
+       "porQueImporta": "Es el argumento central frente a la oferta gratuita, pero se comparará con el 85 % de 2022.",
+       "queEvaluar": "Publicar la metodología y segmentar el dato por modalidad.",
+       "queOcurrio": "Cesde publicó que 6 de cada 10 egresados trabajan (Informe de Empleabilidad 2025)."
+      }
+     ]
+    }
+   },
+   {
+    "path": "editions/especial-2026-12-09-matriculas",
+    "version": 1,
+    "updatedAt": "2026-12-09T14:01:38.878901Z",
+    "data": {
+     "acciones": [
+      {
+       "areas": [
+        "Mercadeo"
+       ],
+       "plazo": "Diciembre",
+       "texto": "Calendario de pauta amarrado a los cierres y resultados de la competencia: 6, 9 y 18 de diciembre."
+      },
+      {
+       "areas": [
+        "Comercial"
+       ],
+       "nota": "n-20261126-sena-convocatoria-2027",
+       "plazo": "Antes del 10 de diciembre",
+       "texto": "Guion comercial para aspirantes que esperan resultados del SENA o de una IES pública."
+      }
+     ],
+     "destacadosIds": [
+      "n-20261126-sena-convocatoria-2027",
+      "n-20261119-becas-jovenes-palante",
+      "n-20261103-icetex-credito-etdh-2027",
+      "n-20261204-mensajes-captacion-2027"
+     ],
+     "editorialVersion": 2,
+     "fecha": "2026-12-09",
+     "id": "especial-2026-12-09-matriculas",
+     "lead": "n-20261122-cupos-itm-pascual-colmayor",
+     "newsIds": [
+      "n-20261122-cupos-itm-pascual-colmayor",
+      "n-20261126-sena-convocatoria-2027",
+      "n-20261120-iudigital-2027-1",
+      "n-20261119-becas-jovenes-palante",
+      "n-20261103-icetex-credito-etdh-2027",
+      "n-20261204-matricula-firme",
+      "n-20261204-mensajes-captacion-2027",
+      "n-20261127-cesde-informe-empleabilidad",
+      "n-20261102-jovenes-ni-estudian-ni-trabajan"
+     ],
+     "numero": 1,
+     "oportunidadesEdicion": [],
+     "periodo": "Selección curada de hallazgos ya registrados (28 oct – 4 dic 2026)",
+     "plantillaPortada": "D",
+     "portada": null,
+     "portadaAlt": "",
+     "portadaCredito": "",
+     "portadaFuente": "",
+     "portadaLicencia": "",
+     "sintesis": [
+      "Entre diciembre y febrero, el mismo aspirante recibe ofertas gratuitas del SENA, de las IES públicas de Medellín y de la Gobernación, más crédito del ICETEX. Esta edición especial no trae hallazgos nuevos: reúne los ya registrados que compiten por esa decisión.",
+      "El espacio de Cesde está en el calendario y el ingreso: la Cohorte 2 y el Fast-track empiezan el 15 de febrero, después de los resultados públicos, y Grupos Empresariales paga hasta un salario mínimo mientras se estudia."
+     ],
+     "subtituloEditorial": "Todo lo que compite por el mismo aspirante entre diciembre y febrero, y dónde puede ganar Cesde.",
+     "temasDestacados": [
+      "Cupos públicos",
+      "SENA",
+      "Becas y crédito",
+      "Mensajes de captación"
+     ],
+     "tiempoLectura": 11,
+     "tipo": "especial",
+     "tituloEditorial": "Temporada de matrículas 2027-1",
+     "tresMinutos": [
+      {
+       "newsId": "n-20261126-sena-convocatoria-2027",
+       "porQueImporta": "Los no seleccionados ya decidieron estudiar un técnico.",
+       "queEvaluar": "Pauta de recuperación del 10 de diciembre al 15 de enero.",
+       "queOcurrio": "El SENA cerró el 2 de diciembre las inscripciones de su primera convocatoria 2027; las clases empiezan en enero."
+      },
+      {
+       "newsId": "n-20261120-iudigital-2027-1",
+       "porQueImporta": "Es el referente de la oferta virtual pública en Antioquia.",
+       "queEvaluar": "Pieza para no admitidos con el técnico a distancia de Desarrollo de Software.",
+       "queOcurrio": "La IU Digital publica admitidos el 18 de diciembre."
+      },
+      {
+       "newsId": "n-20261103-icetex-credito-etdh-2027",
+       "porQueImporta": "Responde a la objeción de precio.",
+       "queEvaluar": "Confirmar elegibilidad y sumarla a opciones de pago.",
+       "queOcurrio": "El ICETEX tiene una línea para formación para el trabajo: 30 % durante y 70 % al certificarse."
+      }
+     ]
     }
    },
    {
     "path": "editions/mensual-2026-11",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:31:50.707436Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.871418Z",
     "data": {
      "acciones": [
       {
@@ -2412,6 +3171,14 @@
        "texto": "Oferta corporativa de IA aplicada para empresas aliadas."
       }
      ],
+     "destacadosIds": [
+      "n-20261119-becas-jovenes-palante",
+      "n-20261103-icetex-credito-etdh-2027",
+      "n-20261028-alianza-formacion-dual",
+      "n-20261106-medellin-empresas-ia",
+      "n-20261102-jovenes-ni-estudian-ni-trabajan"
+     ],
+     "editorialVersion": 2,
      "fecha": "2026-11-30",
      "id": "mensual-2026-11",
      "lead": "n-20261117-sena-estrategia-dios",
@@ -2433,19 +3200,55 @@
       "n-20261118-explain-ia-medellin"
      ],
      "numero": 1,
+     "oportunidadesEdicion": [],
      "periodo": "Noviembre de 2026 (con antecedentes de finales de octubre)",
+     "plantillaPortada": "B",
+     "portada": null,
+     "portadaAlt": "",
+     "portadaCredito": "",
+     "portadaFuente": "",
+     "portadaLicencia": "",
      "sintesis": [
       "Noviembre fue el mes de la oferta gratuita: el ICETEX reabrió crédito (con línea para formación para el trabajo), la Gobernación lanzó 3.000 becas de técnico laboral, Medellín abrió cerca de 13.000 cupos públicos y el SENA abrió su convocatoria 2027.",
       "El Gobierno nacional anunció la modernización del SENA y, al cierre del mes, cambios en la gratuidad. El mercado laboral se enfrió (8,4 % de desempleo en octubre), mientras Medellín mantiene la tasa más baja del país y crece su ecosistema de IA y startups.",
       "Para diciembre: capturar la demanda que no quede en la oferta pública, blindar el dato de empleabilidad y llegar a la alianza de formación dual con casos medibles."
      ],
-     "tipo": "mensual"
+     "subtituloEditorial": "Crédito ICETEX, 3.000 becas, 13.000 cupos públicos y un SENA en transformación movieron el tablero.",
+     "temasDestacados": [
+      "Financiación",
+      "Competencia",
+      "Innovación",
+      "Formación dual"
+     ],
+     "tiempoLectura": 12,
+     "tipo": "mensual",
+     "tituloEditorial": "Noviembre, el mes de la oferta gratuita",
+     "tresMinutos": [
+      {
+       "newsId": "n-20261117-sena-estrategia-dios",
+       "porQueImporta": "El SENA competirá con más IA y más empresas, el terreno de Cesde.",
+       "queEvaluar": "Matriz trimestral de oferta SENA frente a Cesde.",
+       "queOcurrio": "El Gobierno lanzó la estrategia D.I.O.S. para modernizar el SENA entre 2027 y 2030."
+      },
+      {
+       "newsId": "n-20261103-icetex-credito-etdh-2027",
+       "porQueImporta": "Puede reducir la barrera de pago del Técnico Regular.",
+       "queEvaluar": "Confirmar elegibilidad de los programas de Cesde.",
+       "queOcurrio": "El ICETEX reabrió crédito para 2027-1 con una línea para formación para el trabajo."
+      },
+      {
+       "newsId": "n-20261122-cupos-itm-pascual-colmayor",
+       "porQueImporta": "Competencia directa por el mismo aspirante.",
+       "queEvaluar": "Campaña de segunda opción.",
+       "queOcurrio": "Medellín abrió cerca de 13.000 cupos públicos para 2027-1."
+      }
+     ]
     }
    },
    {
     "path": "editions/semanal-2026-11-30",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:31:50.698628Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.863799Z",
     "data": {
      "acciones": [
       {
@@ -2464,6 +3267,15 @@
        "texto": "Escenarios de costo del aprendiz 2027 para Grupos Empresariales."
       }
      ],
+     "dato": "8,4 %",
+     "datoTexto": "desempleo nacional en octubre de 2026 (DANE)",
+     "destacadosIds": [
+      "n-20261127-cesde-informe-empleabilidad",
+      "n-20261204-mensajes-captacion-2027",
+      "n-20261127-salario-minimo-2027",
+      "n-20261203-wef-empleos-2032"
+     ],
+     "editorialVersion": 2,
      "fecha": "2026-11-30",
      "id": "semanal-2026-11-30",
      "lead": "n-20261204-matricula-firme",
@@ -2477,12 +3289,64 @@
       "n-20261122-cupos-itm-pascual-colmayor"
      ],
      "numero": 1,
+     "oportunidadesEdicion": [],
      "periodo": "Semana del 30 de noviembre al 4 de diciembre de 2026",
+     "plantillaPortada": "C",
+     "portada": null,
+     "portadaAlt": "",
+     "portadaCredito": "",
+     "portadaFuente": "",
+     "portadaLicencia": "",
+     "serie": [
+      {
+       "etiqueta": "Oct 2025",
+       "texto": "8,2 %",
+       "valor": 8.2
+      },
+      {
+       "etiqueta": "Sep 2026",
+       "texto": "8,0 %",
+       "valor": 8
+      },
+      {
+       "etiqueta": "Oct 2026",
+       "texto": "8,4 %",
+       "valor": 8.4
+      }
+     ],
      "sintesis": [
       "La semana cerró con el anuncio de Matrícula FIRME y con el dato de desempleo de octubre (8,4 %), mientras corren los últimos días de inscripción de la oferta pública de Medellín.",
       "Cesde publicó su Informe de Empleabilidad 2025 y el SENA cerró su primera convocatoria 2027. Las próximas fechas clave son el 6 y el 9 de diciembre (cierre de Pascual Bravo e ITM), el 10 de diciembre (propuestas del salario mínimo) y el 18 de diciembre (admitidos de la IU Digital)."
      ],
-     "tipo": "semanal"
+     "subtituloEditorial": "Desempleo de 8,4 %, el anuncio de Matrícula FIRME y el informe de empleabilidad de Cesde.",
+     "temasDestacados": [
+      "Empleabilidad",
+      "Reformas",
+      "Marketing"
+     ],
+     "tiempoLectura": 10,
+     "tipo": "semanal",
+     "tituloEditorial": "La semana en que el empleo se enfrió",
+     "tresMinutos": [
+      {
+       "newsId": "n-20261130-dane-desempleo-octubre",
+       "porQueImporta": "Un mercado laboral más débil presiona la promesa de empleabilidad.",
+       "queEvaluar": "Ampliar la base de empresas que contratan egresados en 2027.",
+       "queOcurrio": "El desempleo nacional subió a 8,4 % en octubre; Medellín marcó 7,4 % en agosto–octubre."
+      },
+      {
+       "newsId": "n-20261204-matricula-firme",
+       "porQueImporta": "Podría cambiar quién accede gratis a la educación superior pública.",
+       "queEvaluar": "Esperar reglas oficiales.",
+       "queOcurrio": "MinEducación anunció Matrícula FIRME como reemplazo de la gratuidad."
+      },
+      {
+       "newsId": "n-20261127-salario-minimo-2027",
+       "porQueImporta": "Mueve el costo de cada aprendiz y el apoyo de Grupos Empresariales.",
+       "queEvaluar": "Simular tres escenarios de alza para empresas aliadas.",
+       "queOcurrio": "Las propuestas del salario mínimo 2027 se presentan el 10 de diciembre."
+      }
+     ]
     }
    }
   ],
@@ -2536,8 +3400,8 @@
   "config": [
    {
     "path": "config/main",
-    "version": 1,
-    "updatedAt": "2026-12-04T17:31:50.596422Z",
+    "version": 2,
+    "updatedAt": "2026-12-09T14:01:38.889388Z",
     "data": {
      "alertas": {
       "categorias": [
@@ -2559,8 +3423,17 @@
        "regulatorio",
        "general"
       ],
-      "umbral": 75
+      "umbral": 75,
+      "vigenciaDias": 30
      },
+     "areas": [
+      "Mercadeo",
+      "Comercial",
+      "Dirección",
+      "Innovación",
+      "Empleabilidad",
+      "Comunicaciones"
+     ],
      "brand": {
       "primario": "#db2771"
      },
@@ -2656,6 +3529,7 @@
    }
   ],
   "alerts": [],
-  "notes": []
+  "notes": [],
+  "acciones": []
  }
 }

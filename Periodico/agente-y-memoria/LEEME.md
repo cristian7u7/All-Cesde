@@ -1,57 +1,42 @@
-# Agente y memoria de Cesde Intelligence
+# Agente y memoria de Cesde Intelligence 2.0
 
-Exportado el 9 de diciembre de 2026 desde el artefacto `ad555142-e284-436f-8116-96ae6cc14a2c`.
+Exportado el 9 de diciembre de 2026, después de la migración a 2.0, desde el artefacto `ad555142-e284-436f-8116-96ae6cc14a2c`.
 
 ## El agente
 
-Hay dos agentes distintos.
+**1. Agente de investigación** (`../PROMPT-COWORK.md` y `promptText()` en `agente.js`)
+Es un prompt que ejecuta una sesión de Claude con búsqueda web y el conector de artefactos. Hace lo siguiente:
+- lee la memoria;
+- verifica y deduplica hallazgos;
+- escribe noticias con la capa editorial 2.0 (titular corto, bajada, datos destacados, gráfico, campos de imagen) y ediciones con portada, «3 minutos» y oportunidades;
+- registra cada corrida.
 
-**1. Agente de investigación** (`../PROMPT-COWORK.md` y la función `promptText()` en `agente.js`)
-Es un prompt, no un programa que corra solo. Lo ejecuta una sesión de Claude que tenga búsqueda web y el conector de artefactos. Hace lo siguiente:
-- lee la memoria (configuración, fuentes, competidores, corridas y noticias);
-- busca hallazgos nuevos, verifica fechas y fuentes, deduplica y califica;
-- escribe con `db_write` en las colecciones `news`, `editions`, `sources` y `runs`.
+Hoy no está programado.
 
-Hoy no está programado. La edición inaugural se hizo así, a mano, el 4 de diciembre.
-
-**2. Asistente dentro de la página** (función `ask()` en `agente.js`)
-Usa la capacidad `sample` del artefacto (Claude) con cinco herramientas que solo leen los registros:
-- `buscar_noticias`
-- `leer_noticia`
-- `listar_alertas`
-- `listar_competidores`
-- `edicion_actual`
-
-No navega internet ni escribe en la base. Su conversación vive solo en la pestaña abierta: no se guarda.
+**2. Asistente y «Pregúntale a la noticia»** (`chatAsk()`, `askNews()`, `aiTools()` y `askAI()` en `agente.js`)
+Usa la capacidad `sample` con herramientas que solo leen registros. Separa «Hechos del registro» de «Recomendación (IA)», no navega internet y no escribe en la base.
 
 ## La memoria
 
-Es la base de datos del artefacto (capacidad `db`). Una colección son documentos bajo una ruta; cada documento es un objeto JSON.
-
-| Ruta | Quién escribe | Contenido | Documentos hoy |
+| Ruta | Quién escribe | Contenido | Hoy |
 |---|---|---|---:|
-| `news/<id>` | Agente de investigación o importación | Noticia completa: fechas, fuentes, criterios, análisis | 18 |
-| `editions/<tipo>-<fecha>` | Agente | Ediciones con `newsIds`, `lead`, síntesis y acciones | 3 |
-| `competitors/<id>` | Agente o colaboradores | Ficha, oferta, registros de cambios, diferenciación | 11 |
-| `sources/<id>` | Agente o colaboradores | Directorio de fuentes, activa/inactiva, último estado | 46 |
-| `runs/<id>` | Agente | Registro de cada investigación: consultadas, no disponibles, estado | 1 |
-| `config/main` | Colaboradores | Pesos, umbrales, alertas, portafolio, territorios, temas | 1 |
-| `alerts/a-<idNoticia>` | Colaboradores | Estado compartido de la alerta (revisada, seguimiento, resuelta) | 0 |
-| `notes/<id>` | Colaboradores | Notas internas sobre una noticia, con autor (id) y fecha | 0 |
-| `data/users/<idPersona>/prefs` | Cada persona | Leídas, favoritos y alertas leídas | Privado |
+| `news/<id>` | Agente o importación; editores (imagen) | Noticia + capa editorial 2.0 + historial `cambios` | 18 |
+| `editions/<tipo>-<fecha>` | Agente | Edición + portada, plantilla, destacados, 3 minutos y oportunidades | 4 |
+| `competitors/<id>` | Agente o colaboradores | Ficha, oferta, registros, hipótesis y `cambios` | 11 |
+| `sources/<id>` | Agente o colaboradores | Directorio de fuentes | 46 |
+| `runs/<id>` | Agente | Registro de investigaciones | 1 |
+| `config/main` | Colaboradores | Pesos, umbrales, alertas (con vigencia), áreas, temas | 1 |
+| `alerts/a-<idNoticia>` | Colaboradores | Estado compartido e historial `hist` | 0 |
+| `notes/<id>` | Colaboradores | Notas internas por noticia | 0 |
+| `acciones/<id>` | Colaboradores | Oportunidades en seguimiento con historial | 0 |
+| `data/users/<id>/prefs` | Cada persona | Leídas, guardadas, leer después, ediciones guardadas, historial con posición, intereses, visitas y tamaño de texto | Privado |
 
-**Las alertas no se guardan como documento.** Se calculan en vivo a partir de las noticias que superan el umbral. Solo su estado se guarda en `alerts`.
+Las alertas se calculan en vivo; solo su estado se guarda. `data/users/...` es privado por diseño: no aparece en la exportación.
 
-**`data/users/...` es privado por diseño.** Ni el dueño del artefacto puede leerlo, así que no está en la exportación. La página también guarda una copia de esas preferencias en el navegador (`localStorage`, clave `ci-prefs`).
-
-**Respaldo:** si la base no responde, la página carga `../data/edicion-inicial.json`, que es solo lectura.
-
-## Archivos de esta carpeta
+## Archivos
 
 | Archivo | Qué es |
 |---|---|
-| `agente.js` | Extracto de `app.js`: prompt de investigación (vista «Investigar ahora») y asistente con herramientas |
-| `memoria.js` | Extracto de `app.js`: estado, conexión a la base, suscripciones en vivo, preferencias por persona, escrituras, importación con deduplicación y exportación |
-| `memoria-actual.json` | Copia de todo el contenido compartido de la base, con ruta, versión y fecha de última escritura de cada documento |
-
-Los extractos usan funciones definidas en el resto de `app.js` (`esc`, `D`, `score`, `render`, etc.), así que no corren solos: son para leer. El código completo sigue en `../app.js`.
+| `agente.js` | Extracto de la 2.0: prompt de investigación, herramientas del asistente, chat, preguntas por artículo y llamada a la IA |
+| `memoria.js` | Extracto de la 2.0: estado, preferencias personales, conexión a la base, suscripciones, escrituras, importación, exportación y portadas descargables |
+| `memoria-actual.json` | Copia del contenido compartido de la base, ya migrado a 2.0 |
