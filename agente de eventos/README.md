@@ -30,7 +30,7 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 |---|---|
 | Base compartida del equipo | Activa. La primera vez que el dueño abre el artefacto se carga sola la investigación inicial. |
 | Investigación diaria | Tarea programada creada: todos los días 6:53 a. m. hora Colombia, aviso al teléfono. Los lunes agrega agenda semanal; el primer día hábil del mes, calendario mensual. |
-| Escritura automática en el radar | **No garantizada.** La tarea corre en una sesión nueva sin conectores; si no puede escribir en la base, entrega un JSON que se pega en «Investigar eventos → Importar JSON» (deduplica, detecta cambios y crea alertas). |
+| Escritura automática en el radar | **Funciona.** Las corridas del 8 y 9 dic 2026 escribieron directo en la base. Si una corrida no puede escribir, entrega un JSON para «Investigar eventos → Importar JSON». |
 | Botón «Investigar eventos» | Lanza la tarea programada si tienes el conector Claude Code Remote; si no, da el prompt para pedirlo en el chat e importar el resultado. |
 | Outlook (Microsoft 365) | Crear evento en tu calendario (como provisional) y borradores de correo. No envía correos solo. |
 | Exportar .ics | Disponible (Outlook / Google Calendar). |
