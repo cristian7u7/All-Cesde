@@ -28,7 +28,30 @@
    "Caldas",
    "Copacabana",
    "Girardota",
-   "Barbosa"
+   "Barbosa",
+   "Rionegro",
+   "Marinilla",
+   "La Ceja",
+   "El Carmen de Viboral",
+   "Guarne",
+   "El Retiro",
+   "La Unión",
+   "El Santuario",
+   "San Vicente Ferrer",
+   "El Peñol",
+   "Guatapé",
+   "Granada",
+   "Cocorná",
+   "San Carlos",
+   "San Rafael",
+   "San Luis",
+   "San Francisco",
+   "Alejandría",
+   "Concepción",
+   "Abejorral",
+   "Argelia",
+   "Nariño",
+   "Sonsón"
   ],
   "team": [
    "Mercadeo",
@@ -76,8 +99,8 @@
    },
    {
     "id": "muni",
-    "label": "Municipios prioritarios",
-    "status": "pendiente"
+    "label": "Municipios prioritarios: Valle de Aburrá (10) y Oriente antioqueño (23), según indicación del equipo (dic. 2026)",
+    "status": "recibido"
    }
   ],
   "automation": {

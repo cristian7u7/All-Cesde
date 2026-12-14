@@ -31,7 +31,7 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 | Componente | Estado |
 |---|---|
 | Base compartida del equipo | Activa. La primera vez que el dueño abre el artefacto se carga sola la investigación inicial. |
-| Investigación diaria | Tarea programada creada: todos los días 6:53 a. m. hora Colombia, aviso al teléfono. Los lunes agrega agenda semanal; el primer día hábil del mes, calendario mensual. |
+| Investigación diaria | Tarea programada creada: todos los días 6:53 a. m. hora Colombia, aviso al teléfono. Recorre el Valle de Aburrá y el Oriente antioqueño por zonas (Medellín diario; sur lunes y jueves; norte martes y viernes; Oriente miércoles, sábado y domingo). Los lunes agrega agenda semanal; el primer día hábil del mes, calendario mensual. |
 | Escritura automática en el radar | **Funciona.** Las corridas del 8 y 9 dic 2026 escribieron directo en la base. Si una corrida no puede escribir, entrega un JSON para «Investigar eventos → Importar JSON». |
 | Botón «Investigar eventos» | Lanza la tarea programada si tienes el conector Claude Code Remote; si no, da el prompt para pedirlo en el chat e importar el resultado. |
 | Outlook (Microsoft 365) | Crear evento en tu calendario (como provisional) y borradores de correo. No envía correos solo. |
@@ -40,4 +40,4 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 
 ## Insumos que faltan de Cesde
 
-Validar el buyer persona de Grupos Empresariales (ya hay propuesta en el radar), perfil de estudiantes potenciales (la encuesta de oct. 2026 es de estudiantes ya matriculados), objetivos comerciales del periodo, portafolio vigente, manual de identidad (colores de marca), municipios prioritarios confirmados.
+Validar el buyer persona de Grupos Empresariales (ya hay propuesta en el radar), perfil de estudiantes potenciales (la encuesta de oct. 2026 es de estudiantes ya matriculados), objetivos comerciales del periodo, portafolio vigente, manual de identidad (colores de marca), 
