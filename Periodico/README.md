@@ -115,4 +115,4 @@ Buyer personas, objetivos de Mercadeo y Comercial, manual de identidad, fotograf
 
 ## Créditos
 
-© 2026 Cristian David Martinez Carmona. Todos los derechos reservados. Concepto, diseño editorial y desarrollo de Cesde Intelligence: Cristian David Martinez Carmona. Las noticias, cifras y marcas citadas pertenecen a sus respectivos medios y titulares.
+© 2026 Cristian David Martínez Carmona. Todos los derechos reservados. Concepto, diseño editorial y desarrollo de Cesde Intelligence: Cristian David Martínez Carmona. Las noticias, cifras y marcas citadas pertenecen a sus respectivos medios y titulares.
