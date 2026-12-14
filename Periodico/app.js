@@ -118,9 +118,9 @@ function flashPick() {
 }
 function showFlash(force) {
   const n = flashPick(), dl = $('#flash'); if (!n || !dl || dl.open) return;
-  const key = today() + '|' + n.id; let seen = ''; try { seen = localStorage.getItem('ci-flash-v2') || ''; } catch { }
+  const key = today() + '|' + n.id; let seen = ''; try { seen = localStorage.getItem('ci-flash-v3') || ''; } catch { }
   if (!force && seen === key) return;
-  try { localStorage.setItem('ci-flash-v2', key); } catch { }
+  try { localStorage.setItem('ci-flash-v3', key); } catch { }
   const c = CATS[n.categoria] || { n: '', c: 'var(--brand)' }, hoy = n.fechaDeteccion === today(), dato = arr(n.datosDestacados)[0];
   const sc = score(n), lv = level(sc), big = sc >= cfg().thresholds.alta, lvTxt = (LV.find(x => x[0] === lv) || [, ''])[1];
   const why = big ? firstSentence(n.impactoCesde || '') : '';
@@ -128,12 +128,14 @@ function showFlash(force) {
   dl.style.setProperty('--c', c.c);
   const kick = big ? `Gran impacto · ${hoy ? 'detectado hoy' : 'detectado ' + esc(fd(n.fechaDeteccion, { day: 'numeric', month: 'short' }))}` : (hoy ? 'Lo más nuevo del día' : 'Lo último detectado · ' + esc(fd(n.fechaDeteccion)));
   const ring = big ? `<div class="fl-score" style="--p:${Math.max(0, Math.min(100, sc))}" aria-label="Importancia ${sc} de 100, ${lvTxt}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="t"/><circle cx="18" cy="18" r="15.9" class="v" pathLength="100"/></svg><b>${sc}</b><small>${esc(lvTxt)}</small></div>` : '';
-  dl.innerHTML = `<div class="fl-in"><div class="fl-art">${media(n, { eager: true })}<span class="fl-tag">${big ? '⚡ Gran impacto' : hoy ? 'Nuevo hoy' : 'Lo más reciente'}</span>${ring}</div>
-  <div class="fl-tx"><div class="fl-k"><span class="fl-live" aria-hidden="true"></span>${kick}</div>
+  const photo = !!imgSrc(n), alt = `Portada de la noticia: ${short(n)}`;
+  const art = photo ? media(n, { eager: true }) : `<div class="media fl-poster"><div class="pz-tall">${newsPoster(n, { tall: true, alt })}</div><div class="pz-wide">${newsPoster(n, { alt })}</div></div>`;
+  dl.innerHTML = `<div class="fl-in"><div class="fl-art">${art}<span class="fl-tag">${big ? '⚡ Gran impacto' : hoy ? 'Nuevo hoy' : 'Lo más reciente'}</span>${ring}</div>
+  <div class="fl-tx"><div class="fl-k"><span class="fl-live" aria-hidden="true"></span>${kick}${big ? `<span class="fl-ks">· ${sc}/100</span>` : ''}</div>
    <span class="chip" style="--c:${c.c}"><i></i>${esc(c.n)}</span>
    <h2 id="flash-h">${esc(short(n))}</h2><p class="fl-d">${esc(dek(n))}</p>
    ${why ? `<div class="fl-why"><span>Por qué importa a Cesde</span>${esc(why)}</div>` : ''}
-   ${dato ? `<div class="fl-fig"><b>${esc(dato.valor)}</b><span>${esc(dato.etiqueta)}</span></div>` : ''}
+   ${dato && photo ? `<div class="fl-fig"><b>${esc(dato.valor)}</b><span>${esc(dato.etiqueta)}</span></div>` : ''}
    <p class="fl-m">Publicado ${esc(fd(n.fechaPublicacion))} · ${esc(n.fuente || arr(n.fuentes)[0]?.nombre || '')}${n.fechaDeteccion ? ' · detectado ' + esc(fd(n.fechaDeteccion)) : ''}</p>
    <div class="fl-b"><a class="btn pri" href="#nota-${esc(n.id)}" data-flashgo>Leer la noticia →</a><button class="btn" data-flashx>Ahora no</button></div></div>
   <button class="fl-x" data-flashx aria-label="Cerrar anuncio">✕</button></div>`;

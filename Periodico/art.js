@@ -92,9 +92,22 @@ function newsPoster(n, opts = {}) {
     ? `<text x="52" y="${150 + fs * .78}" font-family="${fam}" font-size="${fs}" fill="${P.fig}" letter-spacing="-1">${escA(fig)}</text><rect x="54" y="${172 + fs * .78}" width="64" height="6" rx="3" fill="${P.bar}"/><text x="52" y="${222 + fs * .78}" font-family="${sans}" font-weight="600" font-size="26" fill="${P.cap}" opacity=".88">${tsp(cap, 52, 26, 1.3)}</text>`
     : `<text x="52" y="168" font-family="${fam}" font-size="50" fill="${P.fig}">${tsp(head, 52, 50, 1.08)}</text>`;
   const right = r() > .5;
-  return `<svg viewBox="0 0 800 500" preserveAspectRatio="${opts.fit || 'xMidYMid slice'}" role="img" aria-label="${escA(opts.alt || '')}" xmlns="http://www.w3.org/2000/svg"><defs>${artDots(pid, P.dot, v ? .12 : .14)}</defs><rect width="800" height="500" fill="${P.bg}"/><rect x="470" y="0" width="330" height="500" fill="url(#${pid})"/>${v ? `<circle cx="${right ? 690 : 640}" cy="${right ? 120 : 380}" r="150" fill="${v === 1 ? t.a : ART_C.ink}" opacity="${v === 1 ? .9 : .18}"/>` : ''}<g transform="translate(455 120) scale(.46)">${m(r, t)}</g>
+  if (opts.tall) return posterTall(n, P, t, m, r, pid, v, d, inst, opts);
+  return `<svg viewBox="0 0 800 500" preserveAspectRatio="${opts.fit || 'xMinYMid slice'}" role="img" aria-label="${escA(opts.alt || '')}" xmlns="http://www.w3.org/2000/svg"><defs>${artDots(pid, P.dot, v ? .12 : .14)}</defs><rect width="800" height="500" fill="${P.bg}"/><rect x="470" y="0" width="330" height="500" fill="url(#${pid})"/>${v ? `<circle cx="${right ? 690 : 640}" cy="${right ? 120 : 380}" r="150" fill="${v === 1 ? t.a : ART_C.ink}" opacity="${v === 1 ? .9 : .18}"/>` : ''}<g transform="translate(455 120) scale(.46)">${m(r, t)}</g>
   <text x="52" y="92" font-family="${sans}" font-weight="800" font-size="19" letter-spacing="2.5" fill="${P.inst}">${escA(inst)}</text>${body}
   <text x="52" y="462" font-family="${sans}" font-weight="700" font-size="15" letter-spacing="1" fill="${P.foot}" opacity=".6">CESDE INTELLIGENCE</text></svg>`;
+}
+
+function posterTall(n, P, t, m, r, pid, v, d, inst, opts) {
+  const fam = "'DM Serif Display', Georgia, serif", sans = "Manrope, 'Segoe UI', sans-serif";
+  const fig = d ? String(d.valor) : '', fs = fig.length <= 4 ? 190 : fig.length <= 7 ? 128 : fig.length <= 10 ? 92 : 68;
+  const cap = d ? wrapA(d.etiqueta, 24).slice(0, 4) : [], head = !d ? wrapA(n.titularCorto || n.titular, 14).slice(0, 5) : [];
+  const fy = 250 + fs * .8;
+  const body = d
+    ? `<text x="48" y="${fy}" font-family="${fam}" font-size="${fs}" fill="${P.fig}" letter-spacing="-1">${escA(fig)}</text><rect x="50" y="${fy + 28}" width="72" height="7" rx="3.5" fill="${P.bar}"/><text x="48" y="${fy + 84}" font-family="${sans}" font-weight="600" font-size="30" fill="${P.cap}" opacity=".9">${tsp(cap, 48, 30, 1.3)}</text>`
+    : `<text x="48" y="280" font-family="${fam}" font-size="62" fill="${P.fig}">${tsp(head, 48, 62, 1.08)}</text>`;
+  return `<svg viewBox="0 0 600 800" preserveAspectRatio="${opts.fit || 'xMidYMid slice'}" role="img" aria-label="${escA(opts.alt || '')}" xmlns="http://www.w3.org/2000/svg"><defs>${artDots(pid, P.dot, v ? .12 : .14)}</defs><rect width="600" height="800" fill="${P.bg}"/><rect x="0" y="560" width="600" height="240" fill="url(#${pid})"/>${v ? `<circle cx="520" cy="${r() > .5 ? 120 : 680}" r="170" fill="${v === 1 ? t.a : ART_C.ink}" opacity="${v === 1 ? .85 : .18}"/>` : ''}<g transform="translate(200 560) scale(.5)">${m(r, t)}</g>
+  <text x="48" y="170" font-family="${sans}" font-weight="800" font-size="22" letter-spacing="3" fill="${P.inst}">${escA(inst)}</text>${body}</svg>`;
 }
 
 /* ---------- covers ---------- */

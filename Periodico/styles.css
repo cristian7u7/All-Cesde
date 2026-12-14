@@ -413,6 +413,14 @@ footer a:hover{color:var(--ink)}
 .fl-score b{font-family:var(--display);font-weight:400;font-size:32px;line-height:1}
 .fl-score small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc,#CDF42A)}
 .fl-big .cr{z-index:2;left:auto;right:10px}
-@media(max-height:620px){.fl-why{display:none}}
+@media(max-height:540px){.fl-why{display:none}}
 @media(max-width:760px){.fl-score{width:72px;height:72px;left:12px;bottom:12px}.fl-score b{font-size:24px}.fl-big .fl-art::after{background:linear-gradient(0deg,rgba(23,23,28,.6),transparent 50%)}}
 @media(prefers-reduced-motion:reduce){.fl-big .fl-tag{animation:none}}
+.fl-poster>div{position:absolute;inset:0}
+.fl-poster svg{width:100%;height:100%;display:block}
+.fl-poster .pz-wide{display:none}
+.fl-big .fl-art:has(.fl-poster)::after{background:linear-gradient(90deg,transparent 70%,rgba(23,23,28,.35))}
+@media(max-width:760px){.fl-poster .pz-tall{display:none}.fl-poster .pz-wide{display:block}}
+.fl-ks{display:none;white-space:nowrap}
+@media(max-width:760px){.fl-in:has(.fl-poster){grid-template-rows:minmax(150px,34%) minmax(0,1fr)}.fl-art:has(.fl-poster) .fl-tag{top:auto;bottom:12px}.fl-art:has(.fl-poster) .fl-score{display:none}.fl-art:has(.fl-poster)~.fl-tx .fl-ks{display:inline}}
+@media(max-width:760px){.fl-k{flex-wrap:wrap;row-gap:2px}}
