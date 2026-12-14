@@ -250,6 +250,16 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
 th{color:var(--mute);font-weight:600;font-size:13px}
 td.n{text-align:right;font-variant-numeric:tabular-nums}
 /* franjas del calendario */
+.news{position:relative;margin-bottom:22px;padding:20px 22px;border-radius:20px;border:1px solid var(--lc);background:linear-gradient(120deg,color-mix(in srgb,var(--lc) 22%,var(--s1)),var(--s1) 70%);box-shadow:0 10px 40px -18px var(--lc)}
+.news{min-width:0;overflow:hidden}.news .chip{white-space:normal;max-width:100%}.news h2,.news p{overflow-wrap:anywhere}
+.news .ntop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.news .nctl{display:flex;gap:6px;margin-left:auto}
+.nbadge{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--acc);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;animation:npulse 2s ease-in-out infinite}
+@keyframes npulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 25%,transparent)}}
+@media (prefers-reduced-motion:reduce){.nbadge{animation:none}}
+.news h2{font-family:var(--disp);font-stretch:115%;font-size:clamp(24px,3.2vw,36px);line-height:1.1;margin:4px 0 10px}
+.news .nwhy{max-width:80ch;margin:10px 0 0;font-size:15.5px}.news .nreg{margin:8px 0 0;color:var(--mute);font-size:14px}
+.news .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.blk.reg{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--s2)}.blk.reg.ok{border-color:var(--acc)}
 .band{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
 .band h3{font-size:14px;margin-bottom:8px}
 .bitems{display:flex;flex-wrap:wrap;gap:8px}

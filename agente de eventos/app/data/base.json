@@ -448,7 +448,8 @@
     "confidence": "alta"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "regLabel": "Formulario de inscripción (Ruta N)"
   },
   {
    "id": "cesde-tarifas-2026-cierre",
@@ -468,7 +469,7 @@
    "place": "Todas las sedes",
    "mode": "Interno",
    "link": "https://www.cesde.edu.co/matriculas-general/",
-   "regLink": null,
+   "regLink": "https://www.cesde.edu.co/matriculas-general/",
    "cost": null,
    "deadline": "2026-12-31",
    "audience": "Aspirantes a matrícula 2027-1 y sus familias.",
@@ -515,7 +516,9 @@
    },
    "fav": false,
    "discarded": false,
-   "keyDate": true
+   "keyDate": true,
+   "regLabel": "Página de matrículas de Cesde",
+   "regNote": "Hito interno: los aspirantes se matriculan en la página de Cesde o con los asesores."
   },
   {
    "id": "sapiencia-legalizacion-2027-1",
@@ -591,7 +594,8 @@
    },
    "fav": false,
    "discarded": false,
-   "keyDate": true
+   "keyDate": true,
+   "regNote": "Trámite de los beneficiarios en sapiencia.gov.co. Cesde acompaña la legalización."
   },
   {
    "id": "regreso-clases-medellin-2027",
@@ -669,7 +673,8 @@
     "confidence": "media"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "regNote": "No requiere inscripción: es una fecha de referencia del calendario escolar."
   },
   {
    "id": "colombiatex-2027",
@@ -746,7 +751,8 @@
     "confidence": "media"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "regNote": "Registro de visitantes en el sitio oficial de Colombiatex (Inexmoda) cuando se habilite."
   },
   {
    "id": "hay-festival-forum-medellin-2027",
@@ -822,7 +828,8 @@
     "confidence": "alta"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "regNote": "Programación y registro en el sitio oficial de Hay Festival cuando se publiquen."
   },
   {
    "id": "ferias-siguiente-nivel-2027",
@@ -899,7 +906,8 @@
     "confidence": "media"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "regNote": "Las organiza la Secretaría de Educación de Medellín: la participación de instituciones se gestiona con ella."
   },
   {
    "id": "festival-oportunidades-2027",
@@ -973,7 +981,8 @@
     "confidence": "media"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "regNote": "Sin enlace publicado. Contactar a la Alcaldía de Medellín (Desarrollo Económico)."
   },
   {
    "id": "empleo-fest-2027",
@@ -1050,7 +1059,8 @@
    "discarded": false,
    "expectedMonth": "2027-11",
    "expectedLabel": "septiembre a noviembre (ediciones: 29 sep y 12 nov 2026)",
-   "keyDate": true
+   "keyDate": true,
+   "regNote": "El registro publicado en 2026 era para asistentes. Para participar como institución, contactar a la Secretaría de Desarrollo Económico de Medellín."
   },
   {
    "id": "comfenalco-ferias-empleo-2027",
@@ -1122,7 +1132,8 @@
     "confidence": "media"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "regNote": "Sin enlace de inscripción para instituciones. Contactar a Comfenalco Antioquia."
   },
   {
    "id": "ferias-universitarias-colegios-2027",
@@ -1198,7 +1209,8 @@
     "confidence": "baja"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "regNote": "Cada colegio invita a las instituciones: contactar directamente a los colegios."
   },
   {
    "id": "centro-educa-2027",
@@ -1272,7 +1284,8 @@
     "confidence": "baja"
    },
    "fav": false,
-   "discarded": false
+   "discarded": false,
+   "regNote": "Sin enlace oficial de inscripción. Buscar el contacto del organizador en la nota de prensa."
   },
   {
    "kind": "hito",
@@ -1350,7 +1363,8 @@
     "verified": "2026-12-09",
     "status": "por-confirmar",
     "confidence": "media"
-   }
+   },
+   "regNote": "No requiere inscripción: es una campaña de Cesde (pauta digital y asesores)."
   },
   {
    "kind": "hito",
@@ -1424,7 +1438,8 @@
     "verified": "2026-12-09",
     "status": "confirmado",
     "confidence": "alta"
-   }
+   },
+   "regNote": "No requiere inscripción: es una campaña de Cesde (pauta digital y asesores)."
   },
   {
    "kind": "hito",
@@ -1496,7 +1511,8 @@
     "verified": "2026-12-09",
     "status": "por-confirmar",
     "confidence": "baja"
-   }
+   },
+   "regNote": "No requiere inscripción: es una campaña de Cesde (pauta digital y asesores)."
   },
   {
    "kind": "potencial",
@@ -1576,7 +1592,8 @@
     "verified": "2026-12-09",
     "status": "potencial",
     "confidence": "baja"
-   }
+   },
+   "regNote": "No requiere inscripción. Para volantear en espacio público, revisar permisos con la Alcaldía y las restricciones de acceso a la sede del examen."
   },
   {
    "kind": "potencial",
@@ -1655,7 +1672,8 @@
     "verified": "2026-12-09",
     "status": "potencial",
     "confidence": "baja"
-   }
+   },
+   "regNote": "No requiere inscripción. Para volantear en espacio público, revisar permisos con la Alcaldía y las restricciones de acceso a la sede del examen."
   },
   {
    "kind": "potencial",
@@ -1733,7 +1751,8 @@
     "verified": "2026-12-09",
     "status": "potencial",
     "confidence": "media"
-   }
+   },
+   "regNote": "Inscripción de expositores 2027 no publicada. Pedir stand a los organizadores desde feriacampusu.com."
   },
   {
    "kind": "potencial",
@@ -1810,7 +1829,8 @@
     "verified": "2026-12-09",
     "status": "potencial",
     "confidence": "media"
-   }
+   },
+   "regNote": "Venta de stands 2027 no publicada. Contactar a Comic Con Colombia desde su sitio oficial."
   },
   {
    "kind": "potencial",
@@ -1888,7 +1908,8 @@
     "verified": "2026-12-09",
     "status": "potencial",
     "confidence": "media"
-   }
+   },
+   "regNote": "Participación de instituciones a través de la Secretaría de la Juventud de Medellín. Inscripción 2027 no publicada."
   },
   {
    "kind": "potencial",
@@ -1964,7 +1985,8 @@
     "verified": "2026-12-09",
     "status": "potencial",
     "confidence": "media"
-   }
+   },
+   "regNote": "Inscripción de aliados 2027 no publicada. Contactar a los organizadores desde su sitio oficial."
   },
   {
    "kind": "potencial",
@@ -2041,7 +2063,8 @@
     "verified": "2026-12-09",
     "status": "potencial",
     "confidence": "media"
-   }
+   },
+   "regNote": "Programa de la Secretaría de Educación: participar como aliado requiere contacto directo."
   }
  ],
  "alerts": [

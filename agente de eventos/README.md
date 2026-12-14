@@ -10,12 +10,14 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 | Sección | Para qué |
 |---|---|
 | Inicio | Radar de 90 días por línea, «¿Dónde debería estar Cesde?», indicadores (clic = filtro), destacados, próximos días y alertas. |
+| Inicio · anuncio | Cuando entra un evento nuevo (detectado en los últimos 7 días) aparece arriba como **anuncio**, con botón de inscripción o página oficial. Se puede pasar entre anuncios u ocultarlos (se recuerda en cada navegador). |
 | Calendario | Mes, semana o agenda. Por defecto muestra solo lo **relevante para Cesde** (prioridad alta/crítica, admisiones de universidades públicas y fechas clave); botón «Todos» para ver el resto. Periodos largos van en una franja arriba (no llenan las celdas). Eventos recurrentes sin fecha 2027 (Campus U, Empleo Fest, Medayoung, Comic Con, Biz Fest, exámenes UNAL/UdeA) aparecen como «Esperados este mes». Filtro por línea. Clic = ficha lateral. |
 | Explorar eventos | Búsqueda, filtros combinables, filtros guardados, orden, favoritos, descartar, comparar hasta 3. |
 | Técnico Regular, Grupos Empresariales, Padres, Colegios | Vista por línea con su buyer persona y mejores oportunidades. |
 | Oportunidades | Ranking con recomendación completa y «lo que podríamos estar dejando pasar». |
 | Seguimiento | Kanban de 8 estados (arrastrar o selector). En la ficha: responsable, tareas, comentarios, decisiones, historial. |
 | Alertas | Alertas de cada investigación + calculadas (cierres a 14 días, inicia en 7 días, prioritaria sin gestionar). Estados nueva/leída/en seguimiento/resuelta. |
+| Cómo inscribirse | Cada ficha trae el bloque «Cómo inscribirse»: botón directo al formulario oficial si existe; si no, a quién contactar y la página oficial. Las tarjetas muestran «Inscribirse» cuando hay formulario. Si el agente encuentra que se abrió una inscripción, crea una alerta «Inscripción abierta». |
 | Informes | Agenda semanal, calendario mensual, oportunidades, gestión. Copiar, descargar .md o borrador en Outlook. |
 | Buyer personas | Técnico Regular: 4 perfiles de la encuesta Cesde (oct. 2026) + padre/acudiente decisor, con mensaje clave y pregunta guía. Grupos Empresariales: «Aprendiz que estudia y trabaja» y «Empresa que contrata aprendices», armados con lo que Cesde publica (sin encuesta) **por validar**. Colegios: criterios exploratorios **por validar**. Afinidad por tipo de evento editable; al cambiarla cambian los puntajes. |
 | Fuentes | Directorio editable con fecha de consulta, resultado, disponibilidad y observaciones. |
