@@ -106,7 +106,7 @@ function imgSrc(o, field = 'imagen') { const u = String(o?.[field] || ''); retur
 const IMG_LABEL = { 'ilustracion-ia': 'Ilustración IA', fotografia: 'Fotografía', 'recurso-institucional': 'Recurso institucional', infografia: 'Infografía', 'ilustracion-svg': 'Ilustración' };
 function media(n, o = {}) {
   const src = imgSrc(n), alt = n.imagenAlt || `Ilustración sobre ${CATS[n.categoria]?.n || 'la noticia'}`;
-  const pic = src ? `<img src="${esc(src)}" alt="${esc(alt)}" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" data-fb="${esc(n.categoria)}|${esc(n.id)}">` : illus(n.categoria, n.id, { alt });
+  const pic = src ? `<img src="${esc(src)}" alt="${esc(alt)}" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" data-fb="${esc(n.categoria)}|${esc(n.id)}">` : newsPoster(n, { alt: alt + '. Portada con el dato principal de la noticia' });
   const cr = o.credit !== false && src && n.imagenTipo === 'ilustracion-ia' ? `<span class="cr">Ilustración IA</span>` : '';
   return `<div class="media${o.cls ? ' ' + o.cls : ''}"${o.ratio ? ` style="aspect-ratio:${o.ratio}"` : ''}>${pic}${cr}${o.save ? saveBtn(n) : ''}</div>`;
 }

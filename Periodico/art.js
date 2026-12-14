@@ -75,6 +75,28 @@ function illus(key, seed = key, opts = {}) {
   return `<svg viewBox="0 0 800 500" preserveAspectRatio="${opts.fit || 'xMidYMid slice'}" role="img" aria-label="${escA(opts.alt || 'Ilustración editorial')}" xmlns="http://www.w3.org/2000/svg"><defs>${artDots(pid, t.b)}</defs><rect width="800" height="500" fill="${t.bg}"/><rect x="${r() > .5 ? 0 : 520}" y="0" width="280" height="500" fill="url(#${pid})"/><g${flip}>${m(r, t)}</g></svg>`;
 }
 
+/* ---------- per-news poster: uses the story's own figure, institution and topic ---------- */
+function newsPoster(n, opts = {}) {
+  const key = n.categoria, t = ART_THEME[key] || ART_THEME.mercado, r = artSeed(n.id + key), m = MOTIFS[key] || MOTIFS.mercado, pid = 'p' + Math.floor(r() * 1e9);
+  const v = Math.floor(artSeed('v' + n.id)() * 3);
+  const P = [{ bg: t.bg, fig: t.b, cap: ART_C.ink, inst: t.a, bar: t.a, dot: t.b, foot: ART_C.ink },
+             { bg: ART_C.ink, fig: '#FFFFFF', cap: '#E9E6F0', inst: ART_C.lim, bar: t.a, dot: '#FFFFFF', foot: '#FFFFFF' },
+             { bg: t.a, fig: '#FFFFFF', cap: '#FFFFFF', inst: ART_C.lim, bar: '#FFFFFF', dot: '#FFFFFF', foot: '#FFFFFF' }][v];
+  const d = (n.datosDestacados || [])[0] || (n.cifra ? { valor: n.cifra, etiqueta: n.cifraTexto } : null);
+  const inst = String(n.institucion || '').split('·')[0].trim().toUpperCase().slice(0, 34);
+  const fig = d ? String(d.valor) : '', fs = fig.length <= 4 ? 150 : fig.length <= 7 ? 116 : fig.length <= 10 ? 84 : 62;
+  const cap = d ? wrapA(d.etiqueta, 30).slice(0, 3) : [];
+  const head = !d ? wrapA(n.titularCorto || n.titular, 18).slice(0, 4) : [];
+  const fam = "'DM Serif Display', Georgia, serif", sans = "Manrope, 'Segoe UI', sans-serif";
+  const body = d
+    ? `<text x="52" y="${150 + fs * .78}" font-family="${fam}" font-size="${fs}" fill="${P.fig}" letter-spacing="-1">${escA(fig)}</text><rect x="54" y="${172 + fs * .78}" width="64" height="6" rx="3" fill="${P.bar}"/><text x="52" y="${222 + fs * .78}" font-family="${sans}" font-weight="600" font-size="26" fill="${P.cap}" opacity=".88">${tsp(cap, 52, 26, 1.3)}</text>`
+    : `<text x="52" y="168" font-family="${fam}" font-size="50" fill="${P.fig}">${tsp(head, 52, 50, 1.08)}</text>`;
+  const right = r() > .5;
+  return `<svg viewBox="0 0 800 500" preserveAspectRatio="${opts.fit || 'xMidYMid slice'}" role="img" aria-label="${escA(opts.alt || '')}" xmlns="http://www.w3.org/2000/svg"><defs>${artDots(pid, P.dot, v ? .12 : .14)}</defs><rect width="800" height="500" fill="${P.bg}"/><rect x="470" y="0" width="330" height="500" fill="url(#${pid})"/>${v ? `<circle cx="${right ? 690 : 640}" cy="${right ? 120 : 380}" r="150" fill="${v === 1 ? t.a : ART_C.ink}" opacity="${v === 1 ? .9 : .18}"/>` : ''}<g transform="translate(455 120) scale(.46)">${m(r, t)}</g>
+  <text x="52" y="92" font-family="${sans}" font-weight="800" font-size="19" letter-spacing="2.5" fill="${P.inst}">${escA(inst)}</text>${body}
+  <text x="52" y="462" font-family="${sans}" font-weight="700" font-size="15" letter-spacing="1" fill="${P.foot}" opacity=".6">CESDE INTELLIGENCE</text></svg>`;
+}
+
 /* ---------- covers ---------- */
 function wrapA(text, max) { const out = []; let line = ''; for (const w of String(text || '').split(/\s+/)) { if ((line + ' ' + w).trim().length > max && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); } if (line) out.push(line); return out; }
 const tsp = (lines, x, size, lh) => lines.map((l, i) => `<tspan x="${x}" dy="${i ? size * lh : 0}">${escA(l)}</tspan>`).join('');
@@ -89,7 +111,7 @@ function cover(ed, img, fallbackKey, fechaTxt) {
   const meta = `${tipo} · Nº ${ed.numero ?? '—'} · ${fechaTxt || ''}`;
   const pic = (x, y, w, h, clip) => img && img.href
     ? `<image href="${escA(img.href)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"${clip ? ` clip-path="url(#${clip})"` : ''}/>`
-    : `<g${clip ? ` clip-path="url(#${clip})"` : ''}><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">${illus(fallbackKey || 'mercado', ed.id || title).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></g>`;
+    : `<g${clip ? ` clip-path="url(#${clip})"` : ''}><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">${(fallbackKey && typeof fallbackKey === 'object' ? newsPoster(fallbackKey) : illus(fallbackKey || 'mercado', ed.id || title)).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></g>`;
   const label = escA(`Portada: ${title}`);
   const open = `<svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">`;
   if (tpl === 'A') {
