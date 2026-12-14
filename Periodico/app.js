@@ -80,7 +80,7 @@ V.inicio = () => {
   const ed = latestDaily(), h = hourBog(), hi = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
   if (!ed) return homeBody(null, true);
   const lead = edLead(ed), t = ed.tiempoLectura || [lead, ...arr(ed.destacadosIds).map(newsById)].filter(Boolean).reduce((a, n) => a + mins(n), 0);
-  return `<section class="today"><div><div class="hi">${hi}. Esta es la ${esc(edName(ed).toLowerCase())} · ${esc(fdl(ed.fecha))}</div><h1>${esc(edTitle(ed))}</h1><p>${esc(ed.subtituloEditorial || '')} ${arr(ed.newsIds).length} historias; lo esencial se lee en unos ${t} minutos.</p><a class="btn" href="#edicion-${esc(ed.id)}">Ver la edición completa</a></div><a class="mini" href="#edicion-${esc(ed.id)}" aria-label="Portada de la edición">${coverSVG(ed)}</a></section>${newsBox()}${dateBlock()}${homeBody(ed, true)}`;
+  return `<section class="today"><div><div class="hi">${hi}. Esta es la ${esc(edName(ed).toLowerCase())} · ${esc(fdl(ed.fecha))}</div><h1>${esc(edTitle(ed))}</h1><p>${esc(ed.subtituloEditorial || '')} ${arr(ed.newsIds).length} historias; lo esencial se lee en unos ${t} minutos.</p><a class="btn" href="#edicion-${esc(ed.id)}">Ver la edición completa</a>${flashPick() ? ' <button class="btn" data-flashshow>✦ Lo más nuevo</button>' : ''}</div><a class="mini" href="#edicion-${esc(ed.id)}" aria-label="Portada de la edición">${coverSVG(ed)}</a></section>${newsBox()}${dateBlock()}${homeBody(ed, true)}`;
 };
 
 /* ---------- novedades & fechas ---------- */
@@ -106,6 +106,32 @@ function dateView(d) {
   <div class="grid3 sec" style="margin-top:12px">${list.map(n => card(n)).join('')}</div>`;
 }
 V.fechas = () => dateView('');
+
+/* ---------- anuncio: lo más nuevo ---------- */
+function flashPick() {
+  const t = today(), ok = n => { const d = pubDay(n); return d && days(d, t) >= 0 && days(d, t) <= 30; };
+  const L = D('news').filter(ok); if (!L.length) return null;
+  const last = L.map(n => String(n.fechaDeteccion || '')).sort().pop();
+  return sorted(L.filter(n => String(n.fechaDeteccion || '') === last))[0];
+}
+function showFlash(force) {
+  const n = flashPick(), dl = $('#flash'); if (!n || !dl || dl.open) return;
+  const key = today() + '|' + n.id; let seen = ''; try { seen = localStorage.getItem('ci-flash') || ''; } catch { }
+  if (!force && seen === key) return;
+  try { localStorage.setItem('ci-flash', key); } catch { }
+  const c = CATS[n.categoria] || { n: '', c: 'var(--brand)' }, hoy = n.fechaDeteccion === today(), dato = arr(n.datosDestacados)[0];
+  dl.style.setProperty('--c', c.c);
+  dl.innerHTML = `<div class="fl-in"><div class="fl-art">${media(n, { eager: true })}<span class="fl-tag">${hoy ? 'Nuevo hoy' : 'Lo más reciente'}</span></div>
+  <div class="fl-tx"><div class="fl-k"><span class="fl-live" aria-hidden="true"></span>${hoy ? 'Lo más nuevo del día' : 'Lo último detectado · ' + esc(fd(n.fechaDeteccion))}</div>
+   <span class="chip" style="--c:${c.c}"><i></i>${esc(c.n)}</span>
+   <h2 id="flash-h">${esc(short(n))}</h2><p class="fl-d">${esc(dek(n))}</p>
+   ${dato ? `<div class="fl-fig"><b>${esc(dato.valor)}</b><span>${esc(dato.etiqueta)}</span></div>` : ''}
+   <p class="fl-m">Publicado ${esc(fd(n.fechaPublicacion))} · ${esc(n.fuente || arr(n.fuentes)[0]?.nombre || '')}${n.fechaDeteccion ? ' · detectado ' + esc(fd(n.fechaDeteccion)) : ''}</p>
+   <div class="fl-b"><a class="btn pri" href="#nota-${esc(n.id)}" data-flashgo>Leer la noticia →</a><button class="btn" data-flashx>Ahora no</button></div></div>
+  <button class="fl-x" data-flashx aria-label="Cerrar anuncio">✕</button></div>`;
+  dl.showModal(); dl.querySelector('[data-flashgo]').focus();
+}
+function closeFlash() { const dl = $('#flash'); if (dl?.open) dl.close(); }
 
 /* ---------- editions ---------- */
 V.ediciones = () => {
@@ -520,6 +546,7 @@ function render() {
   $('#progress').hidden = !r.startsWith('nota-');
   const nn = r.startsWith('nota-') ? newsById(r.slice(5)) : null; document.title = nn ? short(nn) + ' · Cesde Intelligence' : 'Cesde Intelligence';
   resolveAuthors();
+  if (r === 'inicio' && !S.flashTried && S.mode !== 'cargando') { S.flashTried = true; setTimeout(() => showFlash(false), 600); }
 }
 async function resolveAuthors() { const els = $$('[data-author]').filter(e => e.dataset.author); if (!els.length || !S.user?.profiles) return; try { const ps = await S.user.profiles([...new Set(els.map(e => e.dataset.author))]); for (const e of els) { const w2 = e.querySelector('.who'); if (w2) w2.textContent = ps?.[e.dataset.author]?.name || 'Colaborador'; } } catch { } }
 let lastR = route();
@@ -547,6 +574,9 @@ document.addEventListener('click', async e => {
   if (d.pop) { openPop(d.pop, t); return; }
   if (t.id === 'b-tools') { openPop('tools', t); return; }
   if (t.id === 'b-news') { openPop('news', t); return; }
+  if (d.flashshow !== undefined) { showFlash(true); return; }
+  if (d.flashx !== undefined) { closeFlash(); return; }
+  if (d.flashgo !== undefined) { closeFlash(); return; }
   if (d.nwk) { S.f[d.nwk] = { ...(S.f[d.nwk] || {}), nw: '1' }; closePops(); if (route() === d.nwk) { e.preventDefault(); render(); } return; }
   if (d.seennew !== undefined) { const ids = novedades().L.map(n => n.id); S.prefs.seenNew = [...new Set([...arr(S.prefs.seenNew), ...ids])].slice(-2000); savePrefs(); closePops(); render(); toast(ids.length + ' novedades marcadas como vistas'); return; }
   if (t.id === 'b-search') { openPop('search', t); return; }
@@ -650,4 +680,5 @@ document.addEventListener('submit', async e => {
   }
 });
 
+$('#flash')?.addEventListener('click', e => { if (e.target === e.currentTarget) closeFlash(); });
 boot();
