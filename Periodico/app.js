@@ -116,9 +116,9 @@ function flashPick() {
 }
 function showFlash(force) {
   const n = flashPick(), dl = $('#flash'); if (!n || !dl || dl.open) return;
-  const key = today() + '|' + n.id; let seen = ''; try { seen = localStorage.getItem('ci-flash') || ''; } catch { }
+  const key = today() + '|' + n.id; let seen = ''; try { seen = localStorage.getItem('ci-flash-v2') || ''; } catch { }
   if (!force && seen === key) return;
-  try { localStorage.setItem('ci-flash', key); } catch { }
+  try { localStorage.setItem('ci-flash-v2', key); } catch { }
   const c = CATS[n.categoria] || { n: '', c: 'var(--brand)' }, hoy = n.fechaDeteccion === today(), dato = arr(n.datosDestacados)[0];
   dl.style.setProperty('--c', c.c);
   dl.innerHTML = `<div class="fl-in"><div class="fl-art">${media(n, { eager: true })}<span class="fl-tag">${hoy ? 'Nuevo hoy' : 'Lo más reciente'}</span></div>
