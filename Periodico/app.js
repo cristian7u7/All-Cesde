@@ -111,6 +111,8 @@ V.fechas = () => dateView('');
 function flashPick() {
   const t = today(), fresh = n => { const d = pubDay(n); return d && days(d, t) >= 0 && days(d, t) <= 30; };
   const L = D('news').filter(fresh); if (!L.length) return null;
+  const age = n => days(pubDay(n), t), hot = L.filter(n => age(n) <= 2).sort((a, b) => age(a) - age(b) || score(b) - score(a));
+  if (hot[0]) return hot[0];
   const hi = cfg().thresholds.alta;
   for (const w of [7, 14]) { const c = sorted(L.filter(n => n.fechaDeteccion && days(n.fechaDeteccion, t) <= w)); if (c[0] && score(c[0]) >= hi) return c[0]; }
   const last = L.map(n => String(n.fechaDeteccion || '')).sort().pop();
@@ -118,19 +120,20 @@ function flashPick() {
 }
 function showFlash(force) {
   const n = flashPick(), dl = $('#flash'); if (!n || !dl || dl.open) return;
-  const key = today() + '|' + n.id; let seen = ''; try { seen = localStorage.getItem('ci-flash-v3') || ''; } catch { }
+  const key = today() + '|' + n.id; let seen = ''; try { seen = localStorage.getItem('ci-flash-v4') || ''; } catch { }
   if (!force && seen === key) return;
-  try { localStorage.setItem('ci-flash-v3', key); } catch { }
+  try { localStorage.setItem('ci-flash-v4', key); } catch { }
   const c = CATS[n.categoria] || { n: '', c: 'var(--brand)' }, hoy = n.fechaDeteccion === today(), dato = arr(n.datosDestacados)[0];
-  const sc = score(n), lv = level(sc), big = sc >= cfg().thresholds.alta, lvTxt = (LV.find(x => x[0] === lv) || [, ''])[1];
+  const sc = score(n), lv = level(sc), ag = days(pubDay(n), today()), hot = ag >= 0 && ag <= 2, gi = sc >= cfg().thresholds.alta, big = gi || hot, lvTxt = (LV.find(x => x[0] === lv) || [, ''])[1];
+  const when = ag === 0 ? 'publicado hoy' : ag === 1 ? 'publicado ayer' : 'publicado ' + fd(n.fechaPublicacion, { day: 'numeric', month: 'short' });
   const why = big ? firstSentence(n.impactoCesde || '') : '';
-  dl.className = 'flash' + (big ? ' fl-big fl-' + lv : '');
+  dl.className = 'flash' + (big ? ' fl-big fl-' + lv : '') + (hot ? ' fl-hot' : '');
   dl.style.setProperty('--c', c.c);
-  const kick = big ? `Gran impacto · ${hoy ? 'detectado hoy' : 'detectado ' + esc(fd(n.fechaDeteccion, { day: 'numeric', month: 'short' }))}` : (hoy ? 'Lo más nuevo del día' : 'Lo último detectado · ' + esc(fd(n.fechaDeteccion)));
+  const kick = hot ? `Última hora · ${esc(when)}${gi ? ' · gran impacto' : ''}` : gi ? `Gran impacto · ${hoy ? 'detectado hoy' : 'detectado ' + esc(fd(n.fechaDeteccion, { day: 'numeric', month: 'short' }))}` : (hoy ? 'Lo más nuevo del día' : 'Lo último detectado · ' + esc(fd(n.fechaDeteccion)));
   const ring = big ? `<div class="fl-score" style="--p:${Math.max(0, Math.min(100, sc))}" aria-label="Importancia ${sc} de 100, ${lvTxt}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="t"/><circle cx="18" cy="18" r="15.9" class="v" pathLength="100"/></svg><b>${sc}</b><small>${esc(lvTxt)}</small></div>` : '';
   const photo = !!imgSrc(n), alt = `Portada de la noticia: ${short(n)}`;
   const art = photo ? media(n, { eager: true }) : `<div class="media fl-poster"><div class="pz-tall">${newsPoster(n, { tall: true, alt })}</div><div class="pz-wide">${newsPoster(n, { alt })}</div></div>`;
-  dl.innerHTML = `<div class="fl-in"><div class="fl-art">${art}<span class="fl-tag">${big ? '⚡ Gran impacto' : hoy ? 'Nuevo hoy' : 'Lo más reciente'}</span>${ring}</div>
+  dl.innerHTML = `<div class="fl-in"><div class="fl-art">${art}<span class="fl-tag">${hot ? '<i class="fl-dot"></i>Última hora' : gi ? '⚡ Gran impacto' : hoy ? 'Nuevo hoy' : 'Lo más reciente'}</span>${ring}</div>
   <div class="fl-tx"><div class="fl-k"><span class="fl-live" aria-hidden="true"></span>${kick}${big ? `<span class="fl-ks">· ${sc}/100</span>` : ''}</div>
    <span class="chip" style="--c:${c.c}"><i></i>${esc(c.n)}</span>
    <h2 id="flash-h">${esc(short(n))}</h2><p class="fl-d">${esc(dek(n))}</p>

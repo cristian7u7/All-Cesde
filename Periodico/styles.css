@@ -424,3 +424,14 @@ footer a:hover{color:var(--ink)}
 .fl-ks{display:none;white-space:nowrap}
 @media(max-width:760px){.fl-in:has(.fl-poster){grid-template-rows:minmax(150px,34%) minmax(0,1fr)}.fl-art:has(.fl-poster) .fl-tag{top:auto;bottom:12px}.fl-art:has(.fl-poster) .fl-score{display:none}.fl-art:has(.fl-poster)~.fl-tx .fl-ks{display:inline}}
 @media(max-width:760px){.fl-k{flex-wrap:wrap;row-gap:2px}}
+/* última hora */
+.fl-hot .fl-in{--hi:#FF5D31}
+.fl-hot .fl-in::before{background:linear-gradient(90deg,#FF5D31,#DB2771,#CDF42A)}
+.fl-hot .fl-tag{background:#FF3B30;color:#fff;display:inline-flex;align-items:center;gap:8px;animation:flHot 1.8s ease-in-out infinite}
+.fl-dot{width:9px;height:9px;border-radius:50%;background:#fff;display:inline-block;animation:flDot 1s steps(2,start) infinite}
+@keyframes flDot{to{visibility:hidden}}
+@keyframes flHot{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,.6)}50%{box-shadow:0 0 0 10px rgba(255,59,48,0)}}
+.fl-hot .fl-k{color:#FF7A52}
+.fl-hot .fl-live{background:#FF3B30}
+.fl-hot .fl-b .btn.pri{background:#FF3B30;border-color:#FF3B30}
+@media(prefers-reduced-motion:reduce){.fl-hot .fl-tag,.fl-dot{animation:none}}
