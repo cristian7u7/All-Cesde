@@ -59,7 +59,8 @@ p{margin:0}
 .btn.sm{min-height:34px;padding:0 11px;font-size:13px;border-radius:9px}
 .btn.ghost{background:none}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
-.view{padding:clamp(20px,3vw,40px) max(3vw,16px) 80px;max-width:1440px;width:100%}
+.foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding:18px max(3vw,16px) 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;max-width:1440px;width:100%}.foot b{color:var(--ink);font-weight:600}
+.view{padding:clamp(20px,3vw,40px) max(3vw,16px) 40px;max-width:1440px;width:100%}
 .banner{margin:12px max(3vw,16px) 0;padding:10px 14px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-size:14px;color:var(--mute)}
 .banner b{color:var(--ink)}
 .banner.warn{border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}
@@ -356,6 +357,7 @@ table{font-size:13px}th,td{padding:6px 4px}
     </header>
     <div id="banner"></div>
     <main class="view" id="view"><div class="skel">Cargando el radar…</div></main>
+    <footer class="foot"><span>© 2026 Cristian David Martínez Carmona. Todos los derechos reservados.</span><span>CESDE EVENT RADAR · Diseño y desarrollo: <b>Cristian David Martínez Carmona</b></span></footer>
   </div>
 </div>
 <div class="scrim" id="scrim"></div>

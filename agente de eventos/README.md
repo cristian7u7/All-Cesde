@@ -41,3 +41,8 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 ## Insumos que faltan de Cesde
 
 Validar el buyer persona de Grupos Empresariales (ya hay propuesta en el radar), perfil de estudiantes potenciales (la encuesta de oct. 2026 es de estudiantes ya matriculados), objetivos comerciales del periodo, portafolio vigente, manual de identidad (colores de marca).
+
+## Créditos
+
+© 2026 Cristian David Martínez Carmona. Todos los derechos reservados.
+CESDE EVENT RADAR: diseño y desarrollo de Cristian David Martínez Carmona.
