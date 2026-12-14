@@ -112,3 +112,7 @@ Buyer personas, objetivos de Mercadeo y Comercial, manual de identidad, fotograf
 - Anuncio de **Gran impacto** (14 dic 2026): el anuncio elige la historia de mayor importancia (75 o más) detectada en los últimos 7 días (si no hay, 14 días), publicada hace 30 días o menos. Se muestra en negro y morado con acentos magenta y lima (naranja si es crítica), con anillo de puntaje y «Por qué importa a Cesde». Si no hay ninguna de gran impacto, vuelve al anuncio claro de «lo más reciente».
 - Portadas por noticia: las historias sin foto muestran una portada propia con su dato principal, la institución y el motivo de su sección, con tres variantes de color. Ya no se usa una ilustración genérica por sección en las tarjetas. Las imágenes IA específicas por noticia quedaron pendientes: ElevenLabs sin créditos, Vercel AI Gateway pide tarjeta, Picsart con 5 créditos y Canva no permite exportar el diseño.
 - Anuncio de **Última hora** (14 dic 2026): si hay historias publicadas en las últimas 48 horas, el anuncio muestra la de publicación más reciente (desempata la importancia), con etiqueta roja «Última hora» y la fecha («publicado hoy/ayer»). Si además tiene 75 o más, añade «gran impacto». La tarea diaria ahora busca primero lo publicado en las últimas 48 horas.
+
+## Créditos
+
+© 2026 Cristian David Martinez Carmona. Todos los derechos reservados. Concepto, diseño editorial y desarrollo de Cesde Intelligence: Cristian David Martinez Carmona. Las noticias, cifras y marcas citadas pertenecen a sus respectivos medios y titulares.
