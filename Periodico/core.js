@@ -25,18 +25,40 @@ const LV = [['critica', 'Crítica'], ['alta', 'Alta'], ['media', 'Media'], ['baj
 const TIPOS_ED = { diaria: 'Edición diaria', semanal: 'Edición semanal', mensual: 'Edición mensual', especial: 'Edición especial' };
 const AREAS = ['Mercadeo', 'Comercial', 'Dirección', 'Innovación', 'Empleabilidad', 'Comunicaciones'];
 const ESTADOS_ACC = ['Por evaluar', 'En evaluación', 'Aprobada', 'En ejecución', 'Completada', 'Descartada'];
+/* ---------- competencia ---------- */
+const TIPOS_MOV = { oferta: ['Nuevo programa u oferta', '#DB2771'], precio: ['Precio, beca o financiación', '#E0532A'], convocatoria: ['Convocatoria y cupos', '#652D90'], campana: ['Campaña y mensaje', '#C0399B'], alianza: ['Alianza o convenio', '#2F9E76'], sede: ['Sede o expansión', '#1C9AD6'], resultado: ['Resultados y cifras', '#5C7A00'], institucional: ['Institucional', '#4B5563'] };
+const FAM = [['software', 'Software y sistemas'], ['salud', 'Salud y enfermería'], ['infancia', 'Primera infancia y adulto mayor'], ['gastro', 'Gastronomía'], ['creativas', 'Diseño y creativas'], ['admin', 'Administración y contabilidad'], ['mercadeo', 'Mercadeo y ventas'], ['talento', 'Talento humano'], ['logistica', 'Logística y comercio'], ['electro', 'Electromecánica y energía'], ['sst', 'Seguridad y salud en el trabajo']];
+const SEG = { etdh: 'ETDH privada', publica: 'IES pública', privada: 'IES privada', nacional: 'Pública nacional', caja: 'Caja de compensación', programa: 'Programa público gratuito' };
+const AMEN = { alta: ['Amenaza alta', '#DC2626'], media: ['Amenaza media', '#D97706'], baja: ['Amenaza baja', '#2F9E76'] };
+const COSTO = { gratis: 'Gratis', bajo: 'Bajo', medio: 'Medio', alto: 'Alto' };
+/* referencia propia para el mapa: tarifas 2026 publicadas en cesde.edu.co (por semestre) */
+const CESDE_REF = { id: 'cesde', nombre: 'Cesde', segmento: 'etdh', costo: 'medio', tiempoMeses: 12, familias: FAM.map(f => f[0]), sedes: ['Medellín', 'Bello', 'Rionegro', 'Apartadó'], modalidades: ['presencial', 'virtual', 'dual'] };
+const movById = id => D('movimientos').find(m => m.id === id);
+const movsOf = cid => byDate2(D('movimientos').filter(m => m.competidorId === cid));
+function byDate2(l) { return [...l].sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')) || String(b.fechaDeteccion || '').localeCompare(String(a.fechaDeteccion || ''))); }
 const DEF_W = { impacto: 30, competitiva: 25, comercial: 15, urgencia: 15, pertinencia: 10, novedad: 5 };
 const DEF_CFG = { weights: DEF_W, thresholds: { critica: 90, alta: 75, media: 60, baja: 40 }, alertas: { umbral: 75, vigenciaDias: 30, naturalezas: Object.keys(NAT), categorias: Object.keys(CATS) }, brand: { primario: '#DB2771' }, programas: [], personas: [], objetivos: [], territorios: ['Medellín', 'Antioquia', 'Colombia', 'Internacional'], temas: [], areas: AREAS, schedule: {} };
 
 /* ---------- state ---------- */
 const S = { db: null, user: null, uid: null, canWrite: null, canEdit: false, assets: null, mode: 'cargando',
-  d: { news: [], competitors: [], sources: [], editions: [], runs: [], alerts: {}, notes: [], acciones: [], cfg: null }, got: {}, snap: null,
+  d: { news: [], competitors: [], sources: [], editions: [], runs: [], alerts: {}, notes: [], acciones: [], movimientos: [], cfg: null }, got: {}, snap: null,
   prefs: { read: [], fav: [], readAlerts: [], later: [], savedEds: [], history: {}, interests: { area: '', temas: [], categorias: [], competidores: [], territorios: [] }, lastVisit: '', prevVisit: '', seenNew: [], fs: 18 },
   f: {}, chat: [], busy: false, ask: {} };
 const cfg = () => { const c = S.d.cfg || S.snap?.config || {}; return { ...DEF_CFG, ...c, weights: { ...DEF_W, ...(c.weights || {}) }, thresholds: { ...DEF_CFG.thresholds, ...(c.thresholds || {}) }, alertas: { ...DEF_CFG.alertas, ...(c.alertas || {}) }, brand: { ...DEF_CFG.brand, ...(c.brand || {}) } }; };
 const useDb = () => S.mode === 'db';
 const canWrite = () => useDb() && S.canWrite !== false;
-const D = k => { if (useDb()) return S.d[k]; const s = S.snap || {}; return ({ news: arr(s.news), competitors: arr(s.competitors), sources: arr(s.sources), editions: arr(s.editions), runs: arr(s.runs), alerts: S.d.alerts || {}, notes: S.d.notes, acciones: S.d.acciones })[k] ?? []; };
+/* admin = Editor/propietario: configuración, noticias, fuentes, competidores, ediciones e importación */
+const canAdmin = () => useDb() && S.canEdit === true;
+/* saneamiento: todo lo que llega de la base o de la web se trata como texto plano */
+const CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, TAG_RE = /<\/?[a-zA-Z!][^<>]{0,500}>/g;
+function san(v, d = 0) {
+  if (typeof v === 'string') return v.replace(CTRL_RE, '').replace(TAG_RE, '').slice(0, 20000);
+  if (Array.isArray(v)) return d > 6 ? [] : v.slice(0, 500).map(x => san(x, d + 1));
+  if (v && typeof v === 'object') { if (d > 6) return {}; const o = {}; for (const k of Object.keys(v).slice(0, 200)) if (!/^__|^(constructor|prototype)$/.test(k)) o[k] = san(v[k], d + 1); return o; }
+  return typeof v === 'number' && !isFinite(v) ? 0 : v;
+}
+const hexColor = c => /^#[0-9a-f]{6}$/i.test(String(c || '')) ? c : '';
+const D = k => { if (useDb()) return S.d[k]; const s = S.snap || {}; return ({ news: arr(s.news), competitors: arr(s.competitors), sources: arr(s.sources), editions: arr(s.editions), runs: arr(s.runs), movimientos: arr(s.movimientos), alerts: S.d.alerts || {}, notes: S.d.notes, acciones: S.d.acciones })[k] ?? []; };
 
 /* ---------- dates ---------- */
 const pd = s => { if (!s) return null; const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/); if (!m) return null; return m[4] ? new Date(s) : new Date(+m[1], m[2] - 1, +m[3]); };
@@ -163,7 +185,24 @@ function ttsRefresh() { for (const b of $$('[data-ttsbox]')) b.outerHTML = ttsUI
 
 /* ---------- capabilities ---------- */
 const use = n => window.claude?.use ? Promise.resolve(window.claude.use(n)).catch(() => null) : Promise.resolve(null);
-async function loadSnapshot(mode) { try { const r = await fetch(SNAPSHOT); if (!r.ok) throw 0; S.snap = await r.json(); } catch { S.snap = { news: [], competitors: [], sources: [], editions: [], runs: [] }; } if (S.mode !== 'db') S.mode = mode; render(); }
+const CACHE_KEY = 'ci-cache-v1', lastDet = o => arr(o?.news).map(n => String(n.fechaDeteccion || '')).sort().pop() || '';
+async function loadSnapshot(mode) {
+  let pack = null, cache = null;
+  try { const r = await fetch(SNAPSHOT); if (r.ok) pack = san(await r.json()); } catch { }
+  try { cache = san(JSON.parse(localStorage.getItem(CACHE_KEY) || 'null')); } catch { }
+  const useCache = cache && arr(cache.news).length && (!pack || lastDet(cache) >= lastDet(pack));
+  S.snap = useCache ? cache : pack || { news: [], competitors: [], sources: [], editions: [], runs: [] };
+  S.snapSrc = useCache ? 'cache' : 'paquete'; S.snapAt = useCache ? cache.at : (pack?.generado || '');
+  if (S.mode !== 'db') S.mode = mode; render();
+}
+let cacheT = null;
+function saveCache() {
+  clearTimeout(cacheT); cacheT = setTimeout(() => {
+    const strip = l => arr(l).map(({ _v, ...x }) => x);
+    const o = { at: nowIso(), news: strip(S.d.news), competitors: strip(S.d.competitors), sources: strip(S.d.sources), editions: strip(S.d.editions), runs: strip(S.d.runs), movimientos: strip(S.d.movimientos), config: S.d.cfg || null };
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(o)); } catch { try { localStorage.removeItem(CACHE_KEY); } catch { } }
+  }, 3000);
+}
 function mergePrefs(p) {
   if (!p) return; const P = S.prefs, u = (a, b) => [...new Set([...arr(a), ...arr(b)])];
   P.read = u(p.read, P.read).slice(-3000); P.readAlerts = u(p.readAlerts, P.readAlerts); P.fav = Array.isArray(p.fav) ? p.fav : P.fav; P.later = Array.isArray(p.later) ? p.later : P.later; P.savedEds = Array.isArray(p.savedEds) ? p.savedEds : P.savedEds;
@@ -188,22 +227,25 @@ async function boot() {
   if (!db) { await loadSnapshot('snapshot'); return; }
   S.db = db;
   const T = setTimeout(() => { if (S.mode === 'cargando') loadSnapshot('lento'); }, 10000);
-  const col = (name, key, map) => db.collection(name).onSnapshot(s => { S.d[key] = map ? map(s) : s.docs.map(d => ({ ...d.data(), id: d.data().id || d.id, _v: d.id })); S.got[key] = S.got[key] || !s.metadata.fromCache || s.docs.length > 0; settle(T); }, e => { if (e.code !== 'revoked') console.warn(name, e.code); S.got[key] = true; settle(T, true); });
-  col('news', 'news'); col('competitors', 'competitors'); col('sources', 'sources'); col('editions', 'editions'); col('runs', 'runs'); col('notes', 'notes'); col('acciones', 'acciones');
-  col('alerts', 'alerts', s => Object.fromEntries(s.docs.map(d => [d.id, d.data()])));
-  db.doc('config/main').onSnapshot(s => { S.d.cfg = s.exists ? s.data() : null; S.got.cfg = true; settle(T); }, () => { S.got.cfg = true; });
+  const col = (name, key, map) => db.collection(name).onSnapshot(s => { S.d[key] = map ? map(s) : s.docs.map(d => { const x = san(d.data() || {}); return { ...x, id: typeof x.id === 'string' && x.id ? x.id : d.id, _v: d.id }; }); S.got[key] = S.got[key] || !s.metadata.fromCache || s.docs.length > 0; settle(T); }, e => { if (e.code !== 'revoked') console.warn(name, e.code); S.got[key] = true; settle(T, true); });
+  col('news', 'news'); col('competitors', 'competitors'); col('sources', 'sources'); col('editions', 'editions'); col('runs', 'runs'); col('notes', 'notes'); col('acciones', 'acciones'); col('movimientos', 'movimientos');
+  col('alerts', 'alerts', s => Object.fromEntries(s.docs.map(d => [d.id, san(d.data() || {})])));
+  db.doc('config/main').onSnapshot(s => { S.d.cfg = s.exists ? san(s.data()) : null; S.got.cfg = true; settle(T); }, () => { S.got.cfg = true; });
   if (S.uid) db.doc(`data/users/${S.uid}/prefs`).onSnapshot(s => { if (s.exists && !s.metadata.hasPendingWrites) { mergePrefs(s.data()); renderChrome(); } }, () => { });
 }
 let rT = null;
 function settle(T, err) {
-  if (S.got.news) { clearTimeout(T); if (S.d.news.length) S.mode = 'db'; else if (S.mode !== 'vacio') { S.mode = err ? 'error' : 'vacio'; loadSnapshot(S.mode); return; } }
+  if (S.got.news) { clearTimeout(T); if (S.d.news.length) { S.mode = 'db'; saveCache(); } else if (S.mode !== 'vacio') { S.mode = err ? 'error' : 'vacio'; loadSnapshot(S.mode); return; } }
   const ae = document.activeElement; if (ae && $('#main').contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) { renderChrome(); return; }
   clearTimeout(rT); rT = setTimeout(render, 80);
 }
 
 /* ---------- writes ---------- */
-const q = {}; function w(path, fn) { q[path] = (q[path] || Promise.resolve()).then(fn); return q[path]; }
-async function guard(p, ok) { try { await p; if (ok) toast(ok); return true; } catch (e) { toast(e?.code === 'quota_exceeded' ? 'La base de datos está llena: elimina registros antiguos.' : e?.code === 'invalid_argument' ? 'No tienes permiso para escribir aquí o el dato no es válido.' : 'No se pudo guardar. Intenta de nuevo.'); if (e?.code === 'invalid_argument') S.canWrite = false; return false; } }
+const q = {}; function w(path, fn) { q[path] = (q[path] || Promise.resolve()).catch(() => { }).then(fn); return q[path]; }
+/* lee la versión vigente justo antes de escribir, para no pisar cambios de otra persona */
+async function fresh(path) { const s = await S.db.doc(path).get(); return s?.exists ? san(s.data() || {}) : null; }
+class Conflict extends Error { constructor() { super('conflict'); this.code = 'conflict'; S.conflict = true; } }
+async function guard(p, ok) { try { await p; if (ok) toast(ok); return true; } catch (e) { toast(e?.code === 'conflict' ? 'Otra persona cambió este registro mientras editabas. Recargué la versión vigente: revisa y vuelve a guardar.' : e?.code === 'quota_exceeded' ? 'La base de datos está llena: elimina registros antiguos.' : e?.code === 'invalid_argument' ? 'No tienes permiso para escribir aquí o el dato no es válido.' : 'No se pudo guardar. Intenta de nuevo.'); console.warn('write', e?.code || e); return false; } }
 const clean = o => JSON.parse(JSON.stringify(o));
 const slugify = s => String(s).toLowerCase().normalize('NFD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 function dedupeKey(n) { const u = arr(n.fuentes)[0]?.url || ''; return u.replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase(); }

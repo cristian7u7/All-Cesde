@@ -22,11 +22,12 @@ function renderChrome() {
   const un = alerts().filter(a => !a.read && a.estado !== 'resuelta' && a.vigente).length, ac = $('#alertc');
   ac.hidden = !un; ac.textContent = un; $('#b-alerts').setAttribute('aria-label', `Alertas${un ? `: ${un} sin leer` : ''}`);
   const dark = document.documentElement.dataset.theme === 'dark'; $('#b-theme').setAttribute('aria-pressed', dark); $('#b-theme').setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-  const msg = { snapshot: 'Modo lectura: la base compartida no está disponible en esta vista. Ves la edición empaquetada; tus guardados quedan solo en este navegador.', vacio: 'La base compartida está vacía: ves la edición empaquetada. Un editor puede cargarla desde Investigación › Importar.', error: 'No se pudo leer la base de datos; ves la última edición empaquetada.', lento: 'La base de datos aún no responde. Lo que ves puede estar desactualizado.' }[S.mode];
+  const src = S.snapSrc === 'cache' ? `la copia guardada en este navegador${S.snapAt ? ' (' + fdt(S.snapAt) + ')' : ''}` : 'la edición empaquetada';
+  const msg = { snapshot: `Modo lectura: la base compartida no está disponible en esta vista. Ves ${src}; tus guardados quedan solo en este navegador.`, vacio: `La base compartida está vacía: ves ${src}. Un editor puede cargarla desde Investigación › Importar.`, error: `No se pudo leer la base de datos; ves ${src}.`, lento: `La base de datos aún no responde; ves ${src}. Lo que ves puede estar desactualizado.` }[S.mode];
   $('#mode').hidden = !msg; $('#mode').textContent = msg || '';
   const run = [...D('runs')].filter(x => /complet/.test(x.estado || '')).sort((a, b) => String(b.fin).localeCompare(String(a.fin)))[0];
   $('#foot').textContent = `${D('news').length} historias · ${D('editions').length} ediciones · ${D('competitors').length} competidores · ${run ? 'última investigación ' + fdt(run.fin) : 'sin investigaciones registradas'}`;
-  document.documentElement.style.setProperty('--brand', dark ? '#F0569A' : (cfg().brand.primario || '#DB2771'));
+  document.documentElement.style.setProperty('--brand', dark ? '#F0569A' : (hexColor(cfg().brand.primario) || '#DB2771'));
 }
 
 /* ---------- cards ---------- */
@@ -163,7 +164,7 @@ function editionView(id) {
    <div class="meta"><span>${esc(fdl(ed.fecha))}</span><span>${arr(ed.newsIds).length} historias</span>${ed.tiempoLectura ? `<span>${ed.tiempoLectura} min lo esencial</span>` : ''}${ed.periodo ? `<span>${esc(ed.periodo)}</span>` : ''}</div>
    ${arr(ed.temasDestacados).length ? `<div class="chips" style="margin-top:12px">${ed.temasDestacados.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>` : ''}
    ${arr(ed.sintesis).length ? `<div style="margin-top:16px;max-width:66ch">${ed.sintesis.map(p => `<p style="font-family:var(--read);font-size:16.5px;margin:0 0 10px">${esc(p)}</p>`).join('')}</div>` : ''}
-   <div class="tools"><button class="btn" data-saveed="${esc(ed.id)}" aria-pressed="${saved}">${ICON.bm}${saved ? 'Edición guardada' : 'Guardar edición'}</button><button class="btn" data-dlcover="${esc(ed.id)}">Descargar portada (SVG)</button>${S.assets && canWrite() ? `<button class="btn" data-upimg="ed:${esc(ed.id)}">Cambiar imagen de portada</button>` : ''}</div>
+   <div class="tools"><button class="btn" data-saveed="${esc(ed.id)}" aria-pressed="${saved}">${ICON.bm}${saved ? 'Edición guardada' : 'Guardar edición'}</button><button class="btn" data-dlcover="${esc(ed.id)}">Descargar portada (SVG)</button>${S.assets && canAdmin() ? `<button class="btn" data-upimg="ed:${esc(ed.id)}">Cambiar imagen de portada</button>` : ''}</div>
    ${imgSrc(ed, 'portada') && ed.portadaCredito ? `<p class="small mute" style="margin-top:8px">Portada: ${esc(ed.portadaCredito)}. ${esc(ed.portadaLicencia || '')}</p>` : ''}
    <div class="tools">${prev ? `<a class="btn" href="#edicion-${esc(prev.id)}">‹ ${esc(edName(prev))}</a>` : ''}${next ? `<a class="btn" href="#edicion-${esc(next.id)}">${esc(edName(next))} ›</a>` : ''}<a class="btn" href="#ediciones">Todas las ediciones</a></div></div></section>
   ${homeBody(ed, false)}
@@ -207,7 +208,7 @@ function articleView(id) {
     <span class="seg" role="group" aria-label="Tamaño del texto"><button data-fs="-1" aria-label="Texto más pequeño">A−</button><button data-fs="1" aria-label="Texto más grande">A+</button></span></div>
    <div class="tools">${ttsUI('nota-' + n.id)}</div>
    ${h.pct > 10 && h.pct < 92 ? `<p class="rd-hide"><button class="btn brand" data-resume="${h.pct}">Continuar donde quedaste (${h.pct} %)</button></p>` : ''}</header>
-  <figure class="art-hero" style="margin:0 auto">${media(n, { eager: true, credit: false })}<figcaption>${imgSrc(n) ? esc([IMG_LABEL[n.imagenTipo] || 'Imagen', n.imagenCredito, n.imagenLicencia].filter(Boolean).join(' · ')) : 'Ilustración editorial original de Cesde Intelligence; no representa un hecho real.'}${S.assets && canWrite() ? ` <button class="btn" style="min-height:32px;padding:0 10px;margin-left:6px" data-upimg="news:${esc(n.id)}">Cambiar imagen</button>` : ''}</figcaption></figure>
+  <figure class="art-hero" style="margin:0 auto">${media(n, { eager: true, credit: false })}<figcaption>${imgSrc(n) ? esc([IMG_LABEL[n.imagenTipo] || 'Imagen', n.imagenCredito, n.imagenLicencia].filter(Boolean).join(' · ')) : 'Ilustración editorial original de Cesde Intelligence; no representa un hecho real.'}${S.assets && canAdmin() ? ` <button class="btn" style="min-height:32px;padding:0 10px;margin-left:6px" data-upimg="news:${esc(n.id)}">Cambiar imagen</button>` : ''}</figcaption></figure>
   <article class="reader" id="reader" style="--fs:${S.prefs.fs || 18}px">
    ${needsReview(n) || n.confianza === 'baja' || incomplete(n) ? `<div class="warn" role="note">${ICON.warn}<div><b>${needsReview(n) ? 'Hallazgo por verificar.' : incomplete(n) ? 'Calificación incompleta.' : 'Confiabilidad baja.'}</b> ${esc(n.notaConfianza || (incomplete(n) ? 'Faltan criterios de calificación: la importancia se calculó solo con los criterios disponibles.' : 'La confirmación es insuficiente.'))}</div></div>` : n.notaConfianza ? `<div class="warn" role="note" style="background:var(--soft)">${ICON.warn}<div><b>Nota de verificación.</b> ${esc(n.notaConfianza)}</div></div>` : ''}
    <section class="lvl"><h2>Entiende la noticia</h2>
@@ -280,40 +281,113 @@ V.biblioteca = () => {
 };
 
 /* ---------- observatorio ---------- */
+/* ---------- observatorio de competencia ---------- */
+const famName = k => (FAM.find(f => f[0] === k) || [, k])[1];
+const tipoMov = k => TIPOS_MOV[k] || TIPOS_MOV.institucional;
+const ccolor = c => c.tipo === 'directo' ? '#DB2771' : '#652D90';
+const sig = c => c.sigla || emb(c.nombre);
+const lastMov = c => movsOf(c.id)[0];
+function movCard(m, o = {}) {
+  const c = compById(m.competidorId), [tn, tc] = tipoMov(m.tipo), src = url(m.fuente?.url);
+  return `<article class="mov" style="--c:${tc}"><div class="mh"><span class="chip" style="--c:${tc}"><i></i>${esc(tn)}</span>${m.impacto ? `<span class="pill imp-${esc(m.impacto)}">Impacto ${esc(m.impacto)}</span>` : ''}${isNewMov(m) ? '<span class="pill new">Nuevo</span>' : ''}</div>
+   ${o.noComp || !c ? '' : `<a class="mc" href="#competidor-${esc(c.id)}"><span class="emb sm" style="--c:${ccolor(c)}" aria-hidden="true">${esc(sig(c))}</span>${esc(c.nombre)}</a>`}
+   <h3>${esc(m.titulo)}</h3>${m.detalle ? `<p>${esc(m.detalle)}</p>` : ''}
+   ${m.cesde ? `<p class="mcesde"><b>Para Cesde:</b> ${esc(m.cesde)}</p>` : ''}
+   ${arr(m.programas).length ? `<div class="chips">${m.programas.slice(0, 6).map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>` : ''}
+   <div class="meta"><span>${fd(m.fecha)}</span>${src ? `<a href="${esc(src)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(m.fuente?.nombre || 'Fuente')}</a>` : ''}${m.newsId && newsById(m.newsId) ? `<a href="#nota-${esc(m.newsId)}">Ver historia</a>` : ''}${m.nota ? `<span title="${esc(m.nota)}">ⓘ Nota de verificación</span>` : ''}</div></article>`;
+}
+function isNewMov(m) { return String(m.fechaDeteccion || '') > newSince(); }
+function posMap(cs) {
+  const X = { gratis: 70, bajo: 230, medio: 390, alto: 550 }, W = 640, H = 360, y = m => 320 - Math.min(60, Math.max(0, m)) / 60 * 280;
+  const pts = [...cs.filter(c => c.costo && c.tiempoMeses), CESDE_REF], off = new Map();
+  for (const k of Object.keys(X)) { const col = pts.filter(c => c.costo === k).sort((a, b) => a.tiempoMeses - b.tiempoMeses); let cl = [];
+    const flush = () => { cl.forEach((c, i) => off.set(c, (i - (cl.length - 1) / 2) * 36)); cl = []; };
+    for (const c of col) { if (cl.length && c.tiempoMeses - cl[cl.length - 1].tiempoMeses >= 8) flush(); cl.push(c); } flush(); }
+  const dots = pts.map(c => { const dx = off.get(c) || 0, me = c.id === 'cesde';
+    return `<g transform="translate(${X[c.costo] + dx} ${y(c.tiempoMeses)})"><a href="${me ? '#observatorio' : '#competidor-' + esc(c.id)}"><circle r="${me ? 20 : 15}" fill="${me ? 'var(--brand)' : ccolor(c)}" opacity="${me ? 1 : .85}" stroke="#fff" stroke-width="2"><title>${esc(c.nombre)} · ${esc(COSTO[c.costo])} · ${c.tiempoMeses} meses al título</title></circle><text text-anchor="middle" dy="4" font-size="${me ? 10 : 9}" font-weight="800" fill="#fff">${esc(me ? 'CESDE' : sig(c))}</text></a></g>`; }).join('');
+  const grid = [0, 12, 24, 36, 48, 60].map(m => `<line x1="40" x2="${W - 10}" y1="${y(m)}" y2="${y(m)}" stroke="currentColor" opacity=".08"/><text x="34" y="${y(m) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".55">${m}</text>`).join('');
+  const xs = Object.entries(X).map(([k, x]) => `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".7">${COSTO[k]}</text>`).join('');
+  return `<figure class="posmap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de posicionamiento: costo para el estudiante frente a meses hasta el título">${grid}${xs}<text x="12" y="20" font-size="11" fill="currentColor" opacity=".6">Meses al título</text><text x="${W - 10}" y="${H - 26}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">Costo para el estudiante →</text>${dots}</svg>
+  <figcaption class="small mute">Cada círculo es una institución según su oferta más comparable con Cesde (técnico laboral o la titulación más corta). Costo y tiempo salen de la ficha y su fuente; magenta: directo, morado: indirecto.</figcaption></figure>`;
+}
+function offerMatrix(cs) {
+  const cols = [CESDE_REF, ...cs];
+  return `<div class="scroll panel"><table class="matrix"><thead><tr><th>Familia de programas</th>${cols.map(c => `<th title="${esc(c.nombre)}">${c.id === 'cesde' ? '<b style="color:var(--brand)">Cesde</b>' : `<a href="#competidor-${esc(c.id)}">${esc(sig(c))}</a>`}</th>`).join('')}<th class="num">Competidores</th></tr></thead><tbody>
+  ${FAM.map(([k, n]) => { const cnt = cs.filter(c => arr(c.familias).includes(k)).length, free = cs.filter(c => arr(c.familias).includes(k) && c.costo === 'gratis').length;
+    return `<tr><th>${esc(n)}</th>${cols.map(c => { const on = arr(c.familias).includes(k), gr = c.costo === 'gratis'; return `<td class="mx">${on ? `<span class="dot${c.id === 'cesde' ? ' me' : gr ? ' free' : ''}" title="${esc(c.nombre)}${gr ? ' · gratis' : ''}"></span>` : ''}</td>`; }).join('')}<td class="num"><b>${cnt}</b>${free ? ` <span class="small mute">(${free} gratis)</span>` : ''}</td></tr>`; }).join('')}
+  </tbody></table></div><p class="small mute">● oferta registrada en la familia · <span class="dot free" style="display:inline-block"></span> oferta gratuita · Fuente: fichas de cada competidor. Una casilla vacía puede ser oferta aún no documentada.</p>`;
+}
 V.observatorio = () => {
-  const f = S.f.comp || { tipo: '', q: '', cmp: [] }, act = c => D('news').filter(n => n.competidorId === c.id);
-  const list = D('competitors').filter(c => (!f.tipo || c.tipo === f.tipo) && (!f.q || (c.nombre + ' ' + (c.naturaleza || '')).toLowerCase().includes(f.q.toLowerCase()))).sort((a, b) => act(b).length - act(a).length || a.nombre.localeCompare(b.nombre));
-  const cmp = arr(f.cmp).map(compById).filter(Boolean);
-  return `<div class="phead"><h1>Observatorio de competidores</h1><p>Lo observado en fuentes públicas, separado de las hipótesis estratégicas. La clasificación directo o indirecto es una propuesta para validar.</p></div>
-  <div class="filters"><button class="fchip" data-cf="" aria-pressed="${!f.tipo}">Todos</button><button class="fchip" data-cf="directo" aria-pressed="${f.tipo === 'directo'}">Directos</button><button class="fchip" data-cf="indirecto" aria-pressed="${f.tipo === 'indirecto'}">Indirectos</button>
-   <label class="field" style="margin-left:auto"><span class="sr">Buscar institución</span><input id="cq" type="search" value="${esc(f.q || '')}" placeholder="Buscar institución"></label>${canWrite() ? '<button class="btn" data-addcomp>Agregar competidor</button>' : ''}</div>
-  <p class="small mute">Marca hasta 3 para comparar.</p>
-  <div class="ccards">${list.map(c => { const a = byDate(act(c)), rel = a.length ? Math.round(a.reduce((s, n) => s + (+n.criterios?.competitiva || 0), 0) / a.length) : null; return `<article class="ccard"><div class="hd"><span class="emb" style="--c:${c.tipo === 'directo' ? '#DB2771' : '#652D90'}" aria-hidden="true">${esc(emb(c.nombre))}</span><div><h3><a href="#competidor-${esc(c.id)}">${esc(c.nombre)}</a></h3><span class="small mute">${c.tipo === 'directo' ? 'Directo' : 'Indirecto'} · ${esc(c.naturaleza || '')}</span></div></div>
-    <p class="small" style="margin:0">${esc(c.propuesta || 'Por documentar.')}</p>
-    <div class="meta"><span>${a.length} ${a.length === 1 ? 'movimiento' : 'movimientos'}</span>${a[0] ? `<span>Último: ${fd(a[0].fechaPublicacion)}</span>` : ''}</div>
-    ${rel != null ? `<div><div class="small mute">Relevancia competitiva observada: ${rel}/100</div><div class="meter"><i style="width:${rel}%"></i></div></div>` : '<div class="small mute">Sin movimientos para medir relevancia.</div>'}
-    <label class="small" style="display:flex;gap:8px;align-items:center;min-height:32px"><input type="checkbox" data-cmp="${esc(c.id)}" ${arr(f.cmp).includes(c.id) ? 'checked' : ''}> Comparar</label></article>`; }).join('') || empty('Ninguna institución coincide.')}</div>
-  ${cmp.length > 1 ? compareTable(cmp) : ''}<div id="compform"></div>`;
+  const f = { tab: 'panorama', tipo: '', q: '', cmp: [], mt: '', mc: '', mi: '', ...(S.f.comp || {}) }, all = D('competitors'), mv = byDate2(D('movimientos'));
+  const d30 = mv.filter(m => m.fecha && days(m.fecha, today()) <= 30), nuevos = mv.filter(m => m.tipo === 'oferta'), alta = all.filter(c => c.amenaza === 'alta');
+  const tabs = [['panorama', 'Panorama'], ['movimientos', `Movimientos (${mv.length})`], ['oferta', 'Nueva oferta'], ['mapa', 'Mapa de oferta'], ['fichas', `Fichas (${all.length})`]];
+  let body = '';
+  if (f.tab === 'panorama') {
+    const rank = [...all].sort((a, b) => ({ alta: 0, media: 1, baja: 2 }[a.amenaza] ?? 3) - ({ alta: 0, media: 1, baja: 2 }[b.amenaza] ?? 3) || movsOf(b.id).length - movsOf(a.id).length);
+    body = `<section class="sec"><div class="sh"><div><h2>Esta semana en la competencia</h2><p>Los movimientos más recientes, con su fuente.</p></div><button class="more" data-otab="movimientos">Ver todos →</button></div>${mv.length ? `<div class="movs">${mv.slice(0, 6).map(m => movCard(m)).join('')}</div>` : empty('Aún no hay movimientos registrados. La investigación diaria y el barrido semanal los alimentan.')}</section>
+    <div class="two sec" style="align-items:start"><section><div class="sh"><div><h2>Mapa de posicionamiento</h2><p>Dónde está cada uno frente a Cesde: costo y tiempo hasta el título.</p></div></div>${posMap(all)}</section>
+    <section><div class="sh"><div><h2>Nivel de amenaza</h2><p>Propuesta del equipo de inteligencia, con su razón.</p></div></div><div class="threat">${rank.slice(0, 8).map(c => { const [an, ac] = AMEN[c.amenaza] || ['Sin evaluar', '#9CA3AF'], lm = lastMov(c); return `<a class="trow" href="#competidor-${esc(c.id)}"><span class="emb sm" style="--c:${ccolor(c)}" aria-hidden="true">${esc(sig(c))}</span><span><b>${esc(c.nombre)}</b><small>${esc(c.amenazaPor || SEG[c.segmento] || '')}</small>${lm ? `<small class="mute">Último movimiento: ${fd(lm.fecha)}</small>` : ''}</span><span class="tbadge" style="--c:${ac}">${esc(an)}</span></a>`; }).join('')}${rank.length > 8 ? `<button class="more" data-otab="fichas" style="justify-self:start">Ver las ${rank.length} fichas →</button>` : ''}</div></section></div>`;
+  }
+  if (f.tab === 'movimientos') {
+    const ql = (f.q || '').toLowerCase(), L = mv.filter(m => (!f.mt || m.tipo === f.mt) && (!f.mc || m.competidorId === f.mc) && (!f.mi || m.impacto === f.mi) && (!ql || (m.titulo + ' ' + (m.detalle || '') + ' ' + arr(m.programas).join(' ')).toLowerCase().includes(ql)));
+    const months = {}; for (const m of L) (months[String(m.fecha || '').slice(0, 7)] = months[String(m.fecha || '').slice(0, 7)] || []).push(m);
+    body = `<div class="filters" style="margin-top:14px"><label class="field">Tipo<select data-of="mt"><option value="">Todos</option>${Object.entries(TIPOS_MOV).map(([k, [n]]) => `<option value="${k}" ${f.mt === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+     <label class="field">Competidor<select data-of="mc"><option value="">Todos</option>${[...all].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(c => `<option value="${esc(c.id)}" ${f.mc === c.id ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('')}</select></label>
+     <label class="field">Impacto<select data-of="mi"><option value="">Todo</option>${['alto', 'medio', 'bajo'].map(k => `<option ${f.mi === k ? 'selected' : ''}>${k}</option>`).join('')}</select></label>
+     <label class="field" style="margin-left:auto">Buscar<input id="mq" type="search" value="${esc(f.q || '')}" placeholder="Programa, campaña, sede…"></label></div>
+     <p class="small mute">${L.length} ${L.length === 1 ? 'movimiento' : 'movimientos'}</p>
+     ${L.length ? Object.entries(months).map(([mo, ms]) => `<section class="sec" style="margin-top:18px"><h2 class="mhd">${esc(mo ? fd(mo + '-01', { month: 'long', year: 'numeric' }) : 'Sin fecha')}</h2><div class="movs">${ms.map(m => movCard(m)).join('')}</div></section>`).join('') : empty('Ningún movimiento coincide con esos filtros.')}`;
+  }
+  if (f.tab === 'oferta') {
+    const items = all.flatMap(c => arr(c.oferta).filter(o => o.nuevo).map(o => ({ c, o })));
+    body = `<section class="sec"><div class="sh"><div><h2>Programas nuevos y novedades de oferta</h2><p>Lanzamientos, aperturas y cambios en la oferta de la competencia.</p></div></div>${nuevos.length ? `<div class="movs">${nuevos.map(m => movCard(m)).join('')}</div>` : empty('Sin novedades de oferta registradas.')}</section>
+    ${items.length ? `<section class="sec"><div class="sh"><h2>Programas marcados como nuevos en las fichas</h2></div><div class="scroll panel"><table><thead><tr><th>Institución</th><th>Programa</th><th>Nivel</th><th>Modalidad</th><th>Desde</th><th>Fuente</th></tr></thead><tbody>${items.map(({ c, o }) => `<tr><td><a href="#competidor-${esc(c.id)}">${esc(c.nombre)}</a></td><td><b>${esc(o.programa)}</b></td><td>${esc(o.nivel || '')}</td><td>${esc(o.modalidad || '')}</td><td class="nowrap">${esc(o.desde || '')}</td><td>${url(o.fuente) ? `<a href="${esc(url(o.fuente))}" target="_blank" rel="noopener" style="text-decoration:underline">ver</a>` : ''}</td></tr>`).join('')}</tbody></table></div></section>` : ''}`;
+  }
+  if (f.tab === 'mapa') body = `<section class="sec"><div class="sh"><div><h2>Mapa de oferta frente a Cesde</h2><p>Qué familias de programas de Cesde tienen competencia y cuánta de ella es gratuita.</p></div></div>${offerMatrix(all)}</section>`;
+  if (f.tab === 'fichas') {
+    const list = all.filter(c => (!f.tipo || c.tipo === f.tipo) && (!f.q || (c.nombre + ' ' + (c.naturaleza || '')).toLowerCase().includes(f.q.toLowerCase()))).sort((a, b) => movsOf(b.id).length - movsOf(a.id).length || a.nombre.localeCompare(b.nombre));
+    const cmp = arr(f.cmp).map(compById).filter(Boolean);
+    body = `<div class="filters" style="margin-top:14px"><button class="fchip" data-cf="" aria-pressed="${!f.tipo}">Todos</button><button class="fchip" data-cf="directo" aria-pressed="${f.tipo === 'directo'}">Directos</button><button class="fchip" data-cf="indirecto" aria-pressed="${f.tipo === 'indirecto'}">Indirectos</button>
+     <label class="field" style="margin-left:auto"><span class="sr">Buscar institución</span><input id="cq" type="search" value="${esc(f.q || '')}" placeholder="Buscar institución"></label>${canAdmin() ? '<button class="btn" data-addcomp>Agregar competidor</button>' : ''}</div>
+     <p class="small mute">Marca hasta 3 para comparar.</p>
+     <div class="ccards">${list.map(c => { const ms = movsOf(c.id), [an, ac] = AMEN[c.amenaza] || ['Sin evaluar', '#9CA3AF']; return `<article class="ccard"><div class="hd"><span class="emb" style="--c:${ccolor(c)}" aria-hidden="true">${esc(sig(c))}</span><div><h3><a href="#competidor-${esc(c.id)}">${esc(c.nombre)}</a></h3><span class="small mute">${c.tipo === 'directo' ? 'Directo' : 'Indirecto'} · ${esc(SEG[c.segmento] || c.naturaleza || '')}</span></div><span class="tbadge" style="--c:${ac};margin-left:auto">${esc(an.replace('Amenaza ', ''))}</span></div>
+      <p class="small" style="margin:0">${esc(c.propuesta || 'Por documentar.')}</p>
+      <div class="meta"><span>${arr(c.oferta).length} programas</span><span>${ms.length} ${ms.length === 1 ? 'movimiento' : 'movimientos'}</span>${ms[0] ? `<span>Último: ${fd(ms[0].fecha)}</span>` : ''}${c.costo ? `<span>Costo: ${esc(COSTO[c.costo])}</span>` : ''}</div>
+      <label class="small" style="display:flex;gap:8px;align-items:center;min-height:32px"><input type="checkbox" data-cmp="${esc(c.id)}" ${arr(f.cmp).includes(c.id) ? 'checked' : ''}> Comparar</label></article>`; }).join('') || empty('Ninguna institución coincide.')}</div>
+     ${cmp.length > 1 ? compareTable(cmp) : ''}<div id="compform"></div>`;
+  }
+  return `<div class="phead"><h1>Observatorio de competencia</h1><p>Cada movimiento de la competencia, con su fuente: oferta, precios, convocatorias, campañas, alianzas y sedes. Lo observado va separado de las hipótesis.</p></div>
+  <div class="kpis"><div><b>${all.length}</b><span>instituciones vigiladas</span></div><div><b>${d30.length}</b><span>movimientos en 30 días</span></div><div><b>${nuevos.length}</b><span>novedades de oferta</span></div><div><b style="color:#DC2626">${alta.length}</b><span>amenaza alta</span></div></div>
+  <div class="seg otabs" role="tablist" aria-label="Secciones del observatorio">${tabs.map(([k, n]) => `<button role="tab" data-otab="${k}" aria-selected="${f.tab === k}" aria-pressed="${f.tab === k}">${n}</button>`).join('')}</div>${body}`;
 };
 function compareTable(cs) {
-  const rows = [['Tipo', c => esc(c.tipo)], ['Naturaleza', c => esc(c.naturaleza)], ['Territorio', c => esc(arr(c.territorio).join(', '))], ['Sitio web', c => url(c.web) ? `<a href="${esc(url(c.web))}" target="_blank" rel="noopener">${esc(c.web.replace(/^https:\/\//, ''))}</a>` : '—'], ['Oferta observada', c => arr(c.oferta).map(o => esc(o.programa)).join('<br>') || 'Por documentar'], ['Precios publicados', c => arr(c.oferta).filter(o => o.precio).map(o => esc(o.programa + ': ' + o.precio)).join('<br>') || 'Sin precio registrado'], ['Movimientos recientes', c => byDate(D('news').filter(n => n.competidorId === c.id)).slice(0, 3).map(n => `<a href="#nota-${esc(n.id)}">${esc(short(n))}</a>`).join('<br>') || '—'], ['Hipótesis de diferenciación', c => arr(c.diferenciacion).map(esc).join('<br>') || '—']];
+  const rows = [['Segmento', c => esc(SEG[c.segmento] || c.naturaleza || '')], ['Amenaza', c => esc((AMEN[c.amenaza] || ['Sin evaluar'])[0])], ['Costo para el estudiante', c => esc(c.precioTexto || COSTO[c.costo] || '—')], ['Meses al título', c => c.tiempoMeses ? esc(c.tiempoMeses + ' meses') : '—'], ['Modalidades', c => esc(arr(c.modalidades).join(', ') || '—')], ['Sedes', c => esc(arr(c.sedes).join(', ') || arr(c.territorio).join(', '))], ['Familias que compiten con Cesde', c => arr(c.familias).map(famName).map(esc).join('<br>') || '—'], ['Oferta observada', c => arr(c.oferta).map(o => esc(o.programa) + (o.nuevo ? ' <span class="pill new">Nuevo</span>' : '')).join('<br>') || 'Por documentar'], ['Últimos movimientos', c => movsOf(c.id).slice(0, 3).map(m => esc(fd(m.fecha) + ' · ' + m.titulo)).join('<br>') || '—'], ['Hipótesis para Cesde', c => arr(c.diferenciacion).map(esc).join('<br>') || '—']];
   return `<section class="sec"><div class="sh"><h2>Comparación</h2></div><div class="scroll panel"><table><thead><tr><th></th>${cs.map(c => `<th>${esc(c.nombre)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l, f]) => `<tr><th>${l}</th>${cs.map(c => `<td>${f(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
 }
 function compView(id) {
   const c = compById(id); if (!c) return empty('Competidor no encontrado.');
-  const mv = byDate(D('news').filter(n => n.competidorId === c.id)), reg = [...arr(c.registros)].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
-  const ev = [...mv.map(n => ({ f: n.fechaEvento || n.fechaPublicacion, t: short(n), tipo: NAT[n.naturaleza], href: '#nota-' + n.id, c: CATS[n.categoria]?.c })), ...reg.map(r => ({ f: r.fecha, t: r.texto, tipo: 'Cambio observado', href: url(r.url), ext: true, c: '#4B5563' }))].sort((a, b) => String(b.f).localeCompare(String(a.f)));
-  const red = Object.entries(c.redes || {}).filter(([, v]) => url(v));
-  return `<div class="phead"><a class="small" href="#observatorio" style="font-weight:700">← Observatorio</a><div style="display:flex;gap:16px;align-items:center;margin-top:12px"><span class="emb" style="--c:${c.tipo === 'directo' ? '#DB2771' : '#652D90'};width:64px;height:64px;font-size:18px">${esc(emb(c.nombre))}</span><div><h1 style="margin:0">${esc(c.nombre)}</h1><p>${c.tipo === 'directo' ? 'Competidor directo' : 'Competidor indirecto'} · ${esc(c.naturaleza || '')} · ${esc(arr(c.territorio).join(', '))}</p></div></div></div>
+  const ms = movsOf(c.id), news = byDate(D('news').filter(n => n.competidorId === c.id)), reg = [...arr(c.registros)].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  const [an, ac] = AMEN[c.amenaza] || ['Sin evaluar', '#9CA3AF'], red = Object.entries(c.redes || {}).filter(([, v]) => url(v)), li = a => arr(a).map(x => `<li>${esc(x)}</li>`).join('');
+  const kp = [[arr(c.oferta).length, 'programas registrados'], [ms.length + news.length, 'movimientos e historias'], [c.precioTexto || COSTO[c.costo] || '—', 'costo de referencia'], [c.tiempoMeses ? c.tiempoMeses + ' meses' : '—', 'hasta el título']];
+  return `<div class="phead"><a class="small" href="#observatorio" style="font-weight:700">← Observatorio</a><div style="display:flex;gap:16px;align-items:center;margin-top:12px;flex-wrap:wrap"><span class="emb" style="--c:${ccolor(c)};width:64px;height:64px;font-size:18px">${esc(sig(c))}</span><div style="flex:1;min-width:240px"><h1 style="margin:0">${esc(c.nombre)}</h1><p>${c.tipo === 'directo' ? 'Competidor directo' : 'Competidor indirecto'} · ${esc(SEG[c.segmento] || c.naturaleza || '')}${arr(c.sedes).length ? ' · ' + esc(c.sedes.join(', ')) : ''}</p></div><span class="tbadge big" style="--c:${ac}">${esc(an)}</span></div>
+   ${c.amenazaPor ? `<p class="small" style="max-width:80ch;margin-top:8px"><b>Por qué:</b> ${esc(c.amenazaPor)}</p>` : ''}${c.ultimaRevision ? `<p class="small mute">Ficha revisada el ${fd(c.ultimaRevision)}.</p>` : ''}</div>
+  <div class="kpis">${kp.map(([v, l]) => `<div><b class="${String(v).length > 14 ? 'sm' : ''}">${esc(String(v))}</b><span>${esc(l)}</span></div>`).join('')}</div>
   <div class="two sec" style="margin-top:28px;align-items:start"><div>
-   <div class="sh"><h2>Línea de tiempo</h2></div>${ev.length ? `<ol class="hist">${ev.map(e => `<li style="--c:${e.c || 'var(--brand)'}"><div class="small mute">${fd(e.f)} · ${esc(e.tipo || '')}</div>${e.href ? `<a href="${esc(e.href)}" ${e.ext ? 'target="_blank" rel="noopener"' : ''} style="font-weight:700">${esc(e.t)}</a>` : `<b>${esc(e.t)}</b>`}</li>`).join('')}</ol>` : empty('Sin movimientos registrados.')}
-   ${canWrite() ? `<form data-regform="${esc(c.id)}" class="panel" style="display:grid;gap:10px"><b>Registrar cambio observable</b><div class="formgrid"><label class="field">Fecha<input type="date" id="rgf" required></label><label class="field">URL de la fuente (https)<input id="rgu" type="url" pattern="https://.*" required></label><label class="field full">Qué cambió<input id="rgt" required maxlength="300"></label></div><button class="btn" style="justify-self:start">Registrar</button></form>` : ''}</div>
+   <div class="sh"><h2>Movimientos</h2></div>${ms.length ? `<div class="movs one">${ms.map(m => movCard(m, { noComp: true })).join('')}</div>` : empty('Sin movimientos registrados todavía.')}
+   ${news.length ? `<div class="sh" style="margin-top:22px"><h2>Historias en la revista</h2></div><div class="rowcards">${news.slice(0, 6).map(n => rowcard(n)).join('')}</div>` : ''}
+   ${reg.length ? `<div class="sh" style="margin-top:22px"><h2>Cambios registrados por el equipo</h2></div><ol class="hist">${reg.map(r => `<li style="--c:#4B5563"><div class="small mute">${fd(r.fecha)}</div>${url(r.url) ? `<a href="${esc(url(r.url))}" target="_blank" rel="noopener" style="font-weight:700">${esc(r.texto)}</a>` : `<b>${esc(r.texto)}</b>`}</li>`).join('')}</ol>` : ''}
+   ${canAdmin() ? `<form data-regform="${esc(c.id)}" class="panel" style="display:grid;gap:10px;margin-top:16px"><b>Registrar cambio observable</b><div class="formgrid"><label class="field">Fecha<input type="date" id="rgf" required></label><label class="field">URL de la fuente (https)<input id="rgu" type="url" pattern="https://.*" required></label><label class="field full">Qué cambió<input id="rgt" required maxlength="300"></label></div><button class="btn" style="justify-self:start">Registrar</button></form>` : ''}</div>
   <div style="display:grid;gap:16px">
-   <div class="panel"><h3 style="margin:0 0 6px;font-size:15px">Observado en fuentes públicas</h3><p style="margin:0 0 10px">${esc(c.propuesta || 'Por documentar.')}</p>${arr(c.oferta).length ? `<ul style="margin:0;padding-left:18px">${c.oferta.map(o => `<li>${esc(o.programa)}${o.precio ? ` · <b>${esc(o.precio)}</b>` : ''}${url(o.fuente) ? ` <a href="${esc(url(o.fuente))}" target="_blank" rel="noopener" class="small" style="text-decoration:underline">fuente</a>` : ''}</li>`).join('')}</ul>` : ''}</div>
-   <div class="panel" style="border-top:4px solid var(--mor)"><h3 style="margin:0 0 6px;font-size:15px">Hipótesis estratégicas para Cesde</h3><ul style="margin:0;padding-left:18px">${arr(c.diferenciacion).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Por analizar</li>'}</ul><p class="small mute" style="margin:8px 0 0">Interpretación del equipo, no un hecho verificado.</p></div>
-   <div class="panel"><h3 style="margin:0 0 6px;font-size:15px">Enlaces oficiales</h3>${url(c.web) ? `<p style="margin:0"><a href="${esc(url(c.web))}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(c.web)}</a></p>` : ''}${red.map(([k, v]) => `<p style="margin:4px 0 0"><a href="${esc(url(v))}" target="_blank" rel="noopener">${esc(k)}</a></p>`).join('') || '<p class="small mute" style="margin:6px 0 0">Redes oficiales por registrar. Sin logotipo autorizado: se usa un monograma.</p>'}</div>
-   ${c.notas ? `<div class="panel"><h3 style="margin:0 0 6px;font-size:15px">Antecedentes</h3><p style="margin:0">${esc(c.notas)}</p></div>` : ''}
-   ${canWrite() ? `<button class="btn" style="justify-self:start" data-editcomp="${esc(c.id)}">Editar ficha</button>` : ''}<div id="compform"></div></div></div>`;
+   <div class="panel"><h3 class="ph">Propuesta observada</h3><p style="margin:0">${esc(c.propuesta || 'Por documentar.')}</p></div>
+   ${arr(c.oferta).length ? `<div class="panel"><h3 class="ph">Oferta</h3><div class="scroll"><table class="tight"><thead><tr><th>Programa</th><th>Nivel · modalidad</th><th>Precio</th></tr></thead><tbody>${c.oferta.map(o => `<tr><td><b>${esc(o.programa)}</b>${o.nuevo ? ' <span class="pill new">Nuevo</span>' : ''}${o.duracion ? `<br><span class="small mute">${esc(o.duracion)}</span>` : ''}</td><td class="small">${esc([o.nivel, o.modalidad].filter(Boolean).join(' · '))}</td><td class="small">${esc(o.precio || '—')}${url(o.fuente) ? ` <a href="${esc(url(o.fuente))}" target="_blank" rel="noopener" style="text-decoration:underline">fuente</a>` : ''}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+   ${c.financiacion || c.precioTexto ? `<div class="panel"><h3 class="ph">Precio y financiación</h3>${c.precioTexto ? `<p style="margin:0 0 6px"><b>${esc(c.precioTexto)}</b></p>` : ''}${c.financiacion ? `<p style="margin:0">${esc(c.financiacion)}</p>` : ''}</div>` : ''}
+   ${arr(c.familias).length || arr(c.modalidades).length ? `<div class="panel"><h3 class="ph">Dónde compite con Cesde</h3><div class="chips">${arr(c.familias).map(k => `<span class="pill">${esc(famName(k))}</span>`).join('')}</div>${arr(c.modalidades).length ? `<p class="small mute" style="margin:8px 0 0">Modalidades: ${esc(c.modalidades.join(', '))}</p>` : ''}</div>` : ''}
+   ${arr(c.fortalezas).length || arr(c.debilidades).length ? `<div class="panel"><h3 class="ph">Fortalezas y debilidades observadas</h3>${arr(c.fortalezas).length ? `<p class="small" style="margin:0 0 4px;font-weight:800;color:#2F9E76">Fortalezas</p><ul class="ul">${li(c.fortalezas)}</ul>` : ''}${arr(c.debilidades).length ? `<p class="small" style="margin:8px 0 4px;font-weight:800;color:#DC2626">Debilidades</p><ul class="ul">${li(c.debilidades)}</ul>` : ''}</div>` : ''}
+   ${arr(c.vigilar).length ? `<div class="panel" style="border-top:4px solid var(--brand)"><h3 class="ph">Qué vigilar</h3><ul class="ul">${li(c.vigilar)}</ul></div>` : ''}
+   <div class="panel" style="border-top:4px solid var(--mor)"><h3 class="ph">Hipótesis estratégicas para Cesde</h3><ul class="ul">${li(c.diferenciacion) || '<li>Por analizar</li>'}</ul><p class="small mute" style="margin:8px 0 0">Interpretación del equipo, no un hecho verificado.</p></div>
+   <div class="panel"><h3 class="ph">Enlaces oficiales</h3>${url(c.web) ? `<p style="margin:0"><a href="${esc(url(c.web))}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(c.web)}</a></p>` : ''}${red.map(([k, v]) => `<p style="margin:4px 0 0"><a href="${esc(url(v))}" target="_blank" rel="noopener">${esc(k)}</a></p>`).join('') || '<p class="small mute" style="margin:6px 0 0">Redes oficiales por registrar. Sin logotipo autorizado: se usa un monograma.</p>'}</div>
+   ${c.notas ? `<div class="panel"><h3 class="ph">Antecedentes</h3><p style="margin:0">${esc(c.notas)}</p></div>` : ''}
+   ${canAdmin() ? `<button class="btn" style="justify-self:start" data-editcomp="${esc(c.id)}">Editar ficha</button>` : ''}<div id="compform"></div></div></div>`;
 }
 function compForm(c = {}) {
   return `<form data-cform="${esc(c.id || '')}" class="panel" style="display:grid;gap:12px;margin-top:16px"><b>${c.id ? 'Editar' : 'Nuevo'} competidor</b><div class="formgrid">
@@ -438,7 +512,7 @@ V.datos = () => {
 
 /* ---------- fuentes ---------- */
 V.fuentes = () => {
-  const src = [...D('sources')].sort((a, b) => (b.activa ? 1 : 0) - (a.activa ? 1 : 0) || String(a.nombre).localeCompare(b.nombre)), edit = canWrite();
+  const src = [...D('sources')].sort((a, b) => (b.activa ? 1 : 0) - (a.activa ? 1 : 0) || String(a.nombre).localeCompare(b.nombre)), edit = canAdmin();
   return `<div class="phead"><h1>Fuentes</h1><p>Directorio que consulta cada investigación. Prioridad: fuentes primarias y oficiales.</p></div>
   ${edit ? `<form data-srcform class="panel" style="margin-top:18px;display:grid;gap:10px"><div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><label class="field">Nombre<input id="sf-n" required></label><label class="field">URL (https)<input id="sf-u" type="url" pattern="https://.*" required></label><label class="field">Tipo<select id="sf-t"><option>Oficial</option><option>Prensa</option><option>Institucional</option><option>Sectorial</option><option>Internacional</option><option>Plataforma</option><option>Competidor</option></select></label><label class="field">Territorio<input id="sf-r" value="Colombia"></label></div><button class="btn pri" style="justify-self:start">Agregar fuente</button></form>` : ''}
   <div class="scroll panel" style="margin-top:20px"><table><thead><tr><th>Fuente</th><th>Tipo</th><th>Territorio</th><th>Último estado</th><th>Activa</th>${edit ? '<th></th>' : ''}</tr></thead><tbody>
@@ -447,9 +521,9 @@ V.fuentes = () => {
 
 /* ---------- configuración ---------- */
 V.config = () => {
-  const c = cfg(), edit = canWrite(), sum = wsum(), dis = edit ? '' : 'disabled';
+  const c = cfg(), edit = canAdmin(), sum = wsum(), dis = edit ? '' : 'disabled'; S.cfgStamp = c.actualizado || '';
   const ta = (id, l, v, ph) => `<label class="field full">${l}<textarea id="${id}" ${dis} placeholder="${esc(ph || '')}">${esc(arr(v).join('\n'))}</textarea></label>`;
-  return `<div class="phead"><h1>Configuración</h1><p>${edit ? 'Los cambios se guardan en la base compartida y aplican a todo el equipo.' : 'Solo lectura: requiere la base compartida y permiso de colaborador.'}</p></div>
+  return `<div class="phead"><h1>Configuración</h1><p>${edit ? 'Los cambios se guardan en la base compartida y aplican a todo el equipo.' : 'Solo lectura: cambiar la configuración requiere ser editor del artefacto.'}</p></div>
   <form data-cfgform style="display:grid;gap:18px;margin-top:20px">
   <section class="panel"><h3 style="margin:0 0 4px">Insumos institucionales</h3><p class="small mute">Pendientes de Cesde: buyer personas, objetivos y manual de identidad. Portafolio y sedes tomados de cesde.edu.co.</p><div class="formgrid">
    ${ta('c-prog', 'Portafolio (Sede · Programa · Escuela)', c.programas)}${ta('c-pers', 'Buyer personas', c.personas, 'Pendiente de insumo de Cesde')}${ta('c-obj', 'Objetivos de Mercadeo y Comercial', c.objetivos, 'Pendiente de insumo de Cesde')}${ta('c-ter', 'Territorios prioritarios', c.territorios)}${ta('c-tem', 'Temas estratégicos', c.temas)}
@@ -485,9 +559,9 @@ Artefacto (slug): ${SLUG}
 10. Responde con el número de hallazgos nuevos, los tres principales con enlace y las fuentes no disponibles.`;
 }
 V.investigar = () => {
-  const runs = [...D('runs')].sort((a, b) => String(b.fin).localeCompare(String(a.fin))), sch = cfg().schedule || {}, edit = canWrite();
+  const runs = [...D('runs')].sort((a, b) => String(b.fin).localeCompare(String(a.fin))), sch = cfg().schedule || {}, edit = canAdmin();
   return `<div class="phead"><h1>Investigación</h1><p>La página no puede navegar internet: el visor bloquea conexiones externas. La investigación la ejecuta Claude en una sesión con búsqueda web, que escribe directamente en esta base.</p></div>
-  <section class="panel" style="margin-top:20px"><h3 style="margin:0 0 10px">Estado real de la automatización</h3><div class="scroll"><table><thead><tr><th>Tarea</th><th>Frecuencia (America/Bogota)</th><th>Estado</th></tr></thead><tbody>${[['Investigación diaria', 'Todos los días, 7:00 a. m.', 'diaria'], ['Revisión de competidores', 'Dentro de la diaria', 'competencia'], ['Verificación de alertas', 'Cada 4 horas', 'verificacion'], ['Edición semanal', 'Lunes, 8:00 a. m.', 'semanal'], ['Edición mensual', 'Primer día hábil', 'mensual']].map(([a, b, k]) => `<tr><td>${a}</td><td>${b}</td><td>${esc(sch[k] || 'No programada')}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="panel" style="margin-top:20px"><h3 style="margin:0 0 10px">Estado real de la automatización</h3><div class="scroll"><table><thead><tr><th>Tarea</th><th>Frecuencia (America/Bogota)</th><th>Estado</th></tr></thead><tbody>${[['Investigación diaria', 'Todos los días, 6:52 a. m.', 'diaria'], ['Barrido de competencia', 'Lunes, 5:44 a. m. (y movimientos en la diaria)', 'competencia'], ['Verificación de alertas', 'Cada 4 horas', 'verificacion'], ['Edición semanal', 'Lunes, 8:00 a. m.', 'semanal'], ['Edición mensual', 'Primer día hábil', 'mensual']].map(([a, b, k]) => `<tr><td>${a}</td><td>${b}</td><td>${esc(sch[k] || 'No programada')}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="sec"><div class="sh"><div><h2>Ejecutar una investigación</h2><p>Pega este prompt en una sesión de Claude con búsqueda web y el conector de artefactos.</p></div><button class="btn pri" data-cpprompt>Copiar prompt</button></div><pre class="code">${esc(promptText())}</pre></section>
   <section class="sec"><div class="sh"><div><h2>Importar resultados</h2><p>JSON con {"news":[…],"editions":[…],"runs":[…],"competitors":[…],"sources":[…]}. Se omiten duplicados por id o enlace.</p></div></div>
    ${edit ? `<div class="panel" style="display:grid;gap:10px"><div class="tools" style="margin:0"><input type="file" id="impfile" accept="application/json,.json"><button class="btn" data-impsnap>Cargar la edición empaquetada</button></div><textarea class="inp" id="impjson" style="min-height:160px" placeholder='{"news":[...]}'></textarea><div class="tools" style="margin:0"><button class="btn pri" data-impgo>Validar e importar</button><span class="small mute" id="impst"></span></div></div>` : '<p class="notice">La importación requiere la base compartida y permiso de colaborador.</p>'}</section>
@@ -612,10 +686,11 @@ document.addEventListener('click', async e => {
   if (d.convert !== undefined) { convertDialog(d.convert, d.texto, d.next); return; }
   if (d.upimg) { imageDialog(d.upimg); return; }
   if (d.dlcover) { const ed = edById(d.dlcover); if (!ed) return; const svg = await inlineImages(coverSVG(ed)); saveFile(`portada-${ed.id}.svg`, '<?xml version="1.0" encoding="UTF-8"?>\n' + svg, 'Portada lista'); return; }
-  if (d.ast) { const id = d.ast, cur = D('alerts')[id] || {}; const ok = await guard(w('alerts/' + id, () => S.db.doc('alerts/' + id).set({ estado: d.v, at: nowIso(), por: S.uid || '', hist: [...arr(cur.hist), { estado: d.v, at: nowIso(), por: S.uid || '' }].slice(-30) })), 'Estado actualizado'); if (ok && !S.prefs.readAlerts.includes(id)) { S.prefs.readAlerts = [...S.prefs.readAlerts, id]; savePrefs(); } return; }
+  if (d.ast) { const id = d.ast, cur = D('alerts')[id] || {}; const ok = await guard(w('alerts/' + id, async () => { const f = await fresh('alerts/' + id) || cur; return S.db.doc('alerts/' + id).set({ estado: d.v, at: nowIso(), por: S.uid || '', hist: [...arr(f.hist), { estado: d.v, at: nowIso(), por: S.uid || '' }].slice(-30) }); }), 'Estado actualizado'); if (ok && !S.prefs.readAlerts.includes(id)) { S.prefs.readAlerts = [...S.prefs.readAlerts, id]; savePrefs(); } return; }
   if (d.edf) { S.f.ed = { tipo: '', q: '', desde: '', hasta: '', vista: 'grid', ...(S.f.ed || {}), [d.edf]: d.v }; render(); return; }
   if (d.sf && t.tagName === 'BUTTON') { S.f[d.k] = { ...(S.f[d.k] || {}), [d.sf]: d.v }; render(); return; }
   if (d.cf !== undefined) { S.f.comp = { ...(S.f.comp || {}), tipo: d.cf }; render(); return; }
+  if (d.otab) { S.f.comp = { ...(S.f.comp || {}), tab: d.otab }; if (route() !== 'observatorio') location.hash = 'observatorio'; else render(); return; }
   if (d.alf) { S.f.al = { clase: '', estado: '', vig: 'vigentes', ...(S.f.al || {}), [d.alf]: d.v }; render(); return; }
   if (d.accf !== undefined) { S.f.acc = { area: d.accf }; render(); return; }
   if (d.bib) { S.f.bib = d.bib; render(); return; }
@@ -625,8 +700,8 @@ document.addEventListener('click', async e => {
   if (d.arv) { S.f.ar = { ...(S.f.ar || {}), vista: d.arv }; render(); return; }
   if (d.export) { exportData(d.export, filtered(S.f.ar || {})); return; }
   if (d.searchall !== undefined) { S.f.ar = { q: $('#sq')?.value || '' }; return; }
-  if (d.addcomp !== undefined) { $('#compform').innerHTML = compForm(); $('#cf-n').focus(); return; }
-  if (d.editcomp) { $('#compform').innerHTML = compForm(compById(d.editcomp)); $('#cf-n').focus(); return; }
+  if (d.addcomp !== undefined) { S.compStamp = null; $('#compform').innerHTML = compForm(); $('#cf-n').focus(); return; }
+  if (d.editcomp) { const c0 = compById(d.editcomp); S.compStamp = { id: c0?.id, at: c0?.actualizado || '' }; $('#compform').innerHTML = compForm(c0); $('#cf-n').focus(); return; }
   if (d.closeform !== undefined) { $('#compform').innerHTML = ''; return; }
   if (d.srcdel) { if (t.dataset.confirm !== '1') { t.dataset.confirm = '1'; t.textContent = 'Confirmar'; return; } await guard(S.db.doc('sources/' + d.srcdel).delete(), 'Fuente eliminada'); return; }
   if (d.cpprompt !== undefined) { try { await navigator.clipboard.writeText(promptText()); toast('Prompt copiado'); } catch { toast('Selecciona el texto y cópialo manualmente'); } return; }
@@ -649,12 +724,13 @@ document.addEventListener('change', async e => {
   const t = e.target, d = t.dataset;
   if (d.sf && t.tagName === 'SELECT') { S.f[d.k] = { ...(S.f[d.k] || {}), [d.sf]: t.value }; render(); }
   else if (d.alsel !== undefined) { S.f.al = { clase: '', vig: 'vigentes', ...(S.f.al || {}), estado: t.value }; render(); }
+  else if (d.of && t.tagName === 'SELECT') { S.f.comp = { ...(S.f.comp || {}), [d.of]: t.value }; render(); }
   else if (d.cmp) { const f = S.f.comp || {}; let c = arr(f.cmp); c = t.checked ? [...c, d.cmp].slice(-3) : c.filter(x => x !== d.cmp); S.f.comp = { ...f, cmp: c }; render(); }
   else if (t.id === 'ed-desde' || t.id === 'ed-hasta') { S.f.ed = { tipo: '', q: '', vista: 'grid', ...(S.f.ed || {}), [t.id.slice(3)]: t.value }; render(); }
   else if (d.ttsrate !== undefined) { TTS.rate = +t.value; }
   else if (d.ttsvoice !== undefined) { TTS.voice = t.value; }
   else if (d.srcact) { await guard(w('sources/' + d.srcact, () => S.db.doc('sources/' + d.srcact).update({ activa: t.checked })), t.checked ? 'Fuente activada' : 'Fuente desactivada'); }
-  else if (d.accst) { const a = D('acciones').find(x => x.id === d.accst); if (!a) return; await guard(w('acciones/' + a.id, () => S.db.doc('acciones/' + a.id).update({ estado: t.value, actualizada: nowIso(), historial: [...arr(a.historial), { at: nowIso(), estado: t.value, por: S.uid || '' }] })), 'Estado actualizado'); }
+  else if (d.accst) { const a = D('acciones').find(x => x.id === d.accst); if (!a) return; await guard(w('acciones/' + a.id, async () => { const f = await fresh('acciones/' + a.id) || a; return S.db.doc('acciones/' + a.id).update({ estado: t.value, actualizada: nowIso(), historial: [...arr(f.historial), { at: nowIso(), estado: t.value, por: S.uid || '' }].slice(-100) }); }), 'Estado actualizado'); }
   else if (t.id === 'impfile' && t.files[0]) { $('#impjson').value = await t.files[0].text(); }
 });
 document.addEventListener('submit', async e => {
@@ -664,18 +740,19 @@ document.addEventListener('submit', async e => {
   else if (d.askform) { e.preventDefault(); const i = t.querySelector('input'); askNews(d.askform, i.value); }
   else if (d.noteform) { e.preventDefault(); const txt = $('#notetxt').value.trim(); if (!txt) return; if (await guard(S.db.collection('notes').add({ newsId: d.noteform, texto: txt.slice(0, 2000), autor: S.uid || '', at: nowIso() }), 'Nota guardada')) $('#notetxt').value = ''; }
   else if (d.srcform !== undefined) { e.preventDefault(); const nm = $('#sf-n').value.trim(), u = url($('#sf-u').value.trim()); if (!nm || !u) { toast('La URL debe empezar por https://'); return; } const id = 's-' + slugify(nm); await guard(S.db.doc('sources/' + id).set({ id, nombre: nm, url: u, tipo: $('#sf-t').value, territorio: $('#sf-r').value, activa: true, estado: 'Sin consultar', creada: nowIso() }), 'Fuente agregada'); }
-  else if (d.regform) { e.preventDefault(); const c = compById(d.regform), u = url($('#rgu').value); if (!c || !u) { toast('Se requiere una URL https'); return; } await guard(w('competitors/' + c.id, () => S.db.doc('competitors/' + c.id).update({ registros: [...arr(c.registros), { fecha: $('#rgf').value, texto: $('#rgt').value.trim(), url: u, at: nowIso(), por: S.uid || '' }] })), 'Cambio registrado'); }
+  else if (d.regform) { e.preventDefault(); const c = compById(d.regform), u = url($('#rgu').value); if (!c || !u) { toast('Se requiere una URL https'); return; } const reg = { fecha: $('#rgf').value, texto: $('#rgt').value.trim().slice(0, 300), url: u, at: nowIso(), por: S.uid || '' }; await guard(w('competitors/' + c.id, async () => { const f = await fresh('competitors/' + c.id) || c; return S.db.doc('competitors/' + c.id).update({ registros: [...arr(f.registros), reg].slice(-300) }); }), 'Cambio registrado'); }
   else if (d.cform !== undefined) {
     e.preventDefault(); const old = compById(d.cform) || {}, nombre = $('#cf-n').value.trim(); if (!nombre) return; const id = old.id || 'c-' + slugify(nombre); const redes = {};
     for (const l of $('#cf-s').value.split('\n')) { const [k, ...v] = l.split('='); const u = url(v.join('=').trim()); if (k.trim() && u) redes[k.trim()] = u; }
     const doc = { ...clean(old), id, nombre, tipo: $('#cf-t').value, naturaleza: $('#cf-k').value.trim(), web: url($('#cf-w').value.trim()), territorio: $('#cf-r').value.split(',').map(x => x.trim()).filter(Boolean), redes, propuesta: $('#cf-p').value.trim(), diferenciacion: $('#cf-d').value.split('\n').map(x => x.trim()).filter(Boolean), actualizado: nowIso(), cambios: [...arr(old.cambios), { at: nowIso(), por: S.uid || '', tipo: old.id ? 'edición' : 'alta' }].slice(-50) };
-    if (await guard(w('competitors/' + id, () => S.db.doc('competitors/' + id).set(doc)), 'Competidor guardado')) location.hash = 'competidor-' + id;
+    const ok = await guard(w('competitors/' + id, async () => { const f = await fresh('competitors/' + id); if (f && old.id && S.compStamp?.id === id && (f.actualizado || '') !== S.compStamp.at) throw new Conflict(); if (f && !old.id) throw new Conflict(); return S.db.doc('competitors/' + id).set({ ...doc, registros: arr(f?.registros || old.registros), cambios: [...arr(f?.cambios || old.cambios), { at: nowIso(), por: S.uid || '', tipo: old.id ? 'edición' : 'alta' }].slice(-50) }); }), 'Competidor guardado');
+    if (ok) { S.compStamp = null; location.hash = 'competidor-' + id; } else if (S.conflict) { S.conflict = false; S.compStamp = null; render(); }
   }
   else if (d.cfgform !== undefined) {
     e.preventDefault(); const c = cfg(), lines = id => $('#' + id).value.split('\n').map(x => x.trim()).filter(Boolean);
     const weights = {}; $$('[data-w]').forEach(i => weights[i.dataset.w] = Math.max(0, Math.min(100, +i.value || 0))); if (!Object.values(weights).reduce((a, b) => a + b, 0)) { toast('La suma de pesos no puede ser 0'); return; }
     const th = {}; $$('[data-th]').forEach(i => th[i.dataset.th] = Math.max(0, Math.min(100, +i.value || 0))); if (!(th.critica > th.alta && th.alta > th.media && th.media > th.baja)) { toast('Los umbrales deben ser decrecientes'); return; }
-    await guard(w('config/main', () => S.db.doc('config/main').set({ ...clean(c), weights, thresholds: th, programas: lines('c-prog'), personas: lines('c-pers'), objetivos: lines('c-obj'), territorios: lines('c-ter'), temas: lines('c-tem'), brand: { ...c.brand, primario: $('#c-brand').value }, alertas: { ...c.alertas, umbral: +$('#c-umb').value || 75, vigenciaDias: +$('#c-vig').value || 30, naturalezas: $$('[data-an]').filter(i => i.checked).map(i => i.dataset.an), categorias: $$('[data-ac]').filter(i => i.checked).map(i => i.dataset.ac) }, actualizado: nowIso(), cambios: [...arr(c.cambios), { at: nowIso(), por: S.uid || '' }].slice(-50) })), 'Configuración guardada');
+    const stamp = S.cfgStamp; const okc = await guard(w('config/main', async () => { const f = await fresh('config/main'); if (f && (f.actualizado || '') !== (stamp || '')) throw new Conflict(); return S.db.doc('config/main').set({ ...clean(f || c), weights, thresholds: th, programas: lines('c-prog'), personas: lines('c-pers'), objetivos: lines('c-obj'), territorios: lines('c-ter'), temas: lines('c-tem'), brand: { ...c.brand, primario: $('#c-brand').value }, alertas: { ...c.alertas, umbral: +$('#c-umb').value || 75, vigenciaDias: +$('#c-vig').value || 30, naturalezas: $$('[data-an]').filter(i => i.checked).map(i => i.dataset.an), categorias: $$('[data-ac]').filter(i => i.checked).map(i => i.dataset.ac) }, actualizado: nowIso(), cambios: [...arr((f || c).cambios), { at: nowIso(), por: S.uid || '' }].slice(-50) }); }), 'Configuración guardada'); if (!okc && S.conflict) { S.conflict = false; render(); }
   }
   else if (d.accform !== undefined) {
     if (e.submitter?.value !== 'ok') return; e.preventDefault(); const id = 'acc-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), st = $('#ac-s').value, com = $('#ac-c').value.trim();

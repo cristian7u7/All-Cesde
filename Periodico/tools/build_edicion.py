@@ -745,7 +745,17 @@ for e in editions:
 config["alertas"]["vigenciaDias"] = 30
 config["areas"] = ["Mercadeo", "Comercial", "Dirección", "Innovación", "Empleabilidad", "Comunicaciones"]
 
-out = dict(version=2, generado="2026-12-09", news=news, competitors=competitors, sources=sources, editions=editions, runs=runs, config=config)
+# fichas ampliadas y movimientos de competencia (tools/competencia.py)
+_cp = pathlib.Path(__file__).resolve().parent.parent / "data" / "competencia.json"
+movimientos = []
+if _cp.exists():
+    _c = json.loads(_cp.read_text(encoding="utf-8"))
+    _by = {c["id"]: c for c in competitors}
+    for cid, extra in _c["fichas"].items():
+        if cid in _by: _by[cid].update(extra)
+        else: competitors.append(dict(id=cid, **extra))
+    movimientos = _c["movimientos"]
+out = dict(version=2, generado="2026-12-21", news=news, competitors=competitors, sources=sources, editions=editions, runs=runs, movimientos=movimientos, config=config)
 p = pathlib.Path(__file__).resolve().parent.parent / "data" / "edicion-inicial.json"
 p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 

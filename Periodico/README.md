@@ -113,6 +113,23 @@ Buyer personas, objetivos de Mercadeo y Comercial, manual de identidad, fotograf
 - Portadas por noticia: las historias sin foto muestran una portada propia con su dato principal, la institución y el motivo de su sección, con tres variantes de color. Ya no se usa una ilustración genérica por sección en las tarjetas. Las imágenes IA específicas por noticia quedaron pendientes: ElevenLabs sin créditos, Vercel AI Gateway pide tarjeta, Picsart con 5 créditos y Canva no permite exportar el diseño.
 - Anuncio de **Última hora** (14 dic 2026): si hay historias publicadas en las últimas 48 horas, el anuncio muestra la de publicación más reciente (desempata la importancia), con etiqueta roja «Última hora» y la fecha («publicado hoy/ayer»). Si además tiene 75 o más, añade «gran impacto». La tarea diaria ahora busca primero lo publicado en las últimas 48 horas.
 
+## Cambios del 21 de diciembre de 2026
+
+**Seguridad y fiabilidad (bloque 1)**
+- Permisos por colección en la base: configuración, noticias, ediciones, competidores, movimientos, fuentes y corridas solo los cambian editores; alertas, notas y oportunidades, los colaboradores. La página oculta los controles según el rol.
+- Ediciones simultáneas: la configuración y las fichas de competidores comprueban, antes de guardar, que nadie las haya cambiado; si alguien lo hizo, avisan y recargan la versión vigente. Los historiales (alertas, oportunidades, registros de competidores) se agregan sobre la versión vigente sin borrar lo de otros.
+- Todo texto de la base o de la web se limpia (sin etiquetas HTML ni caracteres de control) antes de mostrarse; el color de marca se valida.
+- Copia local: cada visita guarda en el navegador la última versión de la base; si la base no responde, la página muestra esa copia (más reciente que la edición empaquetada) y lo dice.
+- Probado con una base simulada: 12 pruebas (HTML malicioso, conflicto, historial, permisos de editor y colaborador, copia local).
+
+**Observatorio de competencia**
+- Nueva colección `movimientos`: cada acción verificable de un competidor (oferta, precio, convocatoria, campaña, alianza, sede, resultados, institucional) con fuente, impacto y «Para Cesde».
+- Observatorio con cinco pestañas: Panorama (últimos movimientos, mapa de posicionamiento costo frente a meses al título, nivel de amenaza), Movimientos (filtros por tipo, competidor e impacto, por mes), Nueva oferta, Mapa de oferta (familias de programas de Cesde frente a cada competidor, con lo gratuito marcado) y Fichas.
+- Ficha completa por competidor: amenaza y su razón, oferta con precios y fuentes, precio y financiación, dónde compite con Cesde, fortalezas, debilidades, qué vigilar e hipótesis.
+- 16 competidores (nuevos: INDECAP, Comfenalco Antioquia, UCC técnicos laborales, Info Center y la formación gratuita de Sapiencia) y 20 movimientos verificados abriendo la fuente el 21 de diciembre. Datos en `tools/competencia.py` → `data/competencia.json`.
+- Automatización: la tarea diaria registra movimientos de competencia; nueva tarea «barrido semanal de competencia» los lunes a las 5:44 a. m. (Bogotá), que revisa sitio oficial y prensa de cada competidor y busca competidores nuevos.
+- Pendiente: publicidad pagada de la competencia (Meta Ad Library). Dropkiller está en plan gratuito y no permite consultar anuncios.
+
 ## Créditos
 
 © 2026 Cristian David Martínez Carmona. Todos los derechos reservados. Concepto, diseño editorial y desarrollo de Cesde Intelligence: Cristian David Martínez Carmona. Las noticias, cifras y marcas citadas pertenecen a sus respectivos medios y titulares.
