@@ -130,6 +130,14 @@ Buyer personas, objetivos de Mercadeo y Comercial, manual de identidad, fotograf
 - Automatización: la tarea diaria registra movimientos de competencia; nueva tarea «barrido semanal de competencia» los lunes a las 5:44 a. m. (Bogotá), que revisa sitio oficial y prensa de cada competidor y busca competidores nuevos.
 - Pendiente: publicidad pagada de la competencia (Meta Ad Library). Dropkiller está en plan gratuito y no permite consultar anuncios.
 
+**Mapa completo y vigía diario (21 dic 2026)**
+- 65 instituciones: a las 16 iniciales se suman 49 institutos y universidades con técnicos laborales en las ciudades de Cesde, tomados del registro oficial del Ministerio (datos.gov.co, SIET, corte nov 2020) y comprobados en su sitio. Lo que solo consta en el registro aparece como «Por confirmar».
+- 54 movimientos y 296 cursos cortos o diplomados. Datos en `tools/competencia_directos.py` → `data/directos.json`.
+- Observatorio: filtro por ciudad, pestañas «Banners y promociones» y «Cursos cortos» (con buscador), y bloque «Qué movió la competencia» en la portada.
+- `tools/vigia.js` lee 63 sitios con un navegador real, los compara con la memoria (`huellas/g0…g7`, solo para administradores) y separa las líneas y los banners nuevos. `vigilancia/estado` guarda la última lectura de cada sitio.
+- Tarea «vigía diario de sitios y banners»: todos los días a las 6:21 a. m. (Bogotá). Toma el lector de `huellas/vigia-js` y comprueba su sha256; si cambias `tools/vigia.js`, actualiza ese registro y la huella en la tarea.
+- Sin lectura automática: ITM e Info Center (sus sitios no responden desde la nube).
+
 ## Créditos
 
 © 2026 Cristian David Martínez Carmona. Todos los derechos reservados. Concepto, diseño editorial y desarrollo de Cesde Intelligence: Cristian David Martínez Carmona. Las noticias, cifras y marcas citadas pertenecen a sus respectivos medios y titulares.

@@ -755,7 +755,16 @@ if _cp.exists():
         if cid in _by: _by[cid].update(extra)
         else: competitors.append(dict(id=cid, **extra))
     movimientos = _c["movimientos"]
-out = dict(version=2, generado="2026-12-21", news=news, competitors=competitors, sources=sources, editions=editions, runs=runs, movimientos=movimientos, config=config)
+vigilancia = []
+_dp = _cp.parent / "directos.json"
+if _dp.exists():
+    _d = json.loads(_dp.read_text(encoding="utf-8")); _ids = {c["id"]: c for c in competitors}
+    for cid, x in {**_d["fichas"], **_d["extra"]}.items():
+        if cid in _ids: _ids[cid].update(x)
+        else: competitors.append(x)
+    movimientos = movimientos + _d["movimientos"]
+    vigilancia = [{"id": "estado", "detalle": {k: v["revisado"] for k, v in _d["vigilancia"].items()}}]
+out = dict(version=2, generado="2026-12-21", news=news, competitors=competitors, sources=sources, editions=editions, runs=runs, movimientos=movimientos, vigilancia=vigilancia, config=config)
 p = pathlib.Path(__file__).resolve().parent.parent / "data" / "edicion-inicial.json"
 p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
