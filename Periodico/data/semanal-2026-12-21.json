@@ -1,0 +1,155 @@
+{
+ "id": "semanal-2026-12-21",
+ "tipo": "semanal",
+ "numero": 2,
+ "fecha": "2026-12-21",
+ "periodo": "Semana del 15 al 22 de diciembre de 2026",
+ "editorialVersion": 2,
+ "tituloEditorial": "La semana de los descuentos",
+ "subtituloEditorial": "La competencia de Cesde cerró diciembre con rebajas y crédito sin codeudor, mientras el salario mínimo y la Ley de Rescate cambian el costo de contratar.",
+ "lead": "n-20261216-salario-minimo-acuerdo",
+ "newsIds": [
+  "n-20261216-salario-minimo-acuerdo",
+  "n-20261216-colmayor-admitidos-2027-1",
+  "n-20261222-matricula-cero-2027-1",
+  "n-20261221-ley-rescate-conciliacion-aprobada",
+  "n-20261222-ley-rescate-texto-parafiscales",
+  "n-20261222-gremios-costo-nomina",
+  "n-20261216-icetex-caida-servicios-digitales",
+  "n-20261222-medellin-inversion-empleos"
+ ],
+ "destacadosIds": [
+  "n-20261216-colmayor-admitidos-2027-1",
+  "n-20261222-matricula-cero-2027-1",
+  "n-20261221-ley-rescate-conciliacion-aprobada",
+  "n-20261222-medellin-inversion-empleos"
+ ],
+ "temasDestacados": [
+  "Precios",
+  "Captación",
+  "Reformas"
+ ],
+ "tiempoLectura": 8,
+ "plantillaPortada": "C",
+ "portada": null,
+ "portadaAlt": "",
+ "portadaCredito": "",
+ "portadaFuente": "",
+ "portadaLicencia": "",
+ "oportunidadesEdicion": [],
+ "tresMinutos": [],
+ "sintesis": [
+  "Las técnicas laborales privadas de Medellín y Rionegro compiten por precio: descuentos de matrícula, cuota inicial en cero y crédito directo sin codeudor. En 10 de los 13 programas que se pueden comparar, Cesde es la opción más costosa entre las que publican precio.",
+  "Al mismo tiempo ya hay aspirantes que se quedaron sin cupo público: Colmayor publicó sus admitidos, el SENA tenía prevista la publicación de los suyos para el 21 de diciembre, y Sapiencia dejó el formulario de Matrícula Cero para el primer trimestre de 2027."
+ ],
+ "acciones": [
+  {
+   "areas": [
+    "Comercial"
+   ],
+   "plazo": "Antes del 31 de diciembre",
+   "texto": "Contactar a quienes no quedaron en Colmayor y el SENA con una fecha de inicio cierta: 15 de febrero."
+  },
+  {
+   "areas": [
+    "Mercadeo"
+   ],
+   "plazo": "Antes del 31 de diciembre",
+   "texto": "Mostrar la financiación al lado del precio en la página de cada programa."
+  },
+  {
+   "areas": [
+    "Dirección"
+   ],
+   "plazo": "Primera semana de enero",
+   "texto": "Revisar el valor de Farmacia, Administrativo en Salud, Software y Talento Humano frente a la competencia."
+  }
+ ],
+ "jefes": {
+  "desde": "2026-12-15",
+  "hasta": "2026-12-22",
+  "frase": "La competencia está cerrando matrículas con descuentos y crédito fácil, y Cesde es el más costoso en 10 de 13 programas comparables",
+  "cifra": "53 %",
+  "cifraTexto": "más cuesta Cesde, diferencia típica",
+  "notaCifras": "El conteo es alto porque el 21 de diciembre se hizo el primer inventario completo. La comparación usa el valor de terminar el programa en los 10 competidores que publican precio.",
+  "hizo": [
+   {
+    "quien": "Politécnico Alto Nivel",
+    "texto": "Hasta 65 % de descuento en la matrícula de sus técnicos, con crédito directo sin codeudor ni intereses.",
+    "fuente": "https://politecnicoaltonivel.edu.co/programas-tecnicos-carreras-tecnicas-medellin/"
+   },
+   {
+    "quien": "CETASDI, en Rionegro",
+    "texto": "$500.000 menos para estudiantes nuevos que paguen de contado, hasta el 15 de febrero.",
+    "fuente": "https://cetasdi.edu.co/"
+   },
+   {
+    "quien": "UNIMINUTO y Unisabaneta",
+    "texto": "Subsidios de hasta 63 % antes del 31 de diciembre y bonos de hasta 20 % para usar la prima.",
+    "fuentes": [
+     "https://www.uniminuto.edu/",
+     "https://unisabaneta.edu.co/"
+    ]
+   },
+   {
+    "quien": "ASDI, en Rionegro",
+    "texto": "Lanzó dos técnicos nuevos para 2027: Comunicación Audiovisual y Energía.",
+    "fuente": "https://www.asdi.edu.co/"
+   },
+   {
+    "quien": "Colmayor y SENA",
+    "texto": "Colmayor ya publicó sus admitidos y el SENA tenía prevista la publicación de sus resultados para el 21 de diciembre: hay aspirantes sin cupo buscando otra opción.",
+    "fuentes": [
+     "https://www.colmayor.edu.co/",
+     "https://www.eltiempo.com/amp/vida/educacion/sena-inicio-las-pruebas-de-seleccion-para-su-primera-convocatoria-presencial-de-2027-se-contemplan-cerca-de-300-programas-de-diferentes-areas-3607683"
+    ]
+   }
+  ],
+  "significa": [
+   {
+    "texto": "Competir por descuento es difícil: en Farmacia Cesde vale el doble del valor medio de la competencia, y en Administrativo en Salud, casi el doble. El argumento tiene que ser empleo, prácticas y respaldo de Comfama."
+   },
+   {
+    "texto": "Varios competidores están quitando la barrera del codeudor. Cesde tiene seis opciones de financiación, pero las explica en una página aparte."
+   },
+   {
+    "texto": "La tarifa 2026 vence el 31 de diciembre, el mismo día que las promociones rivales: quedan pocos días para usarla como gancho."
+   }
+  ],
+  "hacer": [
+   {
+    "texto": "Llamar a los interesados que esperaban cupo en Colmayor o el SENA y ofrecerles inicio el 15 de febrero.",
+    "area": "Comercial",
+    "plazo": "Antes del 31 de diciembre"
+   },
+   {
+    "texto": "Poner la cuota mensual y la financiación junto al precio en cada programa.",
+    "area": "Mercadeo",
+    "plazo": "Antes del 31 de diciembre"
+   },
+   {
+    "texto": "Revisar el precio de Farmacia, Administrativo en Salud, Software y Talento Humano antes de fijar tarifas 2027.",
+    "area": "Dirección",
+    "plazo": "Primera semana de enero"
+   }
+  ],
+  "fechas": [
+   {
+    "fecha": "2026-12-31",
+    "texto": "Vence la tarifa 2026 de Cesde"
+   },
+   {
+    "fecha": "2027-01-04",
+    "texto": "Empieza la matrícula del SENA"
+   },
+   {
+    "fecha": "2027-01-20",
+    "texto": "Cierra Becas Pa'Lante en Unisabaneta"
+   },
+   {
+    "fecha": "2027-02-15",
+    "texto": "Inicia la cohorte 2 de Cesde"
+   }
+  ]
+ }
+}
