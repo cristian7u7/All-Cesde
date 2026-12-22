@@ -504,12 +504,17 @@ const relevant = e => !e.discarded && e.reco?.type !== 'no-priorizar' && (['crit
 const spanDays = e => e.start ? days(pd(e.start), pd(e.end) || pd(e.start)) + 1 : 0;
 const isLong = e => spanDays(e) > 4;
 const expLabel = e => e.expectedLabel || (e.expectedMonth ? `${MESL[+e.expectedMonth.slice(5, 7) - 1]} ${e.expectedMonth.slice(0, 4)}` : '');
+const TYPES = { adm: ['ADM', 'Admisiones U. públicas', '#e11d48'], edu: ['EDU', 'Ferias educativas y colegios', '#2563eb'], emp: ['EMP', 'Empleo', '#059669'], mar: ['MAR', 'Presencia de marca', '#d946ef'], juv: ['JUV', 'Juvenil y cultura pop', '#f97316'], bec: ['BEC', 'Becas y convocatorias', '#ca8a04'], neg: ['NEG', 'Empresas y emprendimiento', '#0891b2'], pad: ['PAD', 'Padres de familia', '#a16207'], ces: ['CES', 'Fechas internas Cesde', '#64748b'] };
+const typeOf = e => ({ admision: 'adm', 'feria-educativa': 'edu', 'feria-colegios': 'edu', empleo: 'emp', 'presencia-marca': 'mar', 'ciudad-cultura': 'mar', juvenil: 'juv', convocatoria: 'bec', 'empresarial-sector': 'neg', 'tecnologia-emprendimiento': 'neg', 'padres-familia': 'pad', interno: 'ces' }[e.cat] || 'mar');
+const tbadge = e => { const [c, l, col] = TYPES[typeOf(e)]; return `<i class="tb" style="--tc:${col}" title="${esc(l)}">${c}</i>`; };
+const unconf = e => e.verify?.status !== 'confirmado' ? 'unc' : '';
 VIEWS.calendario = () => {
   const c = S.ui.cal; if (!c.ref) c.ref = today(); if (c.rel === undefined) c.rel = true;
   const t = today(), q = norm(S.ui.f.q);
   const pass = e => {
     if (c.rel && !relevant(e)) return false;
     if (c.line !== 'all' && !(e.lines || []).includes(c.line)) return false;
+    if (c.type && typeOf(e) !== c.type) return false;
     if (q && !norm(e.name + ' ' + e.org + ' ' + e.muni).includes(q)) return false;
     if (S.ui.f.conf && e.verify?.status !== S.ui.f.conf) return false;
     return true;
@@ -523,12 +528,12 @@ VIEWS.calendario = () => {
   const onDay = d => shortL.filter(e => { const s0 = pd(e.start), en = pd(e.end) || s0; return s0 <= d && d <= en; }).sort((a, b) => rankVal(b) - rankVal(a));
   const marks = d => longL.filter(e => +pd(e.start) === +d || +(pd(e.end) || pd(e.start)) === +d);
   const dlOn = d => all.filter(e => e.deadline && +pd(e.deadline) === +d && (!e.start || +pd(e.start) !== +d));
-  const chip = (e, d) => { const s0 = +pd(e.start) === +d; return `<button class="ev lc-${lc(e)} ${s0 ? '' : 'cont'} ${hi(e)}" data-act="open" data-id="${esc(e.id)}" title="${esc(e.name)}">${s0 ? '' : '↳ '}${esc(e.name)}</button>`; };
-  const mchip = (e, d) => `<button class="ev cont lc-${lc(e)}" data-act="open" data-id="${esc(e.id)}" title="${esc(e.name)}">${+pd(e.start) === +d ? 'Inicia' : 'Termina'}: ${esc(e.name)}</button>`;
-  const dchip = e => `<button class="ev dl lc-${lc(e)}" data-act="open" data-id="${esc(e.id)}" title="Cierre de inscripción">Cierre: ${esc(e.name)}</button>`;
+  const chip = (e, d) => { const s0 = +pd(e.start) === +d; return `<button class="ev lc-${lc(e)} ${s0 ? '' : 'cont'} ${hi(e)} ${unconf(e)}" data-act="open" data-id="${esc(e.id)}" title="${esc(TYPES[typeOf(e)][1] + ' · ' + e.name + (unconf(e) ? ' (por confirmar)' : ''))}">${tbadge(e)}${s0 ? '' : '↳ '}${esc(e.name)}</button>`; };
+  const mchip = (e, d) => `<button class="ev cont lc-${lc(e)} ${unconf(e)}" data-act="open" data-id="${esc(e.id)}" title="${esc(TYPES[typeOf(e)][1] + ' · ' + e.name)}">${tbadge(e)}${+pd(e.start) === +d ? 'Inicia' : 'Termina'}: ${esc(e.name)}</button>`;
+  const dchip = e => `<button class="ev dl lc-${lc(e)}" data-act="open" data-id="${esc(e.id)}" title="Cierre de inscripción">${tbadge(e)}Cierre: ${esc(e.name)}</button>`;
   const cellItems = d => [...dlOn(d).map(dchip), ...onDay(d).map(e => chip(e, d)), ...marks(d).map(e => mchip(e, d))];
   const band = (title, items, note) => items.length ? `<div class="band"><h3>${esc(title)}${note ? ` <span class="dim">${esc(note)}</span>` : ''}</h3><div class="bitems">${items.join('')}</div></div>` : '';
-  const bitem = (e, sub) => `<button class="bi lc-${lc(e)} ${hi(e)}" data-act="open" data-id="${esc(e.id)}"><b>${esc(e.name)}</b><span>${esc(sub)}</span>${prioChip(sc(e), e)}</button>`;
+  const bitem = (e, sub) => `<button class="bi lc-${lc(e)} ${hi(e)}" data-act="open" data-id="${esc(e.id)}">${tbadge(e)}<b>${esc(e.name)}</b><span>${esc(sub)}</span>${prioChip(sc(e), e)}</button>`;
   const periodsIn = (a0, a1) => longL.filter(e => pd(e.start) <= a1 && (pd(e.end) || pd(e.start)) >= a0).sort((x, y) => pd(x.start) - pd(y.start)).map(e => bitem(e, range(e)));
   const expectedIn = ym => all.filter(e => !e.start && e.expectedMonth === ym).sort((x, y) => rankVal(y) - rankVal(x)).map(e => bitem(e, `Fecha por confirmar · ${e.expectedLabel || 'según ediciones anteriores'}`));
   const ymOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
@@ -556,7 +561,7 @@ VIEWS.calendario = () => {
     const groups = {};
     for (const e of list) { const s0 = pd(e.start); if (s0 >= from && s0 <= to) (groups[e.start] = groups[e.start] || []).push(e); }
     for (const e of all) if (e.deadline && pd(e.deadline) >= from && pd(e.deadline) <= to && e.deadline !== e.start) (groups[e.deadline] = groups[e.deadline] || []).push({ ...e, _dl: true });
-    const item = e => `<button class="ai lc-${lc(e)}" data-act="open" data-id="${esc(e.id)}"><span class="t">${e._dl ? 'Cierre: ' : ''}${esc(e.name)}</span><span class="mute nw">${esc(e.muni || '')}</span>${prioChip(sc(e), e)}<span class="chip">${esc(VSTAT[e.verify?.status] || '')}</span></button>`;
+    const item = e => `<button class="ai lc-${lc(e)}" data-act="open" data-id="${esc(e.id)}">${tbadge(e)}<span class="t">${e._dl ? 'Cierre: ' : ''}${esc(e.name)}</span><span class="mute nw">${esc(e.muni || '')}</span>${prioChip(sc(e), e)}<span class="chip">${esc(VSTAT[e.verify?.status] || '')}</span></button>`;
     const keys = Object.keys(groups).sort();
     const exp = {};
     for (const e of all) if (!e.start && e.expectedMonth) (exp[e.expectedMonth] = exp[e.expectedMonth] || []).push(e);
@@ -567,6 +572,7 @@ VIEWS.calendario = () => {
   return `<div class="head"><div><h1>Calendario</h1><p>${c.rel ? `Mostrando solo lo más relevante para Cesde (${shown} de ${totalAll}): prioridad alta o crítica, fechas de admisión de universidades públicas y fechas clave.` : `Mostrando todos los eventos (${shown}).`} Los periodos largos van en la franja de arriba y los eventos sin fecha confirmada aparecen en el mes esperado.</p></div></div>
 <div class="calbar"><button class="btn sm" data-act="calnav" data-k="-1" aria-label="Anterior">‹</button><button class="btn sm" data-act="calnav" data-k="0">Hoy</button><button class="btn sm" data-act="calnav" data-k="1" aria-label="Siguiente">›</button><h2>${esc(title)}</h2><span style="flex:1"></span>${seg([['month', 'Mes'], ['week', 'Semana'], ['agenda', 'Agenda']], c.v, 'calv')}</div>
 <div class="calbar">${seg([['1', 'Relevantes para Cesde'], ['0', 'Todos']], c.rel ? '1' : '0', 'calrel')}${seg([['all', 'Todas las líneas'], ['tr', 'Técnico Regular', LHEX.tr], ['ge', 'Grupos Empresariales', LHEX.ge], ['pf', 'Padres', LHEX.pf], ['co', 'Colegios', LHEX.co]], c.line, 'calline')}<select data-f="conf" aria-label="Confirmación" style="background:var(--s1);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px"><option value="">Toda confirmación</option>${Object.entries(VSTAT).map(([k, v]) => `<option value="${k}" ${S.ui.f.conf === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
+<div class="tlegend" role="group" aria-label="Tipo de evento"><span class="dim">Tipo:</span>${Object.entries(TYPES).map(([k, [cd, l, col]]) => `<button class="${c.type === k ? 'on' : ''}" data-act="caltype" data-k="${k}" aria-pressed="${c.type === k}"><i class="tb" style="--tc:${col}">${cd}</i>${esc(l)}</button>`).join('')}${c.type ? '<button data-act="caltype" data-k="">Ver todos los tipos</button>' : ''}<span class="dim">Borde punteado: fecha por confirmar. Color del borde: línea estratégica.</span></div>
 ${bands}${body}`;
 };
 
@@ -1033,6 +1039,7 @@ document.addEventListener('click', ev => {
     case 'calnav': { const c = S.ui.cal, k = +t.dataset.k; if (!k) c.ref = today(); else if (c.v === 'month') c.ref = new Date(c.ref.getFullYear(), c.ref.getMonth() + k, 1); else c.ref = addD(c.ref, k * (c.v === 'week' ? 7 : 30)); renderAll(true); break; }
     case 'calv': S.ui.cal.v = t.dataset.k; renderAll(true); break;
     case 'calline': S.ui.cal.line = t.dataset.k; renderAll(true); break;
+    case 'caltype': S.ui.cal.type = S.ui.cal.type === t.dataset.k ? '' : t.dataset.k; renderAll(true); break;
     case 'calrel': S.ui.cal.rel = t.dataset.k === '1'; renderAll(true); break;
     case 'calday': S.ui.cal.v = 'week'; S.ui.cal.ref = pd(t.dataset.d); renderAll(true); break;
     case 'aview': S.ui.aview = t.dataset.k; renderAll(true); break;

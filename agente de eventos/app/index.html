@@ -164,6 +164,13 @@ input[type=range]{accent-color:var(--acc)}
 .ev.cont{border-left-style:dotted;opacity:.75}
 .ev.dl{background:none;border:1px dashed var(--lc);border-left:3px solid var(--lc)}
 .ev.hi{box-shadow:inset 0 0 0 1px var(--lc)}
+.ev.unc{border-top:1px dashed color-mix(in srgb,var(--lc) 70%,transparent);border-right:1px dashed color-mix(in srgb,var(--lc) 70%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--lc) 70%,transparent)}
+.tb{display:inline-block;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.04em;line-height:1;padding:2px 4px;margin-right:5px;border-radius:4px;background:var(--tc);color:#fff;vertical-align:1px}
+.tlegend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:-2px 0 14px;font-size:12.5px}
+.tlegend button{display:inline-flex;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 5px;min-height:30px;color:var(--ink);cursor:pointer}
+.tlegend button.on{border-color:var(--ink);background:var(--s2)}
+.ai .tb{align-self:center}
+
 .more{font-size:11.5px;color:var(--mute);background:none;border:0;text-align:left;padding:0 4px}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .wcol{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:260px;display:flex;flex-direction:column;gap:6px}
