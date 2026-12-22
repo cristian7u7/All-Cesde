@@ -10,6 +10,7 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 | Sección | Para qué |
 |---|---|
 | Inicio | Radar de 90 días por línea, «¿Dónde debería estar Cesde?», indicadores (clic = filtro), destacados, próximos días y alertas. |
+| Inicio · pendientes y correo | Franja con los insumos de Cesde que faltan. Botón «Agenda semanal por correo» crea el borrador en Outlook para enviarlo al equipo. |
 | Inicio · anuncio | Cuando entra un evento nuevo (detectado en los últimos 7 días) aparece arriba como **anuncio**, con botón de inscripción o página oficial. Se puede pasar entre anuncios u ocultarlos (se recuerda en cada navegador). |
 | Calendario | Mes, semana o agenda. Por defecto muestra solo lo **relevante para Cesde** (prioridad alta/crítica, admisiones de universidades públicas y fechas clave); botón «Todos» para ver el resto. Periodos largos van en una franja arriba (no llenan las celdas). Eventos recurrentes sin fecha 2027 (Campus U, Empleo Fest, Medayoung, Comic Con, Biz Fest, exámenes UNAL/UdeA) aparecen como «Esperados este mes». Filtro por línea. Cada evento lleva una etiqueta de tipo (ADM admisiones, EDU ferias educativas, EMP empleo, MAR presencia de marca, JUV juvenil, BEC becas, NEG empresas, PAD padres, CES interno); la leyenda sirve de filtro. Borde punteado = fecha por confirmar. Clic = ficha lateral. |
 | Explorar eventos | Búsqueda, filtros combinables, filtros guardados, orden, favoritos, descartar, comparar hasta 3. |
@@ -18,6 +19,7 @@ Agente de eventos y oportunidades comerciales para Mercadeo y Comercial de Cesde
 | Seguimiento | Kanban de 8 estados (arrastrar o selector). En la ficha: responsable, tareas, comentarios, decisiones, historial. |
 | Alertas | Alertas de cada investigación + calculadas (cierres a 14 días, inicia en 7 días, prioritaria sin gestionar). Estados nueva/leída/en seguimiento/resuelta. |
 | Cómo inscribirse | Cada ficha trae el bloque «Cómo inscribirse»: botón directo al formulario oficial si existe; si no, a quién contactar y la página oficial. Las tarjetas muestran «Inscribirse» cuando hay formulario. Si el agente encuentra que se abrió una inscripción, crea una alerta «Inscripción abierta». |
+| Resultados | En la ficha → Seguimiento → «Resultados del evento» se registran personas atendidas, leads, matrículas y costo. Informes → Resultados compara por tipo de evento (costo por lead y por matrícula) y la ficha muestra lo que rindieron eventos parecidos. |
 | Informes | Agenda semanal, calendario mensual, oportunidades, gestión. Copiar, descargar .md o borrador en Outlook. |
 | Buyer personas | Técnico Regular: 4 perfiles de la encuesta Cesde (oct. 2026) + padre/acudiente decisor, con mensaje clave y pregunta guía. Grupos Empresariales: «Aprendiz que estudia y trabaja» y «Empresa que contrata aprendices», armados con lo que Cesde publica (sin encuesta) **por validar**. Colegios: criterios exploratorios **por validar**. Afinidad por tipo de evento editable; al cambiarla cambian los puntajes. |
 | Fuentes | Directorio editable con fecha de consulta, resultado, disponibilidad y observaciones. |

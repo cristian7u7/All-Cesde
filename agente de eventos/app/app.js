@@ -75,7 +75,7 @@ const byId = id => S.events.find(e => e.id === id);
 function geoScore(e) {
   if (!e.muni) return null;
   const list = (cfg().municipios || []).map(norm);
-  return list.includes(norm(e.muni)) ? 100 : /antioquia/i.test(e.muni) ? 50 : 20;
+  return list.includes(norm(e.muni)) ? 100 : /varios municipios|valle de aburr|oriente antioque/i.test(e.muni) ? 90 : /antioquia/i.test(e.muni) ? 50 : 20;
 }
 function tempScore(e) {
   if (!e.start) return null;
@@ -173,6 +173,7 @@ function allAlerts() {
       if (d >= 0 && d <= 14 && !['ejecutado', 'descartado'].includes(st)) add({ key: `dl-${e.id}-${e.deadline}`, type: 'cierre', title: `Cierre en ${d === 0 ? 'hoy' : d === 1 ? '1 día' : d + ' días'}: ${e.name}`, what: `Fecha límite ${fd(e.deadline)}.`, why: e.why || '', line: (e.lines || [])[0], action: e.next?.[0] || 'Decidir participación antes del cierre.', urgency: d <= 5 ? 'alta' : 'media', eventId: e.id, sourceUrl: e.verify?.sourceUrl, date: iso(t) });
     }
     if (['crit', 'alta'].includes(s.prio) && st === 'identificado' && (!e.start || days(t, pd(e.start)) <= 60) && !isPast(e)) add({ key: `sg-${e.id}`, type: 'sin-gestion', title: `Oportunidad prioritaria sin gestionar: ${e.name}`, what: `${PRIO[s.prio]} (${s.score}/100) y sigue en "Identificado".`, why: e.why || '', line: (e.lines || [])[0], action: e.next?.[0] || 'Asignar responsable.', urgency: 'alta', eventId: e.id, sourceUrl: e.verify?.sourceUrl, date: iso(t) });
+    if (!e.start && e.expectedMonth && e.expectedMonth <= iso(t).slice(0, 7) && !['ejecutado', 'descartado'].includes(st)) add({ key: `ex-${e.id}-${e.expectedMonth}`, type: 'verificar', title: `Mes esperado sin fecha confirmada: ${e.name}`, what: `Se esperaba en ${expLabel(e)} y aún no tiene fecha oficial.`, why: 'Si ya se publicó la fecha hay que planear; si no, puede haber cambiado de mes o cancelarse.', line: (e.lines || [])[0], action: 'Buscar la fecha oficial o actualizar el mes esperado.', urgency: e.expectedMonth < iso(t).slice(0, 7) ? 'alta' : 'media', eventId: e.id, sourceUrl: e.verify?.sourceUrl, date: iso(t) });
     if (e.start && !isPast(e)) { const d = days(t, pd(e.start)); if (d >= 0 && d <= 7 && !['confirmado', 'ejecutado', 'descartado'].includes(st) && ['crit', 'alta', 'media'].includes(s.prio)) add({ key: `pr-${e.id}-${e.start}`, type: 'proximo', title: `Empieza en ${d === 0 ? 'hoy' : d + ' días'}: ${e.name}`, what: `${range(e)} · ${e.muni || ''}`, why: e.why || '', line: (e.lines || [])[0], action: 'Confirmar si Cesde participa.', urgency: d <= 3 ? 'alta' : 'media', eventId: e.id, sourceUrl: e.verify?.sourceUrl, date: iso(t) }); }
   }
   const U = { alta: 3, media: 2, baja: 1 };
@@ -479,12 +480,13 @@ VIEWS.inicio = () => {
     const dls = list.filter(e => e.deadline && +pd(e.deadline) === +d && +pd(e.start) !== +d);
     if (evs.length || dls.length) rows.push(`<div class="mrow"><div class="d"><b>${d.getDate()}</b>${DOW[(d.getDay() + 6) % 7]} ${MES[d.getMonth()]}</div><div class="e">${evs.map(e => `<button class="chip line lc-${(e.lines || [])[0]}" data-act="open" data-id="${esc(e.id)}"><i></i>${esc(short(e.name, 40))}${i === 0 && pd(e.start) < d ? ' (en curso)' : ''}</button>`).join('')}${dls.map(e => `<button class="chip" data-act="open" data-id="${esc(e.id)}">Cierre: ${esc(short(e.name, 34))}</button>`).join('')}</div></div>`);
   }
-  return `${newsBanner()}<section class="hero">
+  const pend = (cfg().inputs || []).filter(i => i.status !== 'recibido');
+  return `${newsBanner()}${pend.length ? `<a class="pendbar" href="#configuracion"><b>Faltan ${pend.length} insumos de Cesde</b> para afinar el radar: ${esc(pend.map(i => i.label.replace(/ \(.*\)$/, '')).join(' · '))}. Márcalos como recibidos en Configuración.</a>` : ''}<section class="hero">
   <div class="radar" id="radar"><svg role="img" aria-label="Radar de eventos de los próximos 90 días por línea estratégica"></svg><div class="legend"></div></div>
   <div class="hero-r">
     <h1>${win.length} eventos en el radar de 90 días y ${now.length} oportunidades por gestionar</h1>
     <p class="lead">${top ? `La oportunidad más fuerte es <b>${esc(top.name)}</b> (${scoreTxt(sc(top))}/100). ` : ''}${al.length} alertas abiertas. Todo dato viene de una fuente registrada; lo que no tiene anuncio oficial aparece como potencial.</p>
-    <div class="acts"><button class="btn pri" data-act="research">Investigar eventos</button><a class="btn" href="#calendario">Ver calendario</a><button class="btn ghost" data-act="chat">Preguntar al asistente</button></div>
+    <div class="acts"><button class="btn pri" data-act="research">Investigar eventos</button><a class="btn" href="#calendario">Ver calendario</a><button class="btn ghost" data-act="chat">Preguntar al asistente</button>${S.mcp ? '<button class="btn ghost" data-act="weekmail">Agenda semanal por correo</button>' : ''}</div>
     <div class="where">${recs.slice(0, 3).map(whereItem).join('') || empty('Sin recomendaciones', 'No hay eventos con datos suficientes para recomendar.')}</div>
   </div>
 </section>
@@ -499,6 +501,12 @@ VIEWS.inicio = () => {
 </section>`;
 };
 
+function resultsBy() {
+  const g = {};
+  for (const e of S.events) { const r = e.track?.results; if (!r || !['leads', 'matriculas', 'costo', 'asistentes'].some(k => r[k] != null)) continue; const k = typeOf(e); (g[k] = g[k] || []).push(e); }
+  return Object.entries(g).map(([k, L]) => { const sum = f => L.reduce((a, e) => a + (+e.track.results[f] || 0), 0); const leads = sum('leads'), mat = sum('matriculas'), cost = sum('costo'); return { k, n: L.length, asis: sum('asistentes'), leads, mat, cost, cpl: leads ? Math.round(cost / leads) : null, cpm: mat ? Math.round(cost / mat) : null, L }; }).sort((a, b) => b.mat - a.mat || b.leads - a.leads);
+}
+const cop = n => n == null ? 'sin dato' : '$' + Math.round(n).toLocaleString('es-CO');
 const KEYDATE = e => !!e.keyDate || e.cat === 'admision';
 const relevant = e => !e.discarded && e.reco?.type !== 'no-priorizar' && (['crit', 'alta'].includes(sc(e).prio) || KEYDATE(e));
 const spanDays = e => e.start ? days(pd(e.start), pd(e.end) || pd(e.start)) + 1 : 0;
@@ -715,6 +723,12 @@ function report(kind) {
   } else if (kind === 'oportunidades') {
     title = 'Informe de oportunidades';
     for (const [k, v] of Object.entries(LINES)) sec(`Mejores oportunidades: ${v}`, recommend(act.filter(e => (e.lines || []).includes(k))).slice(0, 4).map(e => `${line(e)}. ${RECO[e.reco?.type] || ''}: ${e.reco?.why || e.why || ''}`));
+  } else if (kind === 'resultados') {
+    title = 'Resultados por tipo de evento';
+    const R = resultsBy();
+    sec('Comparativo por tipo', R.map(x => `${TYPES[x.k][1]}: ${x.n} evento(s), ${x.asis} personas atendidas, ${x.leads} leads, ${x.mat} matrículas, costo ${cop(x.cost)}, costo por lead ${cop(x.cpl)}, costo por matrícula ${cop(x.cpm)}`));
+    sec('Detalle por evento', R.flatMap(x => x.L.map(e => { const r = e.track.results; return `${e.name} (${TYPES[x.k][0]}): ${r.leads ?? 'sin dato'} leads, ${r.matriculas ?? 'sin dato'} matrículas, costo ${cop(r.costo)}${r.notas ? '. ' + r.notas : ''}`; })));
+    if (!R.length) sec('Cómo empezar', ['Cuando un evento pase a «Ejecutado», abre su ficha → Seguimiento → «Resultados del evento» y registra leads, matrículas y costo.']);
   } else {
     title = 'Informe de gestión';
     sec('Embudo de seguimiento', STAGES.map(([k, l]) => `${l}: ${S.events.filter(e => (e.track?.stage || 'identificado') === k).length}`));
@@ -726,7 +740,7 @@ function report(kind) {
 VIEWS.informes = () => {
   const k = S.ui.rep, r = report(k);
   return `<div class="head"><div><h1>Informes</h1><p>Se generan con los datos actuales del radar. Cópialos, descárgalos o créalos como borrador en Outlook.</p></div></div>
-<div class="calbar"><div class="seg">${[['semanal', 'Agenda semanal'], ['mensual', 'Calendario mensual'], ['oportunidades', 'Oportunidades'], ['gestion', 'Gestión']].map(([a, b]) => `<button class="${k === a ? 'on' : ''}" data-act="rep" data-k="${a}">${b}</button>`).join('')}</div><span style="flex:1"></span><button class="btn sm" data-act="repcopy">Copiar texto</button>${S.dl ? '<button class="btn sm" data-act="repdl">Descargar .md</button>' : ''}${S.mcp ? '<button class="btn sm" data-act="repmail">Borrador en Outlook</button>' : ''}</div>
+<div class="calbar"><div class="seg">${[['semanal', 'Agenda semanal'], ['mensual', 'Calendario mensual'], ['oportunidades', 'Oportunidades'], ['gestion', 'Gestión'], ['resultados', 'Resultados']].map(([a, b]) => `<button class="${k === a ? 'on' : ''}" data-act="rep" data-k="${a}">${b}</button>`).join('')}</div><span style="flex:1"></span><button class="btn sm" data-act="repcopy">Copiar texto</button>${S.dl ? '<button class="btn sm" data-act="repdl">Descargar .md</button>' : ''}${S.mcp ? '<button class="btn sm" data-act="repmail">Borrador en Outlook</button>' : ''}</div>
 <div class="report">${r.html}</div>`;
 };
 
@@ -778,6 +792,7 @@ ${regBlock(e)}
     body = `<div class="meters"><div class="meter"><b>${scoreTxt(s)}</b><span>Puntaje de oportunidad</span></div><div class="meter"><b>${s.aff.v ?? '—'}</b><span>Afinidad</span></div><div class="meter"><b>${s.parts.estrategica ?? '—'}</b><span>Relevancia estratégica</span></div><div class="meter"><b>${s.parts.viabilidad ?? '—'}</b><span>Viabilidad</span></div><div class="meter"><b style="font-size:15px">${esc(PRIO[s.prio].replace('Prioridad ', ''))}</b><span>Prioridad</span></div><div class="meter"><b style="font-size:15px">${esc(co)}</b><span>Confianza del dato</span></div></div>
 <p class="mute" style="font-size:13.5px;margin-top:10px">Relevancia mide qué tanto le sirve a la estrategia de Cesde; afinidad, qué tanto encaja con el buyer persona; viabilidad, qué tan fácil es participar; prioridad combina todo; confianza dice qué tan verificado está el dato. Cobertura de datos: ${Math.round(s.cov * 100)} % del peso.</p>
 <div class="blk"><h3>Cómo se compone</h3>${bars}</div>
+${(() => { const h = resultsBy().find(x => x.k === typeOf(e)); return h ? `<div class="blk"><h3>Resultados de eventos parecidos</h3><p>En ${h.n} evento${h.n === 1 ? '' : 's'} de tipo «${esc(TYPES[typeOf(e)][1])}» ya ejecutado${h.n === 1 ? '' : 's'}: ${h.leads} leads, ${h.mat} matrículas, costo por lead ${esc(cop(h.cpl))}. Datos registrados por el equipo.</p></div>` : ''; })()}
 ${ed ? `<details class="blk"><summary style="cursor:pointer;font-weight:700">Ajustar evaluación</summary><div style="margin-top:10px">${editRow('captacion', 'Captación')}${editRow('estrategica', 'Relevancia')}${editRow('audiencia', 'Audiencia')}${editRow('viabilidad', 'Viabilidad')}<div class="edit"><span>Afinidad manual</span><input type="range" min="0" max="100" step="5" value="${num(e.scores?.afinidad) ?? 50}" data-sc="afinidad" ${num(e.scores?.afinidad) === null ? 'style="opacity:.4"' : ''} aria-label="Afinidad manual"><label class="range"><input type="checkbox" data-scn="afinidad" ${num(e.scores?.afinidad) === null ? 'checked' : ''}>usar personas</label></div></div></details>` : ''}
 <div class="blk"><h3>Justificación</h3><p>${val(e.why)}</p></div>
 <div class="blk"><h3>Beneficios y barreras</h3><dl class="kv"><dt>Beneficios</dt><dd>${(e.benefits || []).length ? `<ul class="list">${e.benefits.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : TBD}</dd><dt>Barreras</dt><dd>${(e.barriers || []).length ? `<ul class="list">${e.barriers.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : TBD}</dd></dl></div>
@@ -787,6 +802,7 @@ ${ed ? `<details class="blk"><summary style="cursor:pointer;font-weight:700">Aju
     const t = e.track || {};
     body = `<div class="row2"><div class="field"><label for="tStage">Estado</label><select id="tStage" data-ed="stage" ${ed ? '' : 'disabled'}>${STAGES.map(([k, l]) => `<option value="${k}" ${(t.stage || 'identificado') === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div><div class="field"><label for="tOwner">Responsable</label><input id="tOwner" list="teamList" data-ed="owner" value="${esc(t.owner || '')}" placeholder="Equipo o rol" ${ed ? '' : 'disabled'}><datalist id="teamList">${(cfg().team || []).map(x => `<option value="${esc(x)}">`).join('')}</datalist></div></div>
 <div class="row2"><div class="field"><label for="tFollow">Fecha de seguimiento</label><input id="tFollow" type="date" data-ed="followUp" value="${esc(t.followUp || '')}" ${ed ? '' : 'disabled'}></div><div class="field"><label for="tNext">Próximo paso</label><input id="tNext" data-ed="nextStep" value="${esc(t.nextStep || '')}" ${ed ? '' : 'disabled'}></div></div>
+<div class="blk"><h3>Resultados del evento</h3><p class="mute" style="font-size:13.5px;margin-bottom:8px">Llénalo cuando el evento pase a «Ejecutado». Con esto el informe de resultados compara qué tipo de evento rinde más.</p><div class="row2">${[['asistentes', 'Personas atendidas'], ['leads', 'Leads (datos de contacto)'], ['matriculas', 'Matrículas atribuidas'], ['costo', 'Costo total (COP)']].map(([k, l]) => `<div class="field"><label for="r-${k}">${l}</label><input id="r-${k}" type="number" min="0" step="1" inputmode="numeric" data-res="${k}" value="${esc(t.results?.[k] ?? '')}" ${ed ? '' : 'disabled'}></div>`).join('')}</div><div class="field"><label for="r-notas">Aprendizajes</label><input id="r-notas" data-res="notas" value="${esc(t.results?.notas || '')}" placeholder="Qué funcionó y qué no" ${ed ? '' : 'disabled'}></div></div>
 <div class="blk"><h3>Tareas</h3>${(t.tasks || []).map((x, i) => `<label class="task ${x.done ? 'done' : ''}"><input type="checkbox" data-task="${i}" ${x.done ? 'checked' : ''} ${ed ? '' : 'disabled'}><span>${esc(x.text)}</span></label>`).join('') || '<p class="mute">Sin tareas.</p>'}${ed ? '<div class="inl" style="margin-top:8px"><input id="newTask" placeholder="Nueva tarea"><button class="btn sm" data-act="addtask">Agregar</button></div>' : ''}</div>
 <div class="blk"><h3>Decisiones</h3><div class="log">${(t.decisions || []).map(x => `<div class="it">${esc(x.text)}<small>${esc(x.at)} · <span data-uid="${esc(x.by || '')}"></span></small></div>`).join('') || '<p class="mute">Sin decisiones registradas.</p>'}</div>${ed ? '<div class="inl" style="margin-top:8px"><input id="newDec" placeholder="Registrar decisión"><button class="btn sm" data-act="adddec">Registrar</button></div>' : ''}</div>
 <div class="blk"><h3>Comentarios</h3><div class="log">${(t.comments || []).map(x => `<div class="it">${esc(x.text)}<small>${esc(x.at)} · <span data-uid="${esc(x.by || '')}"></span></small></div>`).join('') || '<p class="mute">Sin comentarios.</p>'}</div>${ed ? '<div class="inl" style="margin-top:8px"><input id="newCom" placeholder="Escribe un comentario"><button class="btn sm" data-act="addcom">Comentar</button></div>' : ''}</div>
@@ -1082,6 +1098,7 @@ document.addEventListener('click', ev => {
     case 'rep': S.ui.rep = t.dataset.k; renderAll(true); break;
     case 'repcopy': copy(report(S.ui.rep).md); break;
     case 'repdl': { const r = report(S.ui.rep); save(slug(r.title) + '.md', r.md); break; }
+    case 'weekmail': { const r = report('semanal'); S.mcp.callTool('Microsoft 365', 'outlook_create_draft', { subject: r.title.slice(0, 255), body: r.html.replace(/<h2>/g, '<h3>').replace(/<\/h2>/g, '</h3>'), bodyType: 'html' }).then(() => toast('Borrador de la agenda semanal creado en Outlook. Agrega al equipo como destinatario y envíalo.')).catch(err => mcpErr(err, 'Microsoft 365')); break; }
     case 'repmail': { const r = report(S.ui.rep); S.mcp.callTool('Microsoft 365', 'outlook_create_draft', { subject: r.title.slice(0, 255), body: r.html.replace(/<h2>/g, '<h3>').replace(/<\/h2>/g, '</h3>'), bodyType: 'html' }).then(() => toast('Borrador creado en Outlook.')).catch(err => mcpErr(err, 'Microsoft 365')); break; }
     case 'wnorm': { const w = W(), tot = Object.values(w).reduce((x, y) => x + (+y || 0), 0) || 1; const nw = {}; let acc = 0; CRIT.forEach(([k], i) => { nw[k] = i === CRIT.length - 1 ? 100 - acc : Math.round(w[k] * 100 / tot); acc += nw[k]; }); S.config.weights = nw; saveCfg(); renderAll(true); break; }
     case 'wreset': S.config.weights = { ...DEFW }; saveCfg(); renderAll(true); break;
@@ -1123,6 +1140,7 @@ document.addEventListener('change', ev => {
   if (d.stagesel) { const e = byId(d.stagesel); if (e) { if (canEdit()) setStage(e, t.value); else { put('events', e.id, e); renderAll(true); } } return; }
   const e = byId(S.ui.detail);
   if (d.ed && e) { if (d.ed === 'stage') { if (canEdit()) setStage(e, t.value); else put('events', e.id, e); return; } edit(e, x => { x.track = x.track || {}; const old = x.track[d.ed]; x.track[d.ed] = t.value; if (d.ed === 'owner' && old !== t.value) hist(x, `Responsable: ${t.value || 'sin asignar'}`); }); return; }
+  if (d.res && e) { edit(e, x => { x.track = x.track || {}; const r = { ...(x.track.results || {}) }; if (d.res === 'notas') r.notas = t.value.slice(0, 1000); else { const v = t.value === '' ? null : Math.max(0, Math.round(+t.value)); if (v === null || isNaN(v)) delete r[d.res]; else r[d.res] = v; } x.track.results = r; hist(x, 'Resultados actualizados'); }); return; }
   if (d.task !== undefined && e) { edit(e, x => { const k = x.track.tasks[+d.task]; if (k) { k.done = t.checked; if (k.done) hist(x, 'Tarea completada: ' + k.text); } }); renderDrawer(); fillNames(); return; }
   if ((d.sc || d.scn) && e) { const k = d.sc || d.scn; edit(e, x => { x.scores = x.scores || {}; if (d.scn) { if (t.checked) delete x.scores[k]; else x.scores[k] = 50; } else x.scores[k] = +t.value; hist(x, `Evaluación ajustada: ${CRITN[k]}`); }); renderAll(true); return; }
   if (d.pp) { const p = S.personas.find(x => x.id === d.pid); if (!p) return; if (d.pp === 'provisional') p.provisional = !t.checked; else p[d.pp] = t.value.slice(0, 2000); put('personas', p.id, p); if (['provisional', 'line', 'name'].includes(d.pp)) renderAll(true); return; }
