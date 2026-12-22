@@ -140,7 +140,8 @@
     "empresarial-sector": 35,
     "interno": 0,
     "admision": 90,
-    "juvenil": 80
+    "juvenil": 80,
+    "presencia-marca": 70
    },
    "pregunta": "¿Qué te gustaría aprender y en qué área te imaginas creciendo?",
    "conectar": "Mostrar qué aprenderá y qué podrá hacer; explicar el enfoque práctico y las diferencias del programa; usar ejemplos de proyectos, clases y experiencias formativas.",
@@ -177,7 +178,8 @@
     "padres-familia": 20,
     "interno": 0,
     "admision": 40,
-    "juvenil": 35
+    "juvenil": 35,
+    "presencia-marca": 35
    },
    "pregunta": "¿Qué cambio te gustaría lograr en tu vida laboral?",
    "conectar": "Comunicar la aplicación laboral de lo que aprende; explicar opciones de práctica y conexión empresarial con datos verificables; dar información de horarios y compatibilidad con el trabajo.",
@@ -214,7 +216,8 @@
     "empresarial-sector": 30,
     "interno": 0,
     "admision": 95,
-    "juvenil": 50
+    "juvenil": 50,
+    "presencia-marca": 45
    },
    "pregunta": "¿Qué meta personal quieres alcanzar a través del estudio?",
    "conectar": "Reconocer el valor personal de volver a estudiar o avanzar; explicar rutas de continuidad y opciones futuras; orientar de forma sencilla sobre requisitos, tiempos y acompañamiento.",
@@ -251,7 +254,8 @@
     "feria-colegios": 15,
     "interno": 0,
     "admision": 30,
-    "juvenil": 55
+    "juvenil": 55,
+    "presencia-marca": 55
    },
    "pregunta": "¿Qué proyecto o necesidad te gustaría resolver con lo que aprendas?",
    "conectar": "Mostrar ejercicios y herramientas aplicables a retos reales; destacar capacidades útiles para un emprendimiento; dar ejemplos de cómo se usan los aprendizajes en contextos concretos.",
@@ -285,7 +289,8 @@
     "padres-familia": 30,
     "interno": 0,
     "admision": 55,
-    "juvenil": 65
+    "juvenil": 65,
+    "presencia-marca": 50
    },
    "mensaje": "Estudia un técnico mientras trabajas en una empresa con contrato de aprendizaje.",
    "pregunta": "¿Te gustaría estudiar y ganar experiencia laboral al mismo tiempo?",
@@ -320,7 +325,8 @@
     "padres-familia": 5,
     "interno": 0,
     "admision": 5,
-    "juvenil": 10
+    "juvenil": 10,
+    "presencia-marca": 40
    },
    "mensaje": "Forme con Cesde el talento técnico que su empresa necesita y cumpla su cuota de aprendices.",
    "pregunta": "¿Qué perfiles técnicos le cuesta más conseguir o retener?",
@@ -355,7 +361,8 @@
     "empresarial-sector": 10,
     "interno": 0,
     "admision": 75,
-    "juvenil": 30
+    "juvenil": 30,
+    "presencia-marca": 55
    },
    "basisLabel": "Perfil estratégico Cesde",
    "basis": "Presentación «Cinco perfiles estratégicos · Técnico Regular · CESDE» (perfiles orientadores, no segmentos estadísticos). Este perfil no trae datos de encuesta.",
@@ -391,7 +398,8 @@
     "empresarial-sector": 15,
     "interno": 0,
     "admision": 60,
-    "juvenil": 30
+    "juvenil": 30,
+    "presencia-marca": 45
    }
   }
  ],
@@ -2088,6 +2096,783 @@
     "confidence": "media"
    },
    "regNote": "Programa de la Secretaría de Educación: participar como aliado requiere contacto directo."
+  },
+  {
+   "id": "feria-flores-2027",
+   "kind": "potencial",
+   "name": "Feria de las Flores 2027",
+   "desc": "El evento más grande de Medellín: desfiles, tablados, conciertos y programación en toda la ciudad. Edición 2026: 31 de julio al 9 de agosto. La edición 2027 será la número 70; la Alcaldía aún no publica fechas (su página dice «Próximamente»).",
+   "cat": "presencia-marca",
+   "lines": [
+    "tr",
+    "pf",
+    "ci"
+   ],
+   "org": null,
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://www.medellin.gov.co/feriadelasflores",
+   "regLink": null,
+   "regNote": "Espacios para marcas aliadas: consultar a la Alcaldía de Medellín (Secretaría de Cultura) cuando abra la convocatoria 2027.",
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 40,
+    "estrategica": 70,
+    "audiencia": 75,
+    "viabilidad": 40
+   },
+   "why": "Presencia de marca en la fiesta más vista de la ciudad, con miles de jóvenes y familias en la calle. Sirve para recordación, no para captar leads de forma masiva.",
+   "benefits": [
+    "Máxima visibilidad de ciudad",
+    "Público joven y familiar"
+   ],
+   "barriers": [
+    "Patrocinios costosos y muy disputados",
+    "Ambiente de fiesta: poca conversación comercial"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Visibilidad de marca donde está toda la ciudad.",
+    "public": "Jóvenes y familias del Valle de Aburrá.",
+    "objective": "Recordación de marca y algunos leads.",
+    "resources": "Activación en un tablado o zona de servicios, material con QR.",
+    "before": [
+     "Preguntar a la Alcaldía por espacios para aliados en abril o mayo"
+    ],
+    "measure": "Alcance, interacciones y escaneos del QR."
+   },
+   "next": [
+    "Preguntar a la Alcaldía por espacios para aliados en abril o mayo"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "expectedMonth": "2027-08",
+   "expectedLabel": "finales de julio o agosto de 2027 (edición 2026: 31 jul–9 ago)",
+   "verify": {
+    "source": "Alcaldía de Medellín, página oficial de la Feria de las Flores",
+    "sourceUrl": "https://www.medellin.gov.co/es/proyectos/feria-de-las-flores/",
+    "published": null,
+    "detected": "2026-12-22",
+    "verified": "2026-12-22",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "id": "fiesta-libro-2027",
+   "kind": "evento",
+   "name": "Fiesta del Libro y la Cultura 2027",
+   "desc": "21.ª edición, del 10 al 19 de septiembre de 2027 en el Jardín Botánico. La edición 2026 cerró con más de 560.000 visitas y la visitan miles de estudiantes de colegios de Medellín y delegaciones de otros municipios.",
+   "cat": "presencia-marca",
+   "lines": [
+    "co",
+    "tr",
+    "pf"
+   ],
+   "org": null,
+   "start": "2027-09-10",
+   "end": "2027-09-19",
+   "time": null,
+   "muni": "Medellín",
+   "place": "Jardín Botánico",
+   "mode": "Presencial",
+   "link": "https://www.elcolombiano.com/cultura/fiesta-del-libro-medellin-2026-EO40938628",
+   "regLink": null,
+   "regNote": "Participación de instituciones: consultar a la Secretaría de Cultura Ciudadana de Medellín cuando publique la convocatoria 2027.",
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": "Más de 560.000 visitas (edición 2026)",
+   "contact": null,
+   "scores": {
+    "captacion": 50,
+    "estrategica": 70,
+    "audiencia": 80,
+    "viabilidad": 55
+   },
+   "why": "Diez días con colegios de visita: llega a estudiantes de 10.º y 11.º y a sus familias en un ambiente de aprendizaje, ideal para orientación vocacional y marca.",
+   "benefits": [
+    "Visitas escolares masivas",
+    "Ambiente educativo, buena para orientación"
+   ],
+   "barriers": [
+    "Espacios para expositores por confirmar"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Orientación vocacional y marca frente a colegios.",
+    "public": "Estudiantes de media, docentes y familias.",
+    "objective": "Leads de bachilleres y relación con colegios.",
+    "resources": "Stand o taller de orientación, asesores, material por área.",
+    "before": [
+     "Confirmar fechas en el sitio de la Fiesta del Libro y preguntar por espacios en el primer semestre"
+    ],
+    "measure": "Leads y colegios contactados."
+   },
+   "next": [
+    "Confirmar fechas en el sitio de la Fiesta del Libro y preguntar por espacios en el primer semestre"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "verify": {
+    "source": "El Colombiano (cierre de la edición 2026 y fechas 2027)",
+    "sourceUrl": "https://www.elcolombiano.com/cultura/fiesta-del-libro-medellin-2026-EO40938628",
+    "published": null,
+    "detected": "2026-12-22",
+    "verified": "2026-12-22",
+    "status": "por-confirmar",
+    "confidence": "media"
+   }
+  },
+  {
+   "id": "altavoz-2027",
+   "kind": "potencial",
+   "name": "Festival Internacional Altavoz 2027",
+   "desc": "Festival público y gratuito de rock, rap, reggae y música alternativa de la Alcaldía. Edición 2026: 10 al 12 de octubre, 70.000 asistentes en tres días. Sin anuncio 2027.",
+   "cat": "presencia-marca",
+   "lines": [
+    "tr",
+    "ci"
+   ],
+   "org": null,
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": "Estadio Cincuentenario y Parque Norte (edición 2026)",
+   "mode": "Presencial",
+   "link": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/con-una-participacion-historica-de-68-bandas-el-festival-internacional-altavoz-2026-latira-fuerte-en-medellin/",
+   "regLink": null,
+   "regNote": "Espacios para aliados: consultar a la Secretaría de Cultura Ciudadana de Medellín.",
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": "70.000 (edición 2026, según la Alcaldía)",
+   "contact": null,
+   "scores": {
+    "captacion": 40,
+    "estrategica": 55,
+    "audiencia": 75,
+    "viabilidad": 40
+   },
+   "why": "Uno de los eventos con más jóvenes de la ciudad, gratuito y de la Alcaldía. Presencia de marca para el perfil Explorador vocacional; captación limitada por el ambiente de concierto.",
+   "benefits": [
+    "Público joven masivo",
+    "Evento público, posible alianza con la Alcaldía"
+   ],
+   "barriers": [
+    "Ambiente de concierto",
+    "Espacios de marca por confirmar"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Recordación entre jóvenes de 15 a 28 años.",
+    "public": "Jóvenes del Valle de Aburrá.",
+    "objective": "Alcance y algunos leads.",
+    "resources": "Activación con QR y oferta de becas.",
+    "before": [
+     "Preguntar a la Secretaría de Cultura por espacios de aliados a mitad de año"
+    ],
+    "measure": "Alcance y escaneos del QR."
+   },
+   "next": [
+    "Preguntar a la Secretaría de Cultura por espacios de aliados a mitad de año"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "expectedMonth": "2027-10",
+   "expectedLabel": "octubre de 2027 (edición 2026: 10–12 oct)",
+   "verify": {
+    "source": "Alcaldía de Medellín (edición 2026)",
+    "sourceUrl": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/con-una-participacion-historica-de-68-bandas-el-festival-internacional-altavoz-2026-latira-fuerte-en-medellin/",
+    "published": null,
+    "detected": "2026-12-22",
+    "verified": "2026-12-22",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "id": "gamers-med-2027",
+   "kind": "potencial",
+   "name": "Gamers MED 2027",
+   "desc": "Torneo de videojuegos del Inder Medellín (FC, Smash, Fortnite, Valorant, League of Legends) para mayores de 13 años, con clasificatorias en salas gamer. La final 2026 fue del 14 al 16 de noviembre con unos 6.000 asistentes. Sin anuncio 2027.",
+   "cat": "juvenil",
+   "lines": [
+    "tr",
+    "ci"
+   ],
+   "org": null,
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": "Coliseo Iván de Bedout (final 2026)",
+   "mode": "Presencial",
+   "link": "https://www.medellin.gov.co/es/eventos/gamers-med-2026/",
+   "regLink": null,
+   "regNote": "Los jugadores se inscriben con el Inder. Para participar como aliado, contactar al Inder Medellín.",
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": "Unos 6.000 en la final (edición 2026)",
+   "contact": null,
+   "scores": {
+    "captacion": 55,
+    "estrategica": 60,
+    "audiencia": 75,
+    "viabilidad": 50
+   },
+   "why": "Jóvenes apasionados por la tecnología y los videojuegos: público natural para los programas de tecnología e industrias creativas.",
+   "benefits": [
+    "Público afín a tecnología",
+    "Evento de ciudad con el Inder"
+   ],
+   "barriers": [
+    "Participación de marcas por confirmar"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Conectar con jóvenes gamers desde los programas de tecnología.",
+    "public": "Jóvenes de 14 a 28 años.",
+    "objective": "Leads de programas de tecnología.",
+    "resources": "Zona de demostración, reto gamer con premio, asesores.",
+    "before": [
+     "Contactar al Inder Medellín a mitad de año para proponer alianza"
+    ],
+    "measure": "Leads y participantes del reto."
+   },
+   "next": [
+    "Contactar al Inder Medellín a mitad de año para proponer alianza"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "expectedMonth": "2027-11",
+   "expectedLabel": "noviembre de 2027 (final 2026: 14–16 nov)",
+   "verify": {
+    "source": "Alcaldía de Medellín (edición 2026)",
+    "sourceUrl": "https://www.medellin.gov.co/es/eventos/gamers-med-2026/",
+    "published": null,
+    "detected": "2026-12-22",
+    "verified": "2026-12-22",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "id": "colombiamoda-2027",
+   "kind": "potencial",
+   "name": "Colombiamoda 2027",
+   "desc": "Semana de la moda de Inexmoda. Edición 2026: 25 al 31 de julio, con muestra comercial en Plaza Mayor del 28 al 30; una edición reportó más de 70.000 asistentes en su tercer día. Suele hacerse en julio; sin fecha oficial 2027.",
+   "cat": "presencia-marca",
+   "lines": [
+    "ge",
+    "tr",
+    "ci"
+   ],
+   "org": null,
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Medellín",
+   "place": "Plaza Mayor",
+   "mode": "Presencial",
+   "link": "https://www.elespectador.com/moda-e-industria/programacion-de-colombiamoda-2026-horarios-de-pasarelas-eventos-y-todo-lo-que-debe-saber/",
+   "regLink": null,
+   "regNote": "Registro de visitantes y expositores en el sitio oficial de Inexmoda cuando abra.",
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 35,
+    "estrategica": 60,
+    "audiencia": 60,
+    "viabilidad": 35
+   },
+   "why": "Vitrina del sector moda y confección de Medellín: relacionamiento con empresas que contratan aprendices y presencia de marca ante jóvenes interesados en diseño.",
+   "benefits": [
+    "Empresas del sector textil y confección",
+    "Visibilidad de ciudad"
+   ],
+   "barriers": [
+    "Público mayormente profesional",
+    "Costo de participación por confirmar"
+   ],
+   "reco": {
+    "type": "empresarial",
+    "why": "Relacionamiento con empresas de moda y confección.",
+    "public": "Empresas del sector y jóvenes interesados en diseño.",
+    "objective": "Contactos para Grupos Empresariales.",
+    "resources": "Equipo de Grupos Empresariales con portafolio de aprendices.",
+    "before": [
+     "Confirmar fechas en Inexmoda en el primer trimestre"
+    ],
+    "measure": "Empresas contactadas."
+   },
+   "next": [
+    "Confirmar fechas en Inexmoda en el primer trimestre"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "expectedMonth": "2027-07",
+   "expectedLabel": "julio de 2027 (edición 2026: 25–31 jul)",
+   "verify": {
+    "source": "El Espectador (edición 2026)",
+    "sourceUrl": "https://www.elespectador.com/moda-e-industria/programacion-de-colombiamoda-2026-horarios-de-pasarelas-eventos-y-todo-lo-que-debe-saber/",
+    "published": null,
+    "detected": "2026-12-22",
+    "verified": "2026-12-22",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "id": "f-air-2027",
+   "kind": "evento",
+   "name": "F-AIR Colombia 2027 (Feria Aeronáutica y Espacial)",
+   "desc": "Feria aeronáutica y espacial que se hace cada dos años. Directorios de ferias la ubican del 7 al 11 de julio de 2027; no se encontró el sitio oficial con la fecha. La edición 2025 fue del 9 al 13 de julio.",
+   "cat": "presencia-marca",
+   "lines": [
+    "tr",
+    "ge",
+    "ci"
+   ],
+   "org": null,
+   "start": "2027-07-07",
+   "end": "2027-07-11",
+   "time": null,
+   "muni": "Rionegro",
+   "place": "Aeropuerto Internacional José María Córdova",
+   "mode": "Presencial",
+   "link": "https://theflyingengineer.com/aviation-events/f-air-colombia-2027/",
+   "regLink": null,
+   "regNote": "Expositores y visitantes: sitio oficial de F-AIR Colombia cuando se publique.",
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 40,
+    "estrategica": 65,
+    "audiencia": 65,
+    "viabilidad": 35
+   },
+   "why": "Evento masivo en Rionegro, donde Cesde tiene sede, con público familiar y juvenil interesado en tecnología y aviación.",
+   "benefits": [
+    "Visibilidad en el Oriente",
+    "Público interesado en tecnología"
+   ],
+   "barriers": [
+    "Fecha no oficial",
+    "Patrocinios costosos"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Presencia de marca en el Oriente con enfoque técnico.",
+    "public": "Jóvenes y familias del Oriente y del Valle de Aburrá.",
+    "objective": "Recordación y leads para la sede Rionegro.",
+    "resources": "Activación con asesores de la sede Rionegro.",
+    "before": [
+     "Confirmar fechas con los organizadores (Fuerza Aeroespacial) en el primer trimestre"
+    ],
+    "measure": "Leads para la sede Rionegro."
+   },
+   "next": [
+    "Confirmar fechas con los organizadores (Fuerza Aeroespacial) en el primer trimestre"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "verify": {
+    "source": "Directorios de ferias (Flying Engineer, Aviatize)",
+    "sourceUrl": "https://theflyingengineer.com/aviation-events/f-air-colombia-2027/",
+    "published": null,
+    "detected": "2026-12-22",
+    "verified": "2026-12-22",
+    "status": "por-confirmar",
+    "confidence": "baja"
+   }
+  },
+  {
+   "id": "fiestas-cerro-quitasol-bello-2027",
+   "kind": "potencial",
+   "name": "Fiestas del Cerro Quitasol 2027 (Bello)",
+   "desc": "Fiestas municipales de Bello con más de 100 actividades gratuitas. Edición 2026: 10 al 20 de julio. Sin anuncio 2027.",
+   "cat": "presencia-marca",
+   "lines": [
+    "tr",
+    "pf",
+    "ci"
+   ],
+   "org": null,
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Bello",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://www.telemedellin.tv/fiestas-del-cerro-quitasol-2026",
+   "regLink": null,
+   "regNote": "Espacios para marcas: consultar a la Alcaldía de Bello.",
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 50,
+    "estrategica": 65,
+    "audiencia": 65,
+    "viabilidad": 60
+   },
+   "why": "Las fiestas de Bello, donde Cesde tiene sede: presencia de marca local frente a jóvenes y familias del norte del Valle de Aburrá.",
+   "benefits": [
+    "Cercanía con la sede Bello",
+    "Público local masivo"
+   ],
+   "barriers": [
+    "Programación y espacios por confirmar"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Marca local de la sede Bello.",
+    "public": "Jóvenes y familias de Bello.",
+    "objective": "Leads para la sede Bello.",
+    "resources": "Stand o activación con asesores de la sede.",
+    "before": [
+     "Contactar a la Alcaldía de Bello en abril o mayo"
+    ],
+    "measure": "Leads para la sede Bello."
+   },
+   "next": [
+    "Contactar a la Alcaldía de Bello en abril o mayo"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "expectedMonth": "2027-07",
+   "expectedLabel": "julio de 2027 (edición 2026: 10–20 jul)",
+   "verify": {
+    "source": "Telemedellín (edición 2026)",
+    "sourceUrl": "https://www.telemedellin.tv/fiestas-del-cerro-quitasol-2026",
+    "published": null,
+    "detected": "2026-12-22",
+    "verified": "2026-12-22",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "id": "fiestas-itagui-2027",
+   "kind": "potencial",
+   "name": "Fiestas de la Industria, el Comercio y la Cultura 2027 (Itagüí)",
+   "desc": "Fiestas municipales de Itagüí con más de 120 eventos gratuitos. Edición 2026: 7 al 17 de agosto. Sin anuncio 2027.",
+   "cat": "presencia-marca",
+   "lines": [
+    "tr",
+    "ge",
+    "pf"
+   ],
+   "org": null,
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Itagüí",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://www.minuto30.com/10-dias-de-pura-celebracion-conozca-la-programacion-oficial-para-las-fiestas-de-itagui-2026/1715376/",
+   "regLink": null,
+   "regNote": "Espacios para marcas: consultar a la Alcaldía de Itagüí.",
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 45,
+    "estrategica": 55,
+    "audiencia": 60,
+    "viabilidad": 55
+   },
+   "why": "Itagüí es polo industrial: sus fiestas juntan público joven y empresas, útil para marca y para Grupos Empresariales.",
+   "benefits": [
+    "Componente industrial y comercial",
+    "Público local masivo"
+   ],
+   "barriers": [
+    "Programación por confirmar"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Marca en el sur con ángulo empresarial.",
+    "public": "Jóvenes, familias y empresas de Itagüí.",
+    "objective": "Leads y contactos empresariales.",
+    "resources": "Activación y equipo de Grupos Empresariales.",
+    "before": [
+     "Contactar a la Alcaldía de Itagüí en mayo"
+    ],
+    "measure": "Leads y empresas contactadas."
+   },
+   "next": [
+    "Contactar a la Alcaldía de Itagüí en mayo"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "expectedMonth": "2027-08",
+   "expectedLabel": "agosto de 2027 (edición 2026: 7–17 ago)",
+   "verify": {
+    "source": "Minuto30 (edición 2026)",
+    "sourceUrl": "https://www.minuto30.com/10-dias-de-pura-celebracion-conozca-la-programacion-oficial-para-las-fiestas-de-itagui-2026/1715376/",
+    "published": null,
+    "detected": "2026-12-22",
+    "verified": "2026-12-22",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "id": "fiestas-platano-sabaneta-2027",
+   "kind": "potencial",
+   "name": "Fiestas del Plátano 2027 (Sabaneta)",
+   "desc": "Fiestas municipales de Sabaneta con diez días de programación cultural, deportiva y gastronómica. Edición 2026: 20 al 29 de junio. Sin anuncio 2027.",
+   "cat": "presencia-marca",
+   "lines": [
+    "tr",
+    "pf",
+    "ci"
+   ],
+   "org": null,
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Sabaneta",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://www.elcolombiano.com/antioquia/fiestas-del-platano-sabaneta-programacion-arte-cultura-sur-del-valle-de-aburra-FE37777662",
+   "regLink": null,
+   "regNote": "Espacios para marcas: consultar a la Alcaldía de Sabaneta.",
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 40,
+    "estrategica": 50,
+    "audiencia": 60,
+    "viabilidad": 55
+   },
+   "why": "Presencia de marca local en el sur del Valle de Aburrá frente a jóvenes y familias.",
+   "benefits": [
+    "Público local"
+   ],
+   "barriers": [
+    "Escala menor que las fiestas de Medellín"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Marca local en el sur.",
+    "public": "Jóvenes y familias de Sabaneta.",
+    "objective": "Recordación y leads.",
+    "resources": "Activación pequeña con asesores.",
+    "before": [
+     "Contactar a la Alcaldía de Sabaneta en abril"
+    ],
+    "measure": "Leads."
+   },
+   "next": [
+    "Contactar a la Alcaldía de Sabaneta en abril"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "expectedMonth": "2027-06",
+   "expectedLabel": "junio de 2027 (edición 2026: 20–29 jun)",
+   "verify": {
+    "source": "El Colombiano (edición 2026)",
+    "sourceUrl": "https://www.elcolombiano.com/antioquia/fiestas-del-platano-sabaneta-programacion-arte-cultura-sur-del-valle-de-aburra-FE37777662",
+    "published": null,
+    "detected": "2026-12-22",
+    "verified": "2026-12-22",
+    "status": "potencial",
+    "confidence": "media"
+   }
+  },
+  {
+   "id": "fiestas-rionegreras-2027",
+   "kind": "potencial",
+   "name": "Fiestas Rionegreras 2027",
+   "desc": "Fiestas tradicionales de Rionegro. Edición 2026: 4 al 7 de diciembre. Sin anuncio 2027.",
+   "cat": "presencia-marca",
+   "lines": [
+    "tr",
+    "pf",
+    "ci"
+   ],
+   "org": null,
+   "start": null,
+   "end": null,
+   "time": null,
+   "muni": "Rionegro",
+   "place": null,
+   "mode": "Presencial",
+   "link": "https://telemedellin.tv/artistas-fiestas-tradiciones-rionegreras-2026/",
+   "regLink": null,
+   "regNote": "Espacios para marcas: consultar a la Alcaldía de Rionegro.",
+   "cost": null,
+   "deadline": null,
+   "audience": null,
+   "attendance": null,
+   "contact": null,
+   "scores": {
+    "captacion": 45,
+    "estrategica": 65,
+    "audiencia": 60,
+    "viabilidad": 55
+   },
+   "why": "Las fiestas del municipio donde Cesde tiene su sede del Oriente: presencia de marca local, coincide con el cierre de matrículas del año.",
+   "benefits": [
+    "Cercanía con la sede Rionegro",
+    "Coincide con la campaña de matrículas"
+   ],
+   "barriers": [
+    "Programación por confirmar"
+   ],
+   "reco": {
+    "type": "activacion",
+    "why": "Marca local de la sede Rionegro.",
+    "public": "Jóvenes y familias del Oriente.",
+    "objective": "Leads para la sede Rionegro.",
+    "resources": "Activación con asesores de la sede.",
+    "before": [
+     "Contactar a la Alcaldía de Rionegro en septiembre"
+    ],
+    "measure": "Leads para la sede Rionegro."
+   },
+   "next": [
+    "Contactar a la Alcaldía de Rionegro en septiembre"
+   ],
+   "track": {
+    "stage": "identificado",
+    "owner": "",
+    "followUp": null,
+    "nextStep": "",
+    "comments": [],
+    "tasks": [],
+    "decisions": [],
+    "history": []
+   },
+   "fav": false,
+   "discarded": false,
+   "expectedMonth": "2027-12",
+   "expectedLabel": "diciembre de 2027 (edición 2026: 4–7 dic)",
+   "verify": {
+    "source": "Telemedellín (edición 2026)",
+    "sourceUrl": "https://telemedellin.tv/artistas-fiestas-tradiciones-rionegreras-2026/",
+    "published": null,
+    "detected": "2026-12-22",
+    "verified": "2026-12-22",
+    "status": "potencial",
+    "confidence": "media"
+   }
   }
  ],
  "alerts": [
