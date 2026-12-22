@@ -476,6 +476,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Alcaldía de Medellín (edición 2026)",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/con-una-participacion-historica-de-68-bandas-el-festival-internacional-altavoz-2026-latira-fuerte-en-medellin/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -558,6 +559,7 @@
     "detected": "2026-12-08",
     "published": "2026-11-19",
     "source": "Corporación Gilberto Echeverri (operador oficial), ficha del programa: inscripción del 19 nov. 2026 al 20 ene. 2027 y formulario en mentes.corpogem.gov.co. También en El Colombiano (19 nov.) y Teleantioquia. Revisado 22 dic.: cierre del 20 ene. reconfirmado en antioquia.gov.co; cronograma posterior en la ficha de Corpogem, que lo rotula «2026-2» y advierte posibles cambios.",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.corpogem.gov.co/becas-jovenes-pa-lante-antioquia/",
     "status": "confirmado",
     "verified": "2026-12-22"
@@ -580,7 +582,7 @@
    "contact": null,
    "cost": null,
    "deadline": null,
-   "desc": "Jornada presencial de Comfama y Cesde para postularse a becas de formación técnica laboral (50 % o 70 % de la matrícula para afiliados Comfama categoría A o B). La edición 2026 fue el 30 y 31 de enero, de 10:00 a. m. a 6:00 p. m., en Comfama Aranjuez, Comfama Bello, Comfama Rionegro y la sede Cesde Medellín; la convocatoria cerró el 8 de febrero. Sin anuncio 2027.",
+   "desc": "Jornada presencial de Comfama y Cesde para postularse a becas de técnicos laborales (afiliados Comfama categorías A y B). Según la noticia oficial de Cesde, la edición 2026 fue el viernes 30 y sábado 31 de enero, de 10:00 a. m. a 6:00 p. m., en Comfama Aranjuez (Medellín), Bello, Rionegro y Apartadó y en la sede centro de Cesde; la convocatoria estuvo abierta hasta el 8 de febrero de 2026. Sin anuncio oficial para 2027.",
    "discarded": false,
    "end": null,
    "expectedLabel": "enero de 2027 (edición 2026: 30–31 ene)",
@@ -592,7 +594,7 @@
     "tr",
     "pf"
    ],
-   "link": "https://telemedellin.tv/?p=162791",
+   "link": "https://www.cesde.edu.co/noticias-c/becaton-para-facilitar-el-acceso-a-programas-tecnicos-en-antioquia/",
    "mode": "Presencial",
    "muni": "Varios municipios",
    "name": "Becatón Comfama–Cesde 2027",
@@ -636,8 +638,9 @@
     "confidence": "media",
     "detected": "2026-12-09",
     "published": "2026-01-27",
-    "source": "Telemedellín (nota del 27 de enero de 2026 sobre la edición 2026)",
-    "sourceUrl": "https://telemedellin.tv/?p=162791",
+    "source": "Cesde, noticia oficial «Becatón para facilitar el acceso a programas técnicos en Antioquia» (edición 2026)",
+    "sourceType": "oficial",
+    "sourceUrl": "https://www.cesde.edu.co/noticias-c/becaton-para-facilitar-el-acceso-a-programas-tecnicos-en-antioquia/",
     "status": "potencial",
     "verified": "2026-12-22"
    },
@@ -714,6 +717,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Las Noticias en Red (11 sep. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.lasnoticiasenred.com/2026/09/bello-celebra-la-semana-de-la-juventud.html",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -791,6 +795,7 @@
     "detected": "2026-12-09",
     "published": null,
     "source": "Valora Analitik e Infolocal Comfenalco (edición 2026)",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.valoraanalitik.com/regresa-biz-fest-jovenes/",
     "status": "potencial",
     "verified": "2026-12-13"
@@ -870,6 +875,7 @@
     "detected": "2026-12-09",
     "published": null,
     "source": "Sitio oficial Feria Campus U (al 22 dic. solo muestra la edición Oriente 2026, en Rionegro) y notas de universidades participantes. Sin fechas 2027 de Mayorca.",
+    "sourceType": "oficial",
     "sourceUrl": "https://feriacampusu.com/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -952,6 +958,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Sitio oficial Feria Campus U (edición Oriente 2026) y MiOriente (participación de la UCO).",
+    "sourceType": "oficial",
     "sourceUrl": "https://feriacampusu.com/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -1027,6 +1034,7 @@
     "detected": "2026-12-07",
     "published": null,
     "source": "h13n",
+    "sourceType": "secundaria",
     "sourceUrl": "https://h13n.com/regresa-centro-educa-feria-oportunidades-de-estudio-y-financiacion-en-el-corazon-de-medellin/",
     "status": "potencial",
     "verified": "2026-12-07"
@@ -1096,6 +1104,7 @@
     "detected": "2026-12-07",
     "published": null,
     "source": "cesde.edu.co/matriculas-general",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.cesde.edu.co/matriculas-general/",
     "status": "confirmado",
     "verified": "2026-12-22"
@@ -1173,6 +1182,7 @@
     "detected": "2026-12-09",
     "published": "2026-09",
     "source": "Guía de inscripción aspirante nuevo 2027-1 (profesionales), Colmayor: «Publicación de ADMITIDOS DEFINITIVOS en la página web www.colmayor.edu.co — 16 de diciembre de 2026»; entrega de documentos 17 y 18 de dic.; legalización de matrícula 12–29 ene. 2027.",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.colmayor.edu.co/wp-content/uploads/2026/09/GUIA-DE-INSCRIPCIO%CC%81N-ASPIRANTE-NUEVO-2027-1-PROFESIONALES-1.pdf",
     "status": "confirmado",
     "verified": "2026-12-16"
@@ -1252,6 +1262,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "El Espectador (edición 2026)",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.elespectador.com/moda-e-industria/programacion-de-colombiamoda-2026-horarios-de-pasarelas-eventos-y-todo-lo-que-debe-saber/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -1331,6 +1342,7 @@
     "detected": "2026-12-07",
     "published": null,
     "source": "Sitio oficial colombiatex.com (Prepara tu visita y Preguntas frecuentes): 19 al 21 de enero de 2027, Plaza Mayor. Leído a través del buscador el 22 dic., porque el acceso directo responde 403. Fechas de las fases de precio: Esquire Colombia.",
+    "sourceType": "oficial",
     "sourceUrl": "https://colombiatex.com/en/prepara-tu-visita/",
     "status": "confirmado",
     "verified": "2026-12-22"
@@ -1404,6 +1416,7 @@
     "detected": "2026-12-07",
     "published": null,
     "source": "El Extra Medios y Nación Paisa",
+    "sourceType": "secundaria",
     "sourceUrl": "https://elextramedios.com/2026/10/23/comfenalco-antioquia-abre-las-puertas-a-mas-de-800-oportunidades-laborales-para-el-fin-de-ano/",
     "status": "potencial",
     "verified": "2026-12-12"
@@ -1482,6 +1495,7 @@
     "detected": "2026-12-09",
     "published": null,
     "source": "Comic Con Colombia y BluRadio (edición 2026: 27–29 nov., Plaza Mayor). Al 20 dic. sin fecha oficial 2027; EventsEye solo lista «nov. 2027 (?)».",
+    "sourceType": "oficial",
     "sourceUrl": "https://medellin.comicconcolombia.com/es/fan-zone/",
     "status": "potencial",
     "verified": "2026-12-20"
@@ -1560,6 +1574,7 @@
     "detected": "2026-12-07",
     "published": null,
     "source": "Alcaldía de Medellín y medios locales",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/mas-de-80-000-puestos-de-trabajo-en-medellin-se-ofreceran-en-empleo-fest-2026/",
     "status": "potencial",
     "verified": "2026-12-13"
@@ -1637,6 +1652,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Directorios de ferias (Flying Engineer, Aviatize)",
+    "sourceType": "secundaria",
     "sourceUrl": "https://theflyingengineer.com/aviation-events/f-air-colombia-2027/",
     "status": "por-confirmar",
     "verified": "2026-12-22"
@@ -1716,6 +1732,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Alcaldía de Medellín, página oficial de la Feria de las Flores",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.medellin.gov.co/es/proyectos/feria-de-las-flores/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -1796,6 +1813,7 @@
     "detected": "2026-12-17",
     "published": "2026-12-15",
     "source": "Minuto30 (15 dic. 2026): cuatro ferias de empleo en 2026 en La Estrella. Telemedellín (17 feb. 2025): feria el 20 feb. en la plaza de la Alcaldía.",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.minuto30.com/la-estrella-452-personas-empleo-formal-2026/464434/",
     "status": "potencial",
     "verified": "2026-12-21"
@@ -1874,6 +1892,7 @@
     "detected": "2026-12-14",
     "published": "2026-09-24",
     "source": "Blu Radio (24 sep. 2026): feria del 24 sep. en Parque Fabricato con SENA y Alcaldía de Bello; nuevas ferias el 8 y el 22 de octubre.",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.bluradio.com/sociedad/busca-empleo-en-el-valle-de-aburra-bello-tendra-feria-con-2-000-vacantes-so35",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -1952,6 +1971,7 @@
     "detected": "2026-12-07",
     "published": null,
     "source": "Alcaldía de Medellín (medellin.edu.co) y Sapiencia",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.medellin.edu.co/mas-de-17-200-bachilleres-de-medellin-se-conectaron-con-cientos-de-oportunidades-en-las-ferias-siguiente-nivel/",
     "status": "potencial",
     "verified": "2026-12-13"
@@ -2029,6 +2049,7 @@
     "detected": "2026-12-07",
     "published": null,
     "source": "Conexión Académica (feria CEFA 2025)",
+    "sourceType": "secundaria",
     "sourceUrl": "https://conexionacademica.com/feria-universitaria-de-cefa/",
     "status": "potencial",
     "verified": "2026-12-07"
@@ -2109,6 +2130,7 @@
     "detected": "2026-12-22",
     "published": "2026-12-12",
     "source": "Notas y Noticias en Red (12 dic. 2026, presentación oficial), Telemedellín (12 dic.) y Noticias Caracol (3 nov., entrevista al director de Los Paisitas) coinciden en las fechas. No se pudo leer el sitio del organizador.",
+    "sourceType": "secundaria",
     "sourceUrl": "https://notasynoticiasenred.com/festival-de-festivales-reunira-mas-de-30-disciplinas-deportivas-en-el-mes-de-enero/",
     "status": "por-confirmar",
     "verified": "2026-12-22"
@@ -2186,6 +2208,7 @@
     "detected": "2026-12-14",
     "published": "2026-08-19",
     "source": "Telemedellín (19 ago. 2026): Festival de la Juventud de Envigado hasta el 23 de agosto, organizado por la Alcaldía.",
+    "sourceType": "secundaria",
     "sourceUrl": "https://telemedellin.tv/?p=192874",
     "status": "potencial",
     "verified": "2026-12-21"
@@ -2262,6 +2285,7 @@
     "detected": "2026-12-22",
     "published": "2026-09-29",
     "source": "IFM Noticias (29 sep. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://ifmnoticias.com/antioquia/sabaneta-se-alista-para-una-edicion-sin-precedentes-del-festival-de-la-juventud-2026/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -2339,6 +2363,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Itagüí Hoy (22 oct. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://itaguihoy.com/ya-comenzo-festival-de-las-juventudes-2026-en-itagui/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -2421,6 +2446,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Página oficial de Eventos del Libro (fechas, lugar y convocatoria) y Alcaldía de Medellín, nota del 21 sep. 2026.",
+    "sourceType": "oficial",
     "sourceUrl": "https://fiestadellibroylacultura.com/festival-del-libro-infantil-de-medellin/",
     "status": "confirmado",
     "verified": "2026-12-22"
@@ -2498,6 +2524,7 @@
     "detected": "2026-12-07",
     "published": "2026-02-19",
     "source": "Alcaldía de Medellín, Secretaría de la Juventud (nota del 19 feb. 2026 sobre la primera edición 2026) y Telemedellín",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/primer-festival-de-oportunidades-de-2026-espera-acercar-a-1-500-jovenes-de-medellin-a-opciones-de-empleo-y-educacion/",
     "status": "potencial",
     "verified": "2026-12-18"
@@ -2574,6 +2601,7 @@
     "detected": "2026-12-22",
     "published": "2026-09-21",
     "source": "Alcaldía de Medellín, nota del 21 sep. 2026: del viernes 10 al domingo 19 de septiembre de 2027.",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/con-un-incremento-de-1-000-millones-en-ventas-la-fiesta-del-libro-y-la-cultura-de-medellin-celebro-20-anos-como-evento-publico/",
     "status": "confirmado",
     "verified": "2026-12-22"
@@ -2651,6 +2679,7 @@
     "detected": "2026-12-22",
     "published": "2026-10-10",
     "source": "Telemedellín (10 oct. 2026 y 3 oct. 2025).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://telemedellin.tv/municipios-de-antioquia-fiestas-puente-10-octubre/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -2728,6 +2757,7 @@
     "detected": "2026-12-22",
     "published": "2026-12-15",
     "source": "Alcaldía de Guarne (15 dic. 2026).",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.guarne-antioquia.gov.co/publicaciones/1043/fiestas-de-la-cabuya-2026-en-guarne-programacion-del-17-al-20-de-diciembre/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -2806,6 +2836,7 @@
     "detected": "2026-12-22",
     "published": "2026-07-15",
     "source": "Telemedellín (15 jul. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://telemedellin.tv/artistas-fiestas-del-carriel-envigado-2026/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -2884,6 +2915,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Telemedellín (edición 2026)",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.telemedellin.tv/fiestas-del-cerro-quitasol-2026",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -2961,6 +2993,7 @@
     "detected": "2026-12-22",
     "published": "2026-12-05",
     "source": "La Prensa Oriente (5 dic. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.laprensaoriente.info/cultura/fiestas-de-la-colina-2026-continuan-con-una-jornada-de-cultura-tradicion-y-musica-en-san-vicente-ferrer/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3038,6 +3071,7 @@
     "detected": "2026-12-22",
     "published": "2026-10-30",
     "source": "Telemedellín (30 oct. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://telemedellin.tv/artistas-programacion-fiestas-de-copacabana-2026/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3115,6 +3149,7 @@
     "detected": "2026-12-22",
     "published": "2026-11-13",
     "source": "Telemedellín (13 nov. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://telemedellin.tv/programacion-fiestas-de-girardota-2026/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3193,6 +3228,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Minuto30 (edición 2026)",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.minuto30.com/10-dias-de-pura-celebracion-conozca-la-programacion-oficial-para-las-fiestas-de-itagui-2026/1715376/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3270,6 +3306,7 @@
     "detected": "2026-12-22",
     "published": "2026-12-05",
     "source": "Telemedellín (5 dic. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://telemedellin.tv/programacion-fiestas-de-la-loza-carmen-de-viboral/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3347,6 +3384,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Comfenalco Infolocal (agenda 2026).",
+    "sourceType": "oficial",
     "sourceUrl": "https://infolocal.comfenalcoantioquia.com/index.php/agenda/fiestas-maiz-2026",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3424,6 +3462,7 @@
     "detected": "2026-12-22",
     "published": "2026-12-18",
     "source": "Entre Cejas y Ceja (18 dic. 2026, anuncio de la Alcaldía) y Telemedellín (21 dic.).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://entrecejayceja.co/el-retiro/agendese-ya-el-retiro-anuncia-la-programacion-de-las-fiestas-de-los-negritos-2026/",
     "status": "por-confirmar",
     "verified": "2026-12-22"
@@ -3501,6 +3540,7 @@
     "detected": "2026-12-22",
     "published": "2026-06-17",
     "source": "El Colombiano (17 jun. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.elcolombiano.com/cultura/fiestas-antioquia-junio-2026-municipios-programacion-DN37814250",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3578,6 +3618,7 @@
     "detected": "2026-12-22",
     "published": "2026-11-30",
     "source": "Telemedellín (30 nov. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://telemedellin.tv/programacion-fiestas-de-la-pina-barbosa-2026/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3655,6 +3696,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "El Colombiano (edición 2026)",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.elcolombiano.com/antioquia/fiestas-del-platano-sabaneta-programacion-arte-cultura-sur-del-valle-de-aburra-FE37777662",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3732,6 +3774,7 @@
     "detected": "2026-12-22",
     "published": "2026-01-07",
     "source": "El Colombiano (7 ene. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.elcolombiano.com/cultura/fiestas-municipales-en-antioquia-puente-reyes-OD32317797",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3810,6 +3853,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Telemedellín (edición 2026)",
+    "sourceType": "secundaria",
     "sourceUrl": "https://telemedellin.tv/artistas-fiestas-tradiciones-rionegreras-2026/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3887,6 +3931,7 @@
     "detected": "2026-12-22",
     "published": "2026-08-29",
     "source": "Telemedellín (29 ago. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://telemedellin.tv/programacion-artistas-fiestas-romeral-la-estrella/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -3964,6 +4009,7 @@
     "detected": "2026-12-22",
     "published": "2026-07-31",
     "source": "Alcaldía de La Ceja (31 jul. 2026).",
+    "sourceType": "oficial",
     "sourceUrl": "https://laceja-antioquia.gov.co/publicaciones/1483/la-ceja-cuida-sus-tradiciones-en-las-fiestas-del-toldo-las-bicicletas-y-las-flores-2026-doce-dias-para-disfrutar-de-la-cultura-la-musica-y-el-talento-cejeno/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -4042,6 +4088,7 @@
     "detected": "2026-12-22",
     "published": "2026-12-17",
     "source": "MiOriente y La Prensa Oriente (17 dic. 2026), que citan la programación anunciada por el alcalde.",
+    "sourceType": "secundaria",
     "sourceUrl": "https://mioriente.com/altiplano/marinilla/cartel-artistas-fiestas-2027/",
     "status": "por-confirmar",
     "verified": "2026-12-22"
@@ -4119,6 +4166,7 @@
     "detected": "2026-12-22",
     "published": "2026-05-29",
     "source": "La Prensa Oriente (29 may. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.laprensaoriente.info/actualidad/cultura-memoria-y-musica-asi-seran-las-fiestas-de-el-penol-2026/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -4196,6 +4244,7 @@
     "detected": "2026-12-22",
     "published": "2026-09-28",
     "source": "El Colombiano (28 sep. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.elcolombiano.com/antioquia/programacion-fiestas-215-anos-guatape-antioquia-2026-KB41627287",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -4273,6 +4322,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Alcaldía de Medellín (edición 2026)",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.medellin.gov.co/es/eventos/gamers-med-2026/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -4350,6 +4400,7 @@
     "detected": "2026-12-07",
     "published": null,
     "source": "Hay Festival (sitio oficial) y Diario del Sur",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.hayfestival.com/medellin/inicio",
     "status": "confirmado",
     "verified": "2026-12-22"
@@ -4428,6 +4479,7 @@
     "detected": "2026-12-22",
     "published": "2026-07-24",
     "source": "Boletín de prensa Barbosa 06-2026, Indeportes Antioquia (24 jul. 2026).",
+    "sourceType": "oficial",
     "sourceUrl": "https://indeportesantioquia.gov.co/wp-content/uploads/2026/07/Barbosa-06-2026.pdf",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -4506,6 +4558,7 @@
     "detected": "2026-12-22",
     "published": "2026-07-24",
     "source": "Boletín de prensa Barbosa 06-2026, Indeportes Antioquia (24 jul. 2026).",
+    "sourceType": "oficial",
     "sourceUrl": "https://indeportesantioquia.gov.co/wp-content/uploads/2026/07/Barbosa-06-2026.pdf",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -4584,6 +4637,7 @@
     "detected": "2026-12-22",
     "published": "2026-07-24",
     "source": "Boletín de prensa Barbosa 06-2026, Indeportes Antioquia (24 jul. 2026).",
+    "sourceType": "oficial",
     "sourceUrl": "https://indeportesantioquia.gov.co/wp-content/uploads/2026/07/Barbosa-06-2026.pdf",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -4659,6 +4713,7 @@
     "detected": "2026-12-09",
     "published": null,
     "source": "Guía de matrícula pregrado ITM (revisada 22 dic.): tercera publicación de admitidos 23 dic. 2026–4 ene. 2027, sin cambios. El rango de la segunda publicación sigue con error tipográfico en la fuente.",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.itm.edu.co/guias-de-matricula-estudiantes-pregrado/",
     "status": "por-confirmar",
     "verified": "2026-12-22"
@@ -4739,6 +4794,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Portada oficial de la IUBello (22 dic. 2026): «Inscripciones abiertas 2027-1, aplica política de gratuidad». El mes de resultados es una estimación a partir del calendario académico 2026-2.",
+    "sourceType": "oficial",
     "sourceUrl": "https://iubello.edu.co/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -4817,6 +4873,7 @@
     "detected": "2026-12-22",
     "published": null,
     "source": "Página oficial del evento 2026 en la IUBello.",
+    "sourceType": "oficial",
     "sourceUrl": "https://iubello.edu.co/eventos/iubello-geek-2026-i-encuentro-de-cultura-ciencia-y-conocimiento/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -4896,6 +4953,7 @@
     "detected": "2026-12-09",
     "published": null,
     "source": "Alcaldía de Medellín (edición 2026)",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/medayoung-fest-recibira-a-mas-de-65-000-jovenes-con-musica-atracciones-y-una-gran-jornada-de-solidaridad",
     "status": "potencial",
     "verified": "2026-12-09"
@@ -4972,6 +5030,7 @@
     "detected": "2026-12-22",
     "published": "2026-07-14",
     "source": "Telemedellín (14 jul. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://telemedellin.tv/programacion-medellin-urabana-fest-2026/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -5050,6 +5109,7 @@
     "detected": "2026-12-14",
     "published": "2026-10-16",
     "source": "Prensa Mercosur (16 oct. 2026), que reproduce a MiOriente: megaferia el 19 de octubre en el parque principal de Marinilla.",
+    "sourceType": "secundaria",
     "sourceUrl": "https://prensamercosur.org/2026/10/16/marinilla-tendra-mas-de-1-200-vacantes-en-megaferia-de-empleo/",
     "status": "potencial",
     "verified": "2026-12-14"
@@ -5128,6 +5188,7 @@
     "detected": "2026-12-09",
     "published": null,
     "source": "Secretaría de Educación de Medellín",
+    "sourceType": "oficial",
     "sourceUrl": "https://sem.medellin.edu.co/olimpiadas/las-olimpiadas",
     "status": "potencial",
     "verified": "2026-12-09"
@@ -5205,6 +5266,7 @@
     "detected": "2026-12-22",
     "published": "2026-09-21",
     "source": "Alcaldía de Medellín, nota del 21 sep. 2026: «la Parada Juvenil de la Lectura, el sábado 3 julio», en el anuncio de fechas 2027.",
+    "sourceType": "oficial",
     "sourceUrl": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/con-un-incremento-de-1-000-millones-en-ventas-la-fiesta-del-libro-y-la-cultura-de-medellin-celebro-20-anos-como-evento-publico/",
     "status": "confirmado",
     "verified": "2026-12-22"
@@ -5281,6 +5343,7 @@
     "detected": "2026-12-09",
     "published": null,
     "source": "Calendario académico 2026-2 Pascual Bravo (revisado 22 dic.): primer listado de admitidos 2027-1 el 18 dic., aceptación de cupo 18–23 dic., lista de espera 22–26 dic. y segundo listado el 28 dic. 2026, sin cambios.",
+    "sourceType": "oficial",
     "sourceUrl": "https://pascualbravo.edu.co/academico/calendario-academico/calendario-academico-2026-2/",
     "status": "confirmado",
     "verified": "2026-12-22"
@@ -5302,7 +5365,7 @@
    "contact": null,
    "cost": null,
    "deadline": null,
-   "desc": "El Tiempo reporta el 18 de enero de 2027 como inicio de clases en Medellín. No se localizó la resolución de la Secretaría de Educación. La Alcaldía abrió matrículas 2027 en colegios oficiales (nota del 5 nov. 2026) sin indicar fecha de inicio; en 2026 el calendario arrancó el 26 de enero.",
+   "desc": "Inicio de clases del calendario académico 2027A en los colegios oficiales y de cobertura de Medellín: primer bloque lectivo del 18 de enero al 21 de marzo de 2027. Docentes y directivos tienen semana de desarrollo institucional del 11 al 17 de enero. Fuente: Resolución MED_2026_50_002222 del 28 de octubre de 2026 de la Secretaría de Educación.",
    "discarded": false,
    "end": "2027-01-18",
    "fav": false,
@@ -5313,7 +5376,7 @@
     "pf",
     "tr"
    ],
-   "link": null,
+   "link": "https://www.medellin.edu.co/wp-content/uploads/2026/10/MED_2026_50_002222.pdf",
    "mode": "Presencial",
    "muni": "Medellín",
    "name": "Regreso a clases en colegios oficiales de Medellín",
@@ -5356,12 +5419,13 @@
     "tasks": []
    },
    "verify": {
-    "confidence": "media",
+    "confidence": "alta",
     "detected": "2026-12-07",
-    "published": null,
-    "source": "El Tiempo (18 ene. 2027). La Secretaría de Educación de Medellín (nota del 30 nov. 2026, medellin.gov.co/es/?p=595723) confirma que el receso escolar va hasta el 17 de enero de 2027, sin fijar el primer día de clases; resolución del calendario 2027 no localizada.",
-    "sourceUrl": "https://www.eltiempo.com/colombia/cuando-terminan-las-clases-en-los-colegios-publicos-de-colombia-estas-son-las-fechas-de-las-vacaciones-de-fin-de-ano-3600140",
-    "status": "por-confirmar",
+    "published": "2026-10-28",
+    "source": "Secretaría de Educación de Medellín, Resolución MED_2026_50_002222 (28 oct. 2026), calendario académico 2027A, artículo 2",
+    "sourceType": "oficial",
+    "sourceUrl": "https://www.medellin.edu.co/wp-content/uploads/2026/10/MED_2026_50_002222.pdf",
+    "status": "confirmado",
     "verified": "2026-12-22"
    },
    "why": "Abre la ventana para agendar orientación vocacional con 10.º y 11.º y llegar a las primeras reuniones de padres del año."
@@ -5438,6 +5502,7 @@
     "detected": "2026-12-07",
     "published": null,
     "source": "Ruta N (página oficial del evento, revisada 17 dic.): hoy 17 dic., 8:30–10:30 a. m., Auditorio Ruta N; formulario de registro activo, sin cambios ni cancelación.",
+    "sourceType": "oficial",
     "sourceUrl": "https://rutanmedellin.org/eventos/open-house-diciembre",
     "status": "confirmado",
     "verified": "2026-12-17"
@@ -5458,7 +5523,7 @@
    "contact": null,
    "cost": null,
    "deadline": "2027-02-12",
-   "desc": "La convocatoria de pregrado 2027-1 (832 cupos) cerró inscripciones el 19 de noviembre. La legalización de créditos va del 1 de diciembre de 2026 al 12 de febrero de 2027 o hasta agotar recursos.",
+   "desc": "Según la página oficial de Sapiencia (línea de pregrados), la renovación 2027-1 de los beneficiarios con recursos de presupuesto participativo va del 17 de noviembre de 2026 al 12 de febrero de 2027 (entrega de servicio social hasta el 5 de febrero; paso académico hasta el 12 de febrero). La legalización de los nuevos beneficiarios de la convocatoria 2027-1 se hace con cita en la plataforma de Sapiencia; la página no publica las fechas de legalización.",
    "discarded": false,
    "end": "2027-02-12",
    "fav": false,
@@ -5472,7 +5537,7 @@
    "link": "https://sapiencia.gov.co",
    "mode": "Virtual",
    "muni": "Medellín",
-   "name": "Fondos Sapiencia 2027-1: legalización de créditos condonables",
+   "name": "Fondos Sapiencia 2027-1: renovación y legalización de créditos condonables",
    "next": [
     "Diseñar campaña de alternativa técnica"
    ],
@@ -5498,7 +5563,7 @@
     "estrategica": 60,
     "viabilidad": 70
    },
-   "start": "2026-12-01",
+   "start": "2026-11-17",
    "time": null,
    "track": {
     "comments": [],
@@ -5511,12 +5576,13 @@
     "tasks": []
    },
    "verify": {
-    "confidence": "media",
+    "confidence": "alta",
     "detected": "2026-12-07",
     "published": null,
-    "source": "Telemedellín y Minuto30 (noticias sobre Sapiencia). La Alcaldía confirma la convocatoria 2027-1 (inscripción 29 oct.–19 nov.; nota actualizada el 20 dic.) y la renovación; al 22 dic. ni la Alcaldía ni Sapiencia publican fechas oficiales de legalización.",
-    "sourceUrl": "https://telemedellin.tv/sapiencia-credito-condonable-universidad-medellin/",
-    "status": "por-confirmar",
+    "source": "Sapiencia, página oficial Línea crédito condonable pregrados (renovaciones 2027-1 y cita de legalización 2027-1)",
+    "sourceType": "oficial",
+    "sourceUrl": "https://sapiencia.gov.co/fondos-sapiencia/pregrados/",
+    "status": "confirmado",
     "verified": "2026-12-22"
    },
    "why": "Quienes no quedaron con crédito Sapiencia siguen buscando opciones para 2027-1: Cesde puede mostrarse como alternativa técnica con financiación Comfama. Prensa local reportó que otras instituciones ya ofrecen descuentos a ese público."
@@ -5591,6 +5657,7 @@
     "detected": "2026-12-22",
     "published": "2026-08-06",
     "source": "Girardota Hoy (6 ago. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://girardotahoy.com/girardota-tiene-listo-el-parche-para-los-jovenes/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -5667,6 +5734,7 @@
     "detected": "2026-12-22",
     "published": "2026-08-13",
     "source": "Nación Paisa (13 ago. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://www.nacionpaisa.com/semana-de-la-juventud-en-la-estrella-comienza-este-lunes-con-deporte-tradicion-y-sabor/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -5743,6 +5811,7 @@
     "detected": "2026-12-22",
     "published": "2026-09-25",
     "source": "MiOriente (25 sep. 2026).",
+    "sourceType": "secundaria",
     "sourceUrl": "https://mioriente.com/altiplano/marinilla/semana-de-la-juventud-2026/",
     "status": "potencial",
     "verified": "2026-12-22"
@@ -5821,6 +5890,7 @@
     "detected": "2026-12-14",
     "published": "2026-10",
     "source": "Diario del Sur y HSB Noticias (oct. 2026): Semana de Juventud de Rionegro hasta el 23 de octubre, liderada por la Secretaría de Familia y la Subsecretaría de Juventud. El sitio respondió 403 al verificar; datos tomados del extracto del buscador.",
+    "sourceType": "secundaria",
     "sourceUrl": "https://diariodelsur.com.co/noticias/rionegro-celebra-la-semana-de-juventud-hasta-el-23-de-octubre-con-actividades-culturales",
     "status": "potencial",
     "verified": "2026-12-20"
@@ -5842,7 +5912,7 @@
    "contact": null,
    "cost": null,
    "deadline": null,
-   "desc": "La UdeA no ha publicado la convocatoria 2027-2. En 2026-2 abrió admisiones a finales de febrero (5.102 cupos), con inscripción hasta el 18 de marzo, examen el 25 y 26 de mayo y resultados programados para el 11 de junio. Para 2027-1 el examen fue el 26 y 27 de octubre de 2026, con más de 35.000 aspirantes por 7.505 cupos.",
+   "desc": "La página oficial de admisiones de la UdeA (calendario y guías, actualizada el 30 sep. 2026) solo publica, para 2027-2, el cronograma de admisión especial de aspirantes avalados (indígenas, NARP, víctimas y exentos de pago): recepción de documentos del 25 nov. 2026 al 20 ene. 2027, revisión del 21 ene. al 11 feb. y apertura del formulario desde el 19 feb. 2027. El instructivo oficial indica que la oferta de programas y cupos 2027-2 está en construcción. Las fechas generales de inscripción y examen aún no están publicadas. Referencia del ciclo anterior (El Colombiano, feb. 2026): en 2026-2 el examen fue el 25 y 26 de mayo y los resultados el 11 de junio.",
    "discarded": false,
    "end": null,
    "expectedLabel": "finales de mayo de 2027 (ciclo 2026-2: 25 y 26 may.)",
@@ -5855,7 +5925,7 @@
     "tr",
     "pf"
    ],
-   "link": "https://www.udea.edu.co",
+   "link": "https://www.udea.edu.co/wps/portal/udea/web/inicio/estudiar-udea/quiero-estudiar-udea/pregrado/calendario-guias-admision",
    "mode": "Presencial o virtual",
    "muni": "Medellín",
    "name": "Examen de admisión Universidad de Antioquia 2027-2",
@@ -5897,11 +5967,12 @@
     "tasks": []
    },
    "verify": {
-    "confidence": "baja",
+    "confidence": "media",
     "detected": "2026-12-09",
     "published": "2026-02-27",
-    "source": "El Colombiano (feb. 2026): ciclo 2026-2 con inscripción hasta el 18 mar., examen 25 y 26 de mayo y resultados el 11 de junio. Sin convocatoria 2027-2 al 22 dic.",
-    "sourceUrl": "https://www.elcolombiano.com/antioquia/inscripciones-universidad-de-antioquia-programas-fechas-HP33962261",
+    "source": "UdeA, Departamento de Admisiones y Registro: página Calendario y guías de admisión e Instructivo 2027-2 para aspirantes indígenas y NARP (cronograma semestre 2027-2). Mes esperado según el ciclo 2026-2 (El Colombiano).",
+    "sourceType": "oficial",
+    "sourceUrl": "https://www.udea.edu.co/wps/portal/udea/web/inicio/estudiar-udea/quiero-estudiar-udea/pregrado/calendario-guias-admision",
     "status": "potencial",
     "verified": "2026-12-22"
    },
@@ -5934,7 +6005,7 @@
    "lines": [
     "tr"
    ],
-   "link": "https://www.elcolombiano.com/antioquia/inscripciones-universidad-de-antioquia-programas-fechas-HP33962261",
+   "link": "https://www.udea.edu.co/wps/portal/udea/web/inicio/estudiar-udea/quiero-estudiar-udea/pregrado/calendario-guias-admision",
    "mode": null,
    "muni": "Medellín",
    "name": "UdeA publica resultados de admisión 2027-2",
@@ -5979,8 +6050,9 @@
     "confidence": "media",
     "detected": "2026-12-22",
     "published": "2026-02-27",
-    "source": "El Colombiano (feb. 2026): cronograma UdeA 2026-2, examen 25 y 26 de mayo y resultados el 11 de junio. Sin convocatoria 2027-2 al 22 dic. 2026.",
-    "sourceUrl": "https://www.elcolombiano.com/antioquia/inscripciones-universidad-de-antioquia-programas-fechas-HP33962261",
+    "source": "UdeA, página oficial Calendario y guías de admisión (sin fechas generales 2027-2 al 22 dic. 2026). Mes esperado según el ciclo 2026-2 (El Colombiano).",
+    "sourceType": "oficial",
+    "sourceUrl": "https://www.udea.edu.co/wps/portal/udea/web/inicio/estudiar-udea/quiero-estudiar-udea/pregrado/calendario-guias-admision",
     "status": "potencial",
     "verified": "2026-12-22"
    },
@@ -6001,7 +6073,7 @@
    "contact": null,
    "cost": null,
    "deadline": null,
-   "desc": "La UNAL no ha publicado el calendario 2027-2. Sitios informativos dan como tentativo: inscripción del 15 de febrero al 17 de marzo y examen el domingo 25 de abril de 2027. El examen 2027-1 fue el 20 de septiembre de 2026, con cerca de 40.000 aspirantes y 5.612 cupos.",
+   "desc": "La página oficial de admisiones de la UNAL (admisiones.unal.edu.co) todavía solo muestra la convocatoria 2027-01 (examen del 20 de septiembre de 2026). No hay calendario oficial 2027-2. Fechas tentativas que circulan (inscripción del 15 de febrero al 17 de marzo y examen el 25 de abril de 2027) no están confirmadas por la Dirección Nacional de Admisiones.",
    "discarded": false,
    "end": null,
    "expectedLabel": "abril de 2027 (fecha tentativa no oficial: 25 abr)",
@@ -6060,10 +6132,11 @@
     "confidence": "baja",
     "detected": "2026-12-09",
     "published": null,
-    "source": "Calendarios tentativos de sitios informativos; confirmar en admisiones.unal.edu.co. La eliminación del examen anunciada para 2027 aplica solo a PEAMA/PAET de las sedes Amazonia, Orinoquía, Caribe y Tumaco (Noticias Caracol, 8 jul. 2026), no a Medellín.",
-    "sourceUrl": "https://admisiones.unal.edu.co",
+    "source": "UNAL, página oficial de admisiones (convocatoria vigente: 2027-01). Fechas 2027-2 tentativas, no oficiales.",
+    "sourceType": "oficial",
+    "sourceUrl": "https://admisiones.unal.edu.co/",
     "status": "potencial",
-    "verified": "2026-12-20"
+    "verified": "2026-12-22"
    },
    "why": "Volanteo a la salida del examen: es el mayor punto de concentración de bachilleres buscando dónde estudiar. Solo una parte queda admitida."
   }

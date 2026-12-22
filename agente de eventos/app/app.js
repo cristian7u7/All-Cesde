@@ -48,6 +48,11 @@ const MANUAL = ['captacion', 'estrategica', 'audiencia', 'viabilidad'];
 const DEFW = { afinidad: 35, captacion: 20, estrategica: 15, audiencia: 10, viabilidad: 10, geografica: 5, temporal: 5 };
 const RECO = { stand: 'Participar con stand', activacion: 'Activación de marca', orientacion: 'Orientación vocacional', institucional: 'Acercamiento institucional', alianza: 'Generar alianza', comercial: 'Asistir con equipo comercial', padres: 'Asistir con enfoque en padres', empresarial: 'Asistir con enfoque empresarial', volanteo: 'Volanteo en el lugar', estrategica: 'Gestión estratégica', captacion: 'Captación directa', 'no-admitidos': 'Campaña para no admitidos', monitorear: 'Monitorear', 'no-priorizar': 'No priorizar' };
 const VSTAT = { confirmado: 'Confirmado', 'por-confirmar': 'Por confirmar', potencial: 'Potencial sin anuncio' };
+const OFFORG = ['feriacampusu.com', 'medellin.comicconcolombia.com', 'hayfestival.com', 'colombiatex.com', 'fiestadellibroylacultura.com', 'infolocal.comfenalcoantioquia.com', 'rutanmedellin.org'];
+const srcDom = u => String(u || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+const srcType = e => e.verify?.sourceType || (/\.(gov|edu|mil)\.co$/.test(srcDom(e.verify?.sourceUrl)) || OFFORG.includes(srcDom(e.verify?.sourceUrl)) ? 'oficial' : 'secundaria');
+const vstat = e => { const st = e.verify?.status; return st === 'confirmado' && srcType(e) !== 'oficial' ? 'por-confirmar' : st; };
+const srcChip = e => srcType(e) === 'oficial' ? '<span class="chip src ok" title="Dato tomado de la página de la institución u organizador">Fuente oficial</span>' : '<span class="chip src sec" title="Dato tomado de un medio de comunicación: falta confirmarlo en la página de la institución">Fuente: medio</span>';
 const KIND = { evento: 'Evento', hito: 'Hito', potencial: 'Potencial' };
 const PRIO = { crit: 'Prioridad crítica', alta: 'Prioridad alta', media: 'Prioridad media', baja: 'Prioridad baja', no: 'No prioritario', pc: 'Datos insuficientes', hito: 'Hito sin calificar' };
 const PRANK = { crit: 6, alta: 5, media: 4, pc: 3, baja: 2, no: 1, hito: 0 };
@@ -60,7 +65,7 @@ const pflag = p => p.provisional === false ? '<span class="flag ok">Validado por
 const AVAIL = ['disponible', 'parcial', 'no disponible', 'no consultada directamente', 'no consultada'];
 
 /* ============ estado ============ */
-const defF = () => ({ q: '', muni: '', cat: '', line: '', prio: '', stage: '', conf: '', mode: '', cost: '', owner: '', capt: '', kind: '', min: 0, from: '', to: '', fav: false, disc: false, sort: 'proximos' });
+const defF = () => ({ q: '', muni: '', cat: '', line: '', prio: '', stage: '', conf: '', src: '', mode: '', cost: '', owner: '', capt: '', kind: '', min: 0, from: '', to: '', fav: false, disc: false, sort: 'proximos' });
 const S = {
   events: [], alerts: [], sources: [], personas: [], runs: [], config: null, base: null,
   mode: 'boot', db: null, user: null, mcp: null, sample: null, dl: null, canWrite: true, me: null, names: {}, remote: null, dbErr: null, dbSlow: false, seeding: false,
@@ -134,7 +139,8 @@ function filt(list, f) {
     if (f.prio) { if (f.prio === 'top') { if (!['crit', 'alta'].includes(s.prio)) return false; } else if (s.prio !== f.prio) return false; }
     if (f.min > 0 && !(s.score >= f.min)) return false;
     if (f.stage && (e.track?.stage || 'identificado') !== f.stage) return false;
-    if (f.conf && e.verify?.status !== f.conf) return false;
+    if (f.conf && vstat(e) !== f.conf) return false;
+    if (f.src && srcType(e) !== f.src) return false;
     if (f.mode && e.mode !== f.mode) return false;
     if (f.cost === 'publicado' && !e.cost) return false;
     if (f.cost === 'sin' && e.cost) return false;
@@ -362,7 +368,7 @@ function card(e) {
   const pers = s.aff.p ? `<span class="chip">Persona: ${esc(short(s.aff.p.name, 28))}</span>` : '';
   return `<article class="card lc-${l} ${e.discarded ? 'disc' : ''}">
 <div class="cover">${cover(e)}<div class="kind">${kindChip(e)}</div><div class="sc"><b>${scoreTxt(s)}</b><span>de 100</span></div><div class="date">${esc(dateBig(e))}<small>${esc(e.muni || 'Municipio por confirmar')}${e.start ? ' · ' + esc(String(pd(e.start).getFullYear())) : ''}</small></div></div>
-<div class="cbody"><div class="chips">${prioChip(s, e)}${lineChips(e)}</div><h3>${esc(e.name)}</h3><div class="org">${e.org ? esc(e.org) : 'Organizador por confirmar'} · ${esc(CATS[e.cat] || '')}</div><p class="why">${esc(e.why || e.desc || '')}</p><div class="chips"><span class="chip">${esc(VSTAT[e.verify?.status] || 'Sin verificar')}</span>${pers}</div></div>
+<div class="cbody"><div class="chips">${prioChip(s, e)}${lineChips(e)}</div><h3>${esc(e.name)}</h3><div class="org">${e.org ? esc(e.org) : 'Organizador por confirmar'} · ${esc(CATS[e.cat] || '')}</div><p class="why">${esc(e.why || e.desc || '')}</p><div class="chips"><span class="chip">${esc(VSTAT[vstat(e)] || 'Sin verificar')}</span>${srcChip(e)}${pers}</div></div>
 <div class="cfoot"><button class="btn sm" data-act="open" data-id="${id}">Ver detalle</button>${url(e.regLink) ? `<a class="btn sm pri" href="${esc(url(e.regLink))}" target="_blank" rel="noopener">Inscribirse ↗</a>` : ''}<span class="sp"></span>
 <button class="ib ${e.fav ? 'on' : ''}" data-act="fav" data-id="${id}" title="Favorito" aria-label="Favorito" aria-pressed="${!!e.fav}">${e.fav ? ICON.starF : ICON.star}</button>
 <button class="ib" data-act="follow" data-id="${id}" title="Hacer seguimiento" aria-label="Hacer seguimiento">${ICON.flag}</button>
@@ -515,7 +521,7 @@ const expLabel = e => e.expectedLabel || (e.expectedMonth ? `${MESL[+e.expectedM
 const TYPES = { adm: ['ADM', 'Admisiones U. públicas', '#e11d48'], edu: ['EDU', 'Ferias educativas y colegios', '#2563eb'], emp: ['EMP', 'Empleo', '#059669'], mar: ['MAR', 'Presencia de marca', '#d946ef'], juv: ['JUV', 'Juvenil y cultura pop', '#f97316'], bec: ['BEC', 'Becas y convocatorias', '#ca8a04'], neg: ['NEG', 'Empresas y emprendimiento', '#0891b2'], pad: ['PAD', 'Padres de familia', '#a16207'], ces: ['CES', 'Fechas internas Cesde', '#64748b'] };
 const typeOf = e => ({ admision: 'adm', 'feria-educativa': 'edu', 'feria-colegios': 'edu', empleo: 'emp', 'presencia-marca': 'mar', 'ciudad-cultura': 'mar', juvenil: 'juv', convocatoria: 'bec', 'empresarial-sector': 'neg', 'tecnologia-emprendimiento': 'neg', 'padres-familia': 'pad', interno: 'ces' }[e.cat] || 'mar');
 const tbadge = e => { const [c, l, col] = TYPES[typeOf(e)]; return `<i class="tb" style="--tc:${col}" title="${esc(l)}">${c}</i>`; };
-const unconf = e => e.verify?.status !== 'confirmado' ? 'unc' : '';
+const unconf = e => vstat(e) !== 'confirmado' ? 'unc' : '';
 VIEWS.calendario = () => {
   const c = S.ui.cal; if (!c.ref) c.ref = today(); if (c.rel === undefined) c.rel = true;
   const t = today(), q = norm(S.ui.f.q);
@@ -524,7 +530,7 @@ VIEWS.calendario = () => {
     if (c.line !== 'all' && !(e.lines || []).includes(c.line)) return false;
     if (c.type && typeOf(e) !== c.type) return false;
     if (q && !norm(e.name + ' ' + e.org + ' ' + e.muni).includes(q)) return false;
-    if (S.ui.f.conf && e.verify?.status !== S.ui.f.conf) return false;
+    if (S.ui.f.conf && vstat(e) !== S.ui.f.conf) return false;
     return true;
   };
   const all = active().filter(pass);
@@ -569,7 +575,7 @@ VIEWS.calendario = () => {
     const groups = {};
     for (const e of list) { const s0 = pd(e.start); if (s0 >= from && s0 <= to) (groups[e.start] = groups[e.start] || []).push(e); }
     for (const e of all) if (e.deadline && pd(e.deadline) >= from && pd(e.deadline) <= to && e.deadline !== e.start) (groups[e.deadline] = groups[e.deadline] || []).push({ ...e, _dl: true });
-    const item = e => `<button class="ai lc-${lc(e)}" data-act="open" data-id="${esc(e.id)}">${tbadge(e)}<span class="t">${e._dl ? 'Cierre: ' : ''}${esc(e.name)}</span><span class="mute nw">${esc(e.muni || '')}</span>${prioChip(sc(e), e)}<span class="chip">${esc(VSTAT[e.verify?.status] || '')}</span></button>`;
+    const item = e => `<button class="ai lc-${lc(e)}" data-act="open" data-id="${esc(e.id)}">${tbadge(e)}<span class="t">${e._dl ? 'Cierre: ' : ''}${esc(e.name)}</span><span class="mute nw">${esc(e.muni || '')}</span>${prioChip(sc(e), e)}<span class="chip">${esc(VSTAT[vstat(e)] || '')}</span></button>`;
     const keys = Object.keys(groups).sort();
     const exp = {};
     for (const e of all) if (!e.start && e.expectedMonth) (exp[e.expectedMonth] = exp[e.expectedMonth] || []).push(e);
@@ -595,7 +601,7 @@ function filterBar(f, hide = []) {
 ${sel('sort', { proximos: 'Más próximos', prioridad: 'Mayor prioridad', afinidad: 'Mayor afinidad', recientes: 'Más recientes', comercial: 'Mejor oportunidad comercial', puntaje: 'Mayor puntaje' }, 'Ordenar').replace('<option value="">Ordenar</option>', '')}
 ${sel('line', LINES, 'Toda línea')}${sel('cat', CATS, 'Toda categoría')}${sel('muni', Object.fromEntries(munis.map(m => [m, m])), 'Todo municipio')}
 ${sel('prio', { top: 'Alta o crítica', crit: 'Crítica', alta: 'Alta', media: 'Media', baja: 'Baja', no: 'No prioritario', pc: 'Datos insuficientes', hito: 'Hito sin calificar' }, 'Toda prioridad')}
-${sel('stage', STAGE, 'Todo estado')}${sel('conf', VSTAT, 'Toda confirmación')}${sel('kind', KIND, 'Todo tipo')}
+${sel('stage', STAGE, 'Todo estado')}${sel('conf', VSTAT, 'Toda confirmación')}${sel('src', { oficial: 'Fuente oficial', secundaria: 'Fuente: medio' }, 'Toda fuente')}${sel('kind', KIND, 'Todo tipo')}
 ${sel('mode', Object.fromEntries(modes.map(m => [m, m])), 'Toda modalidad')}${sel('cost', { publicado: 'Costo publicado', sin: 'Costo sin publicar' }, 'Todo costo')}
 ${sel('capt', { alto: 'Captación alta (70+)', medio: 'Captación media', bajo: 'Captación baja' }, 'Todo potencial de captación')}
 ${sel('owner', { __none: 'Sin responsable', ...Object.fromEntries(owners.map(o => [o, o])) }, 'Todo responsable')}
@@ -703,7 +709,7 @@ VIEWS.fuentes = () => {
 function report(kind) {
   const t = today(), L = [], H = [];
   const sec = (h, items) => { L.push(`## ${h}`, ...(items.length ? items.map(i => `- ${i}`) : ['- Sin elementos.']), ''); H.push(`<h3>${esc(h)}</h3>${items.length ? `<ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : '<p>Sin elementos.</p>'}`); };
-  const line = e => `${e.name}: ${e.start ? range(e) : 'sin fecha'}${e.muni ? ', ' + e.muni : ''} · ${scoreTxt(sc(e))}/100 (${PRIO[sc(e).prio]}) · ${VSTAT[e.verify?.status] || ''}`;
+  const line = e => `${e.name}: ${e.start ? range(e) : 'sin fecha'}${e.muni ? ', ' + e.muni : ''} · ${scoreTxt(sc(e))}/100 (${PRIO[sc(e).prio]}) · ${VSTAT[vstat(e)] || ''}`;
   let title = '';
   const act = active();
   if (kind === 'semanal') {
@@ -809,7 +815,7 @@ ${ed ? `<details class="blk"><summary style="cursor:pointer;font-weight:700">Aju
 <div class="blk"><h3>Historial</h3><div class="log">${(t.history || []).map(x => `<div class="it">${esc(x.text)}<small>${esc(x.at)} · <span data-uid="${esc(x.by || '')}"></span></small></div>`).join('') || '<p class="mute">Sin movimientos.</p>'}</div></div>`;
   } else {
     const v = e.verify || {};
-    body = `<dl class="kv"><dt>Fuente original</dt><dd>${val(v.source)}</dd><dt>Enlace de la fuente</dt><dd>${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(short(src.replace('https://', ''), 50))}</a>` : TBD}</dd><dt>Fecha de publicación</dt><dd>${v.published ? esc(fd(v.published) || v.published) : TBD}</dd><dt>Fecha de detección</dt><dd>${v.detected ? esc(fd(v.detected)) : TBD}</dd><dt>Última verificación</dt><dd>${v.verified ? esc(fd(v.verified)) : TBD}</dd><dt>Estado de confirmación</dt><dd>${val(VSTAT[v.status])}</dd><dt>Nivel de confianza</dt><dd><span class="conf ${esc(v.confidence)}">${val({ alta: 'Alta', media: 'Media', baja: 'Baja' }[v.confidence])}</span></dd></dl>
+    body = `<dl class="kv"><dt>Fuente original</dt><dd>${val(v.source)}</dd><dt>Enlace de la fuente</dt><dd>${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(short(src.replace('https://', ''), 50))}</a>` : TBD}</dd><dt>Fecha de publicación</dt><dd>${v.published ? esc(fd(v.published) || v.published) : TBD}</dd><dt>Fecha de detección</dt><dd>${v.detected ? esc(fd(v.detected)) : TBD}</dd><dt>Última verificación</dt><dd>${v.verified ? esc(fd(v.verified)) : TBD}</dd><dt>Tipo de fuente</dt><dd>${srcType(e) === 'oficial' ? '<b style="color:var(--ok)">Oficial</b>: página de la institución u organizador' : '<b style="color:var(--warn)">Secundaria</b>: medio de comunicación. Falta confirmar el dato en la página de la institución; mientras tanto no cuenta como confirmado.'}</dd><dt>Estado de confirmación</dt><dd>${val(VSTAT[vstat(e)])}</dd><dt>Nivel de confianza</dt><dd><span class="conf ${esc(v.confidence)}">${val({ alta: 'Alta', media: 'Media', baja: 'Baja' }[v.confidence])}</span></dd></dl>
 <p class="mute" style="font-size:13.5px;margin-top:12px">Confirmado: lo publica el organizador o una entidad oficial. Por confirmar: aparece en medios o agregadores, o hay datos en conflicto. Potencial: ocurrió en años anteriores, pero no hay anuncio para esta edición.</p>
 ${ed ? `<div class="acts" style="margin-top:12px"><button class="btn sm" data-act="verify" data-id="${esc(e.id)}">Marcar verificado hoy</button></div>` : ''}`;
   }
@@ -838,7 +844,7 @@ function renderCmp() {
 }
 function cmpModal() {
   const es = S.ui.cmp.map(byId).filter(Boolean);
-  const rows = [['Fecha', e => e.start ? range(e) : 'Por confirmar'], ['Municipio', e => e.muni || 'Por confirmar'], ['Organizador', e => e.org || 'Por confirmar'], ['Líneas', e => (e.lines || []).map(l => LINES[l]).join(', ')], ['Puntaje', e => scoreTxt(sc(e))], ['Prioridad', e => PRIO[sc(e).prio]], ...CRIT.map(([k, l]) => [l, e => { const v = sc(e).parts[k]; return v === null ? 'sin dato' : String(v); }]), ['Confirmación', e => VSTAT[e.verify?.status] || ''], ['Confianza', e => e.verify?.confidence || 'Por confirmar'], ['Costo', e => e.cost || 'Por confirmar'], ['Recomendación', e => RECO[e.reco?.type] || 'Por definir']];
+  const rows = [['Fecha', e => e.start ? range(e) : 'Por confirmar'], ['Municipio', e => e.muni || 'Por confirmar'], ['Organizador', e => e.org || 'Por confirmar'], ['Líneas', e => (e.lines || []).map(l => LINES[l]).join(', ')], ['Puntaje', e => scoreTxt(sc(e))], ['Prioridad', e => PRIO[sc(e).prio]], ...CRIT.map(([k, l]) => [l, e => { const v = sc(e).parts[k]; return v === null ? 'sin dato' : String(v); }]), ['Confirmación', e => VSTAT[vstat(e)] || ''], ['Confianza', e => e.verify?.confidence || 'Por confirmar'], ['Costo', e => e.cost || 'Por confirmar'], ['Recomendación', e => RECO[e.reco?.type] || 'Por definir']];
   modal(`<h2 style="margin-bottom:14px">Comparación</h2><div class="scroll"><table><thead><tr><th></th>${es.map(e => `<th>${esc(e.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l, f]) => `<tr><th>${esc(l)}</th>${es.map(e => `<td>${esc(f(e))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
 }
 
@@ -883,7 +889,7 @@ function importModal() {
 }
 function normEvent(raw, id) {
   const t = iso(today());
-  const e = { id, kind: ['evento', 'hito', 'potencial'].includes(raw.kind) ? raw.kind : (raw.start ? 'evento' : 'potencial'), name: String(raw.name).slice(0, 200), desc: raw.desc || '', cat: CATS[raw.cat] ? raw.cat : 'ciudad-cultura', lines: (Array.isArray(raw.lines) ? raw.lines : []).filter(l => LINES[l]), org: raw.org ?? null, start: pd(raw.start) ? raw.start.slice(0, 10) : null, end: pd(raw.end) ? raw.end.slice(0, 10) : (pd(raw.start) ? raw.start.slice(0, 10) : null), time: raw.time ?? null, muni: raw.muni ?? null, place: raw.place ?? null, mode: raw.mode ?? null, link: url(raw.link), regLink: url(raw.regLink), regLabel: raw.regLabel ? String(raw.regLabel).slice(0, 80) : null, regNote: raw.regNote ? String(raw.regNote).slice(0, 400) : null, cost: raw.cost ?? null, deadline: pd(raw.deadline) ? raw.deadline.slice(0, 10) : null, audience: raw.audience ?? null, attendance: raw.attendance ?? null, contact: raw.contact ?? null, scores: {}, why: raw.why || '', benefits: Array.isArray(raw.benefits) ? raw.benefits.map(String) : [], barriers: Array.isArray(raw.barriers) ? raw.barriers.map(String) : [], reco: raw.reco && typeof raw.reco === 'object' ? raw.reco : { type: 'monitorear' }, next: Array.isArray(raw.next) ? raw.next.map(String) : [], track: { stage: 'identificado', owner: '', followUp: null, nextStep: '', comments: [], tasks: [], decisions: [], history: [] }, verify: { source: raw.verify?.source || '', sourceUrl: url(raw.verify?.sourceUrl) || url(raw.link), published: raw.verify?.published ?? null, detected: t, verified: t, status: VSTAT[raw.verify?.status] ? raw.verify.status : 'por-confirmar', confidence: ['alta', 'media', 'baja'].includes(raw.verify?.confidence) ? raw.verify.confidence : 'media' }, fav: false, discarded: false };
+  const e = { id, kind: ['evento', 'hito', 'potencial'].includes(raw.kind) ? raw.kind : (raw.start ? 'evento' : 'potencial'), name: String(raw.name).slice(0, 200), desc: raw.desc || '', cat: CATS[raw.cat] ? raw.cat : 'ciudad-cultura', lines: (Array.isArray(raw.lines) ? raw.lines : []).filter(l => LINES[l]), org: raw.org ?? null, start: pd(raw.start) ? raw.start.slice(0, 10) : null, end: pd(raw.end) ? raw.end.slice(0, 10) : (pd(raw.start) ? raw.start.slice(0, 10) : null), time: raw.time ?? null, muni: raw.muni ?? null, place: raw.place ?? null, mode: raw.mode ?? null, link: url(raw.link), regLink: url(raw.regLink), regLabel: raw.regLabel ? String(raw.regLabel).slice(0, 80) : null, regNote: raw.regNote ? String(raw.regNote).slice(0, 400) : null, cost: raw.cost ?? null, deadline: pd(raw.deadline) ? raw.deadline.slice(0, 10) : null, audience: raw.audience ?? null, attendance: raw.attendance ?? null, contact: raw.contact ?? null, scores: {}, why: raw.why || '', benefits: Array.isArray(raw.benefits) ? raw.benefits.map(String) : [], barriers: Array.isArray(raw.barriers) ? raw.barriers.map(String) : [], reco: raw.reco && typeof raw.reco === 'object' ? raw.reco : { type: 'monitorear' }, next: Array.isArray(raw.next) ? raw.next.map(String) : [], track: { stage: 'identificado', owner: '', followUp: null, nextStep: '', comments: [], tasks: [], decisions: [], history: [] }, verify: { source: raw.verify?.source || '', sourceUrl: url(raw.verify?.sourceUrl) || url(raw.link), published: raw.verify?.published ?? null, detected: t, verified: t, status: VSTAT[raw.verify?.status] ? raw.verify.status : 'por-confirmar', sourceType: ['oficial', 'secundaria'].includes(raw.verify?.sourceType) ? raw.verify.sourceType : undefined, confidence: ['alta', 'media', 'baja'].includes(raw.verify?.confidence) ? raw.verify.confidence : 'media' }, fav: false, discarded: false };
   if (/^\d{4}-\d{2}$/.test(raw.expectedMonth || '')) e.expectedMonth = raw.expectedMonth; if (raw.expectedLabel) e.expectedLabel = String(raw.expectedLabel).slice(0, 120); if (raw.keyDate) e.keyDate = true;
   if (!e.lines.length) e.lines = ['ci'];
   for (const k of [...MANUAL, 'afinidad']) if (num(raw.scores?.[k]) !== null) e.scores[k] = Math.max(0, Math.min(100, raw.scores[k]));
@@ -928,7 +934,7 @@ function importData(obj) {
 
 /* ============ asistente ============ */
 const QS = ['¿Dónde debería estar Cesde este mes?', '¿Cuáles son los mejores eventos para Técnico Regular?', '¿Qué jornadas de empleo hay esta semana?', '¿Qué eventos sirven para Grupos Empresariales?', '¿Qué oportunidades hay con colegios?', '¿Dónde puede encontrar Cesde a padres de familia?', '¿Qué oportunidades tienen mayor afinidad?', '¿Qué eventos están pendientes de gestionar?', '¿Qué inscripciones están por vencer?', '¿Qué activación recomiendas para este evento?'];
-const brief = e => ({ id: e.id, nombre: e.name, tipo: KIND[e.kind], fechas: e.start ? range(e) : 'sin fecha', municipio: e.muni, organizador: e.org, lineas: (e.lines || []).map(l => LINES[l]), categoria: CATS[e.cat], puntaje: sc(e).score, prioridad: PRIO[sc(e).prio], afinidad: sc(e).aff.v, persona: sc(e).aff.p?.name || null, mensaje_persona: sc(e).aff.p?.mensaje || null, pregunta_persona: sc(e).aff.p?.pregunta || null, etapa: STAGE[e.track?.stage || 'identificado'], cierre: e.deadline, confirmacion: VSTAT[e.verify?.status], fuente: e.verify?.source, recomendacion: RECO[e.reco?.type], por_que: e.why });
+const brief = e => ({ id: e.id, nombre: e.name, tipo: KIND[e.kind], fechas: e.start ? range(e) : 'sin fecha', municipio: e.muni, organizador: e.org, lineas: (e.lines || []).map(l => LINES[l]), categoria: CATS[e.cat], puntaje: sc(e).score, prioridad: PRIO[sc(e).prio], afinidad: sc(e).aff.v, persona: sc(e).aff.p?.name || null, mensaje_persona: sc(e).aff.p?.mensaje || null, pregunta_persona: sc(e).aff.p?.pregunta || null, etapa: STAGE[e.track?.stage || 'identificado'], cierre: e.deadline, confirmacion: VSTAT[vstat(e)], fuente: e.verify?.source, recomendacion: RECO[e.reco?.type], por_que: e.why });
 const TOOLS = [
   { name: 'buscar_eventos', description: 'Lista eventos, hitos y oportunidades del radar con puntaje, prioridad, afinidad, etapa y fuente.', inputSchema: { type: 'object', properties: { linea: { type: 'string', enum: Object.keys(LINES) }, categoria: { type: 'string', enum: Object.keys(CATS) }, desde: { type: 'string', description: 'YYYY-MM-DD' }, hasta: { type: 'string', description: 'YYYY-MM-DD' }, solo_prioritarios: { type: 'boolean' }, texto: { type: 'string' } } }, execute: i => filt(S.events, { ...defF(), line: i.linea || '', cat: i.categoria || '', from: i.desde || '', to: i.hasta || '', prio: i.solo_prioritarios ? 'top' : '', q: i.texto || '', sort: 'prioridad' }).slice(0, 25).map(brief) },
   { name: 'detalle_evento', description: 'Ficha completa de un evento por id, incluida la recomendación.', inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] }, execute: ({ id }) => { const e = byId(id); if (!e) throw new Error('No existe'); return { ...brief(e), descripcion: e.desc, lugar: e.place, horario: e.time, costo: e.cost, publico: e.audience, recomendacion_detalle: e.reco, proximos_pasos: e.next, beneficios: e.benefits, barreras: e.barriers, fuente_url: e.verify?.sourceUrl }; } },
@@ -937,7 +943,7 @@ const TOOLS = [
 ];
 function localAnswer(q) {
   const n = norm(q), t = today(), L = (arr, f) => arr.length ? arr.map(f).join('\n') : 'No hay registros que cumplan esto en el radar.';
-  const it = e => `• ${e.name} (${e.start ? range(e) : 'sin fecha'}) · ${scoreTxt(sc(e))}/100 · ${RECO[e.reco?.type] || 'Evaluar'} · ${VSTAT[e.verify?.status] || ''}`;
+  const it = e => `• ${e.name} (${e.start ? range(e) : 'sin fecha'}) · ${scoreTxt(sc(e))}/100 · ${RECO[e.reco?.type] || 'Evaluar'} · ${VSTAT[vstat(e)] || ''}`;
   const lineTop = l => recommend(active().filter(e => (e.lines || []).includes(l))).slice(0, 5);
   if (/activacion|este evento/.test(n)) { const e = byId(S.ui.detail); if (!e) return 'Abre la ficha de un evento y vuelve a preguntar.'; const r = e.reco || {}; return `${e.name}: ${RECO[r.type] || 'Por definir'}.\nPor qué: ${r.why || 'Por confirmar'}\nPúblico: ${r.public || 'Por confirmar'}\nRecursos: ${r.resources || 'Por confirmar'}\nAntes del evento: ${(r.before || []).join('; ') || 'Por confirmar'}\nMedición: ${r.measure || 'Por confirmar'}`; }
   if (/empleo|laboral/.test(n)) { const wk = active().filter(e => e.cat === 'empleo' && e.start && days(t, pd(e.start)) >= 0 && days(t, pd(e.start)) <= 7); return (wk.length ? 'Jornadas de empleo esta semana:\n' + L(wk, it) : 'No hay jornadas de empleo confirmadas esta semana.') + '\n\nOportunidades de empleo recurrentes sin fecha 2027:\n' + L(active().filter(e => e.cat === 'empleo' && !e.start), it); }
@@ -1000,10 +1006,10 @@ async function toOutlook(e) {
     hist(e, 'Agregado a un calendario de Outlook'); saveEv(e); toast('Evento creado en tu calendario de Outlook (como provisional).');
   } catch (err) { mcpErr(err, 'Microsoft 365'); }
 }
-function summaryText(e) { const s = sc(e); return `${e.name}\n${e.start ? range(e) : 'Fecha por confirmar'} · ${e.muni || ''}\nPuntaje ${scoreTxt(s)}/100 · ${PRIO[s.prio]} · ${VSTAT[e.verify?.status] || ''}\nPor qué: ${e.why || ''}\nRecomendación: ${RECO[e.reco?.type] || 'Por definir'}. ${e.reco?.why || ''}\nFuente: ${e.verify?.sourceUrl || 'Por confirmar'}`; }
+function summaryText(e) { const s = sc(e); return `${e.name}\n${e.start ? range(e) : 'Fecha por confirmar'} · ${e.muni || ''}\nPuntaje ${scoreTxt(s)}/100 · ${PRIO[s.prio]} · ${VSTAT[vstat(e)] || ''}\nPor qué: ${e.why || ''}\nRecomendación: ${RECO[e.reco?.type] || 'Por definir'}. ${e.reco?.why || ''}\nFuente: ${e.verify?.sourceUrl || 'Por confirmar'}`; }
 async function shareMail(e) {
   const s = sc(e), src = url(e.verify?.sourceUrl);
-  const html = `<h3>${esc(e.name)}</h3><p><b>${esc(e.start ? range(e) : 'Fecha por confirmar')}</b> · ${esc(e.muni || '')}</p><p>Puntaje ${esc(scoreTxt(s))}/100 · ${esc(PRIO[s.prio])} · ${esc(VSTAT[e.verify?.status] || '')}</p><p><b>Por qué:</b> ${esc(e.why || '')}</p><p><b>Recomendación:</b> ${esc(RECO[e.reco?.type] || 'Por definir')}. ${esc(e.reco?.why || '')}</p>${(e.reco?.before || []).length ? `<ul>${e.reco.before.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${src ? `<p><a href="${esc(src)}">Fuente</a></p>` : ''}<p>Enviado desde CESDE EVENT RADAR.</p>`;
+  const html = `<h3>${esc(e.name)}</h3><p><b>${esc(e.start ? range(e) : 'Fecha por confirmar')}</b> · ${esc(e.muni || '')}</p><p>Puntaje ${esc(scoreTxt(s))}/100 · ${esc(PRIO[s.prio])} · ${esc(VSTAT[vstat(e)] || '')}</p><p><b>Por qué:</b> ${esc(e.why || '')}</p><p><b>Recomendación:</b> ${esc(RECO[e.reco?.type] || 'Por definir')}. ${esc(e.reco?.why || '')}</p>${(e.reco?.before || []).length ? `<ul>${e.reco.before.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${src ? `<p><a href="${esc(src)}">Fuente</a></p>` : ''}<p>Enviado desde CESDE EVENT RADAR.</p>`;
   try { await S.mcp.callTool('Microsoft 365', 'outlook_create_draft', { subject: `Oportunidad: ${e.name}`.slice(0, 255), body: html, bodyType: 'html' }); toast('Borrador creado en Outlook. Agrega destinatarios y envíalo desde allí.'); }
   catch (err) { mcpErr(err, 'Microsoft 365'); }
 }
