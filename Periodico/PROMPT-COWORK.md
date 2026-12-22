@@ -9,6 +9,8 @@ Pega este texto como instrucción de una tarea programada en Claude Cowork o en 
 | Edición semanal | Lunes, 8:00 a. m. | `TIPO = semanal` |
 | Edición mensual | Primer día hábil del mes | `TIPO = mensual` |
 
+**Estado al 22 de diciembre de 2026 (hora de Bogotá):** vigía de sitios y banners, todos los días 6:21 a. m.; investigación, todos los días 6:52 a. m.; barrido de competencia, lunes 5:44 a. m.; resumen para jefes y edición semanal, lunes 7:41 a. m. Mensual y verificación siguen sin programar.
+
 **Estado al 9 de diciembre de 2026:** la investigación diaria está programada como tarea de Claude Code (`Cesde Intelligence: investigación diaria`, todos los días 6:52 a. m. de Bogotá, sesión nueva por corrida). Desde el 21 de diciembre también corre el barrido semanal de competencia (lunes 5:44 a. m.), que escribe en la colección `movimientos` y actualiza las fichas de `competitors`. El vigía diario (6:21 a. m.) lee los sitios, banners y cursos cortos de los competidores y registra lo que cambió. Semanal editorial, mensual y verificación siguen sin programar. La página muestra el estado real en «Investigación» (campo `config/main.schedule`).
 
 ---

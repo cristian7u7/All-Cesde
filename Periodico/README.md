@@ -18,6 +18,9 @@ Revista digital de inteligencia estratégica para Mercadeo, Comercial, Direcció
 | `art.js` | Ilustraciones SVG originales y las 4 plantillas de portada |
 | `core.js` | Datos, memoria, calificación, alertas, imágenes, voz e IA |
 | `app.js` | Vistas, navegación y eventos |
+| `comp.js` | Precios, fotos de banners, calendario, aviso de impacto alto y resumen para jefes |
+| `tools/precios.py` | Precios con su fuente → `data/precios.json` |
+| `tools/vigia.js`, `tools/foto.js` | Lector diario de sitios y compresor de banners |
 | `img/` | Imágenes empaquetadas (2 ilustraciones conceptuales generadas con IA) |
 | `data/edicion-inicial.json` | Edición empaquetada (respaldo de solo lectura y formato de importación) |
 | `tools/build_edicion.py` | Genera ese JSON con la capa editorial 2.0 |
@@ -137,6 +140,15 @@ Buyer personas, objetivos de Mercadeo y Comercial, manual de identidad, fotograf
 - `tools/vigia.js` lee 63 sitios con un navegador real, los compara con la memoria (`huellas/g0…g7`, solo para administradores) y separa las líneas y los banners nuevos. `vigilancia/estado` guarda la última lectura de cada sitio.
 - Tarea «vigía diario de sitios y banners»: todos los días a las 6:21 a. m. (Bogotá). Toma el lector de `huellas/vigia-js` y comprueba su sha256; si cambias `tools/vigia.js`, actualiza ese registro y la huella en la tarea.
 - Sin lectura automática: ITM e Info Center (sus sitios no responden desde la nube).
+
+## Cambios del 22 de diciembre de 2026
+
+- **Comparador de precios** (Observatorio › Precios): 37 tarifas de Cesde y 76 filas de 16 competidores, cada una con su fuente y fecha. Compara el valor de terminar el programa con la mediana de la competencia. «Calculado» = semestre × número de semestres; «publicado» = la página da el total. Las tarifas de Cesde son las de 2026 y vencen el 31 de diciembre. Solo 10 competidores publican un precio con el que se puede comparar.
+- **Resumen para jefes** (`#resumen`): una página con qué hizo la competencia, qué significa y qué hacer. Se copia como texto o se descarga. Vive en el campo `jefes` de cada edición semanal. Tarea nueva: lunes 7:41 a. m. (Bogotá); primera corrida automática, 28 de diciembre.
+- **Foto del banner:** colección `fotos` (WebP de hasta 900 px), con página de origen, fecha y rótulo de uso interno. El vigía guarda las nuevas con `tools/foto.js`, que toma de `huellas/foto-js` y comprueba por sha256.
+- **Calendario:** movimientos por mes y tipo, general y por competidor. El seguimiento diario empezó en diciembre de 2026; los patrones se verán con los meses.
+- **Aviso de impacto alto:** franja en Inicio, lista en Alertas y primera línea de la notificación de las tareas. Llega cuando termina la corrida de la mañana, no en tiempo real.
+- **Registro SIET:** 50 programas confirmados en el sitio del competidor; 157 siguen «Por confirmar». El barrido semanal sigue con 8 fichas por semana.
 
 ## Créditos
 
